@@ -9,6 +9,15 @@ A static site: `index.html` is the whole app. There is no server code and no dat
 - **Drag and drop**: drag any class (or gen ed spot) to another quarter, to the "Later" column, or onto Completed. On a phone, press and hold, then drag. The planner fills everything else around the moved classes and flags a class placed before its prerequisites, in a quarter it isn't usually offered, or a quarter over the credit limit. The course panel has a "Quarter" menu that does the same thing from the keyboard.
 - **Start over** either undoes the moves or starts a new schedule (clears completed classes, moves, and the quarter, placement and credit settings; majors and universities stay).
 
+## Advising tools (Dec 2026)
+Three research-based helpers, all inside the planner. None of them saves what a student types.
+- **Momentum check** (top of My route): flags a plan whose first year has fewer than about 45 credits, leaves college-level math or ENGL& 101 out of year one, or has fewer than three courses in the student's field. Based on CCRC's early momentum metrics. Flags explain; they never block.
+- **Where do I start in math?** ("Not sure?" next to the math placement menu, the momentum check, and the Explore tips; also opens from a link ending in `#mathstart`): estimates a starting math class from EvCC's high school transcript placement grid (`math_placement` in PathwaysData) and shows how many math quarters that adds before the track's math. "Use in my plan" sets the placement menu. It always points students to Enrollment Services for official placement.
+- **What if I switch?** (button on My route): compares the current track with another EvCC degree: which completed classes count, may count or don't, credits and quarters left, and an optional financial aid pace check (EvCC SAP: 67% completion, 150% maximum time frame). Attempted credits stay in the page only.
+- **Explore** cards now show typical jobs with median pay and a "meet the program" link, from `area_explore` and `wages` in PathwaysData.
+
+Research behind these is summarized in the project doc "Advising tools: research and decisions" (Dec 1, 2026). Early alerts and automated text nudges were deliberately left out.
+
 ## Transfer map
 The **Transfer map** tab shows every school in the data that offers the student's selected majors, on a map of Washington with a list beside it (grouped by distance from EvCC). Clicking a pin or a list row shows that school's program, admission model, deadline and links, and adds it to the student's list. In "go to work" mode the tab is called **Next steps map** and shows the BAS and BS options listed for the chosen career paths.
 

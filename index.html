@@ -214,6 +214,27 @@ a.unilink:hover{color:var(--accent)}
 .qc em{font-style:normal;color:var(--ink-3);font-size:.72rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qc.slot{background:none;border:1px dashed var(--rule)}
 .yr{font:600 .7rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.momentum{margin:0 0 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);padding:10px 14px}
+.momentum summary{cursor:pointer;font-size:.92rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.momentum ul{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:8px}
+.momentum li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.86rem;color:var(--ink-2);align-items:start}
+.momentum li b{color:var(--ink)}
+.mi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-weight:700;font-size:.78rem;color:var(--bg)}
+.momentum li.ok .mi{background:var(--ok)} .momentum li.fl .mi{background:var(--warn)}
+.mok,.mflag{font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.mok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)} .mflag{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--ink)}
+.notsure{font-size:.85rem;margin-left:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem}.seg label{display:flex;gap:6px;align-items:center}
+.qa .pick label,.qa .lbl2{display:block;font:600 .9rem/1.3 var(--f-body);text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:6px}
+.qa .seg label{display:flex;font:400 .92rem/1.3 var(--f-body);margin:0;color:var(--ink-2)}
+.qa select,.qa input[type=number]{width:100%;max-width:100%}
+.qa input[type=number]{padding:8px 10px;border-radius:var(--r);border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:inherit}
+.mresult{border-top:1px solid var(--rule);padding-top:12px;font-size:.9rem}
+.mresult h3{margin:0 0 6px;font:700 1.15rem/1.2 var(--f-display)} .mresult h4{margin:12px 0 4px;font-size:.92rem}
+.mresult p{margin:6px 0} .mresult ul{margin:6px 0;padding-left:20px}
+.mconfirm{border-left:3px solid var(--warn);padding:4px 10px;font-size:.84rem}
+.swlist li{margin:4px 0}
+.paylist{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:2px}
 .warnbox{border-left:3px solid var(--warn);background:var(--surface);padding:10px 12px;font-size:.85rem;border-radius:0 var(--r) var(--r) 0}
 .plan-sum{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:var(--ink-2);align-items:baseline}
 .plan-sum b{font:700 1.4rem/1 var(--f-display);color:var(--ink)}
@@ -1137,7 +1158,7 @@ function renderTrip(){
    ${S.goal==="work"?`<p class="rowt" style="margin:8px 6px 0;font-size:.8rem">Most engineering and computer science jobs need a BS, which means transferring. Choose "transfer and study" for those.</p>`:""}<button class="btn done" type="button" id="majDone">Done</button></div></details>${S.goal==="work"?"":` <span class="w">at</span> <details class="unipick" id="uniPick"${S.uniOpen?" open":""}><summary id="uniSum"><span class="sr-only">Universities: </span>${esc(uniPhrase())}</summary><div class="unipop" role="group" aria-label="Choose universities">
    <div class="gl">Offers ${S.majors.length>1?"at least one of your majors":esc(D.majors[S.major])}</div>${offer.map(s=>`<label><input type="checkbox" data-uni="${s.id}"${S.schools.includes(s.id)?" checked":""}><span>${esc(s.short)}</span><small>${esc(s.type==="private"?"private":"public")}</small></label>`).join("")}
    ${rest.length?`<div class="gl">Doesn't list this major</div>${rest.map(s=>`<label style="opacity:.6"><input type="checkbox" data-uni="${s.id}" disabled><span>${esc(s.short)}</span><small></small></label>`).join("")}`:""}
-   <button class="btn done" type="button" id="uniDone">Done</button></div></details>`}${S.routeOn?`<span class="w">, starting</span> <select id="tStart" aria-label="First quarter">${opt([["F","Fall"],["W","Winter"],["Sp","Spring"],["Su","Summer"]],P.start)}</select> <select id="tYear" aria-label="First year">${opt([[2026,"2026"],[2027,"2027"],[2028,"2028"]],P.year)}</select> <span class="w">with math at</span> <select id="tMath" aria-label="Math placement">${opt([["MATH 86","Math 86"],["MATH 96","Math 96"],["MATH& 141","Precalculus I"],["MATH& 142","Precalculus II"],["MATH& 151","Calculus I"],["MATH& 152","Calculus II"],["MATH& 163","Calculus 3"]],P.math)}</select>`:""}<span class="w">.</span></div>
+   <button class="btn done" type="button" id="uniDone">Done</button></div></details>`}${S.routeOn?`<span class="w">, starting</span> <select id="tStart" aria-label="First quarter">${opt([["F","Fall"],["W","Winter"],["Sp","Spring"],["Su","Summer"]],P.start)}</select> <select id="tYear" aria-label="First year">${opt([[2026,"2026"],[2027,"2027"],[2028,"2028"]],P.year)}</select> <span class="w">with math at</span> <select id="tMath" aria-label="Math placement">${opt([["MATH 86","Math 86"],["MATH 96","Math 96"],["MATH& 141","Precalculus I"],["MATH& 142","Precalculus II"],["MATH& 151","Calculus I"],["MATH& 152","Calculus II"],["MATH& 163","Calculus 3"]],P.math)}</select>${D.math_placement?` <button class="linkish notsure" type="button" id="mathHelp">Not sure?</button>`:""}`:""}<span class="w">.</span></div>
    <div class="trip-meta"><span class="tag">EvCC degree${trackList.length>1?"s":""}</span><span>${trackList.map(p=>`<b>${esc(p.name)}</b> ${esc(p.credential)} · ${p.total} cr${S.advisor?" · "+esc(p.code):""}`).join(" &nbsp;|&nbsp; ")}</span>
     <details class="more" id="moreOpts"${S.moreOpen?" open":""}><summary>More options</summary><div class="more-grid">
      ${tracks.length>1||S.advisor?`<div class="pick"><label for="tTrack">EvCC degree track${S.majors.length>1?" for "+esc(D.majors[S.major]):""}</label><select id="tTrack">${opt(D.programs.filter(p=>tracks.includes(p)||S.advisor&&p.id==="general").map(p=>[p.id,p.name+" ("+p.total+" cr)"]),S.program)}</select></div>`:""}
@@ -1156,6 +1177,7 @@ function renderTrip(){
   const bind=(id,k,num)=>{const el=$("#"+id);if(el)el.onchange=e=>{P[k]=e.target.type==="checkbox"?e.target.checked:(num?+e.target.value:e.target.value);after()}};
   bind("tStart","start");bind("tYear","year",1);bind("tMath","math");bind("pChem","chem");bind("pEngl","engl");bind("pPhys","phys");bind("pLater","later");
   const tt=$("#tTrack"); if(tt)tt.onchange=e=>{S.track=e.target.value;S.program=S.track;after()};
+  if($("#mathHelp"))$("#mathHelp").onclick=openMathStart;
   $("#moreOpts").ontoggle=e=>{S.moreOpen=e.target.open};
 }
 const uniUrl=(s,sp)=>(sp&&sp.dept_url)||s.website||"";
@@ -1187,12 +1209,13 @@ function renderRoute(){
     <div class="stat"><span class="big">${r.quarters.length}</span><span class="lbl">quarters to go<br>${last?`finish ${TNAME[last.term]} ${last.year}`:"all done"}</span></div>
 
    </div>
+   ${momentumBlock(r)}
    <div class="plansets" role="group" aria-label="Schedule settings">
      <label class="ps"><span>Start</span><select id="rsStart" aria-label="First quarter">${psOpt([["F","Fall"],["W","Winter"],["Sp","Spring"],["Su","Summer"]],S.plan.start)}</select><select id="rsYear" aria-label="First year">${psOpt([[2026,"2026"],[2027,"2027"],[2028,"2028"]],S.plan.year)}</select></label>
      <label class="switch"><input type="checkbox" id="rsSum"${S.plan.summer?" checked":""}> Summer classes</label>
      <label class="ps"><span>Credits per quarter</span><select id="rsCap">${psOpt([[10,"Up to 10 (part-time)"],[12,"Up to 12"],[15,"Up to 15"],[16,"Up to 16"],[18,"Up to 18"],[20,"Up to 20"]],S.plan.cap)}</select></label>
      ${!S.plan.summer?`<span class="hint">Summer is off. Turn it on to add summer quarters (up to 10 credits each).</span>`:`<span class="hint">Summer quarters are capped at 10 credits.</span>`}</div>
-   <div class="routetools"><button class="btn" type="button" data-adddone>+ Add classes I've completed</button><button class="btn ghost" type="button" id="startOver">Start over</button>${nPins?`<button class="linkish" type="button" id="undoMoves">Undo ${nPins} move${nPins>1?"s":""}</button>`:""}
+   <div class="routetools"><button class="btn" type="button" data-adddone>+ Add classes I've completed</button><button class="btn ghost" type="button" id="startOver">Start over</button>${D.programs.length>1?`<button class="btn ghost" type="button" id="switchCheck">What if I switch?</button>`:""}${nPins?`<button class="linkish" type="button" id="undoMoves">Undo ${nPins} move${nPins>1?"s":""}</button>`:""}
      <span class="hint">Drag a class to another quarter to rearrange your plan, or onto Completed when you finish it. On a phone, press and hold a class, then drag.</span></div>
    <div class="routebar"><div class="legend">${LANES.filter(l=>l.id!=="bio"||S.major==="bioengineering"||S.major==="chemical").map(l=>`<span class="k"><span class="sw" style="border-color:${laneColor(l.id)};background:${laneColor(l.id)}"></span>${l.label}</span>`).join("")}
      ${sl.length?`<span class="k"><span class="stag c-admission">${esc(sl[0].abbr)}</span>Needed to apply</span><span class="k"><span class="stag c-pre-transfer">${esc(sl[0].abbr)}</span>Before transfer</span><span class="k"><span class="stag c-degree">${esc(sl[0].abbr)}</span>Counts toward BS</span>`:""}</div>
@@ -1219,7 +1242,8 @@ function renderRoute(){
   const setP=(k,v)=>keepFocus(()=>{S.plan[k]=v;store.set("plan",S.plan);renderTrip();rerender();if(S.drawer)renderPanel()});
   $("#rsStart").onchange=e=>setP("start",e.target.value); $("#rsYear").onchange=e=>setP("year",+e.target.value);
   $("#rsSum").onchange=e=>{setP("summer",e.target.checked);toast(e.target.checked?"Summer quarters added":"Summer quarters removed")}; $("#rsCap").onchange=e=>setP("cap",+e.target.value);
-  $("#startOver").onclick=openStartOver; if($("#undoMoves"))$("#undoMoves").onclick=undoMoves;
+  $("#startOver").onclick=openStartOver; if($("#undoMoves"))$("#undoMoves").onclick=undoMoves; if($("#switchCheck"))$("#switchCheck").onclick=openSwitch;
+  $$("[data-mathstart]",app).forEach(b=>b.onclick=openMathStart);
   $("#allLines").onchange=e=>{S.allLines=e.target.checked;traceRoute()}; wireMajorBar(app);
   dndBind(app); traceRoute();
 }
@@ -1288,6 +1312,150 @@ function moveSelect(c){ const r=S.lastPlan; if(S.view!=="route"||!r)return""; co
   const opts=[...r.quarters.map((x,i)=>[x.key,`${TNAME[x.term]} ${x.year} (quarter ${i+1})`]),[tkey(lt,ly),`${TNAME[lt]} ${ly} (later)`],["done","Completed"]];
   return`<div class="movepick"><label for="moveTo"><b>Quarter</b></label><select id="moveTo" data-from="${esc(cur)}">${opts.map(([k,l])=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(l)}</option>`).join("")}${pinned?`<option value="auto">Let the planner choose</option>`:""}</select></div>` }
 function wireMoveSelect(el){ const m=$("#moveTo",el); if(!m)return; m.onchange=()=>{ const c=S.sel; if(m.value==="auto"){setPin(c,null);refreshPlan();toast("The planner will place "+c);return} moveItem(c,m.dataset.from,m.value) } }
+
+/* ---------- momentum check ----------
+   CCRC's early momentum metrics (Jenkins & Bailey 2017; Belfield, Jenkins & Fink 2019): students who, in their
+   first year, take about 30 semester credits (about 45 quarter credits), pass college-level math and English, and
+   pass about three courses in their field are more likely to finish. Year one here = the plan's first three
+   fall/winter/spring quarters, plus any summer between them. Flags explain; they never block anything. */
+const COLLEGE_MATH=c=>/^MATH&\s/.test(c)||c==="MATH 138";
+const PRECOLLEGE=c=>{const m=/\s(\d{2,3})/.exec(c);return m?+m[1]<100:false};
+const NOT_FIELD=c=>/^(MATH|ENGL|COLL|CMST)/.test(c)||c==="STEM 101";
+function momentum(r){
+  const yr=[]; let n=0; for(const q of r.quarters){ if(q.term!=="Su")n++; if(n>3)break; yr.push(q) }
+  const inY=new Set(yr.flatMap(q=>q.items.filter(i=>i.c).map(i=>i.c)));
+  const need=neededForPlan().need, done=[...S.done].filter(c=>D.courses[c]);
+  const doneCr=done.filter(c=>!PRECOLLEGE(c)).reduce((a,c)=>a+crNum(c),0);
+  const yrCr=yr.reduce((a,q)=>a+q.credits,0), p=prog(), rows=[];
+  if(p.total>=45&&doneCr<45){ const ok=yrCr+doneCr>=42;
+    rows.push({ok,t:ok?`About ${Math.round(yrCr)} credits in your first year`:`Your first year has about ${Math.round(yrCr)} credits`,
+      d:ok?"That's on pace: about 15 credits a quarter.":"Students who take about 45 credits in their first year (15 a quarter) finish more often. If work or family means part-time, that's fine. Keep a math class every quarter and raise your load when you can."}) }
+  const mathNeed=[...need].some(COLLEGE_MATH), mathOk=done.some(COLLEGE_MATH)||[...inY].some(COLLEGE_MATH);
+  if(mathNeed){ const qi=r.quarters.findIndex(q=>q.items.some(i=>i.c&&COLLEGE_MATH(i.c)));
+    rows.push({ok:mathOk,math:!mathOk,t:mathOk?"College-level math in your first year":"College-level math comes after your first year",
+      d:mathOk?"Passing college math early is one of the strongest signs a student will finish.":`Your plan starts math at ${esc(S.plan.math)}, so college-level math lands in quarter ${qi+1}. Check whether your high school grades place you higher.`}) }
+  if(need.has("ENGL& 101")){ const ok=S.done.has("ENGL& 101")||inY.has("ENGL& 101");
+    rows.push({ok,t:ok?"ENGL& 101 in your first year":"ENGL& 101 isn't in your first year",d:ok?"Good: college English early helps in every class.":"Try to fit ENGL& 101 (or ENGL 98 then 101) into your first three quarters."}) }
+  const field=[...new Set([...done,...inY])].filter(c=>need.has(c)&&!NOT_FIELD(c)&&!PRECOLLEGE(c));
+  if(need.size>4){ const ok=field.length>=3;
+    rows.push({ok,t:ok?`${field.length} courses in your field in year one`:`${field.length} course${field.length===1?"":"s"} in your field in year one`,
+      d:ok?"Taking major courses early helps you confirm the major is a good fit.":"Try to take at least three courses in your field in your first year. It helps you find out early whether the major fits, and keeps prerequisites moving."}) }
+  return rows }
+function momentumBlock(r){ const rows=momentum(r); if(!rows.length)return"";
+  const flags=rows.filter(x=>!x.ok).length;
+  return`<details class="momentum"${flags?" open":""}><summary><b>Momentum check</b> <span class="${flags?"mflag":"mok"}">${flags?flags+" thing"+(flags>1?"s":"")+" to look at":"On track"}</span></summary>
+   <ul>${rows.map(x=>`<li class="${x.ok?"ok":"fl"}"><span class="mi" aria-hidden="true">${x.ok?"✓":"!"}</span><span><b>${x.t}</b><br>${x.d}${x.math&&D.math_placement?` <button class="linkish" type="button" data-mathstart>Find your math start</button>`:""}</span></li>`).join("")}</ul>
+   <p class="rowt">These checks come from research on what helps community college students finish (CCRC's <a href="https://ccrc.tc.columbia.edu/publications/early-momentum-metrics-leading-indicators.html" target="_blank" rel="noopener">early momentum metrics</a>). They are suggestions, not rules. Your advisor can help you decide.</p></details>` }
+
+/* ---------- where do I start in math? ----------
+   An estimate from EvCC's high school transcript placement grid (D.math_placement). Answers stay in this page
+   only; nothing is saved. Official placement comes from Enrollment Services. */
+const GRADES=["A","B","C","below"];
+function mathTarget(p=prog()){ const L=D.math_placement.ladder; let hi=-1;
+  const see=c=>{const i=L.indexOf(c); if(i>hi)hi=i};
+  p.groups.forEach(g=>g.items.forEach(it=>{ if(it.course)see(it.course); (it.one_of||[]).forEach(see) }));
+  S.schools.forEach(sid=>{const sp=getSpec(p,S.major,sid); if(!sp.none)(sp.courses||[]).forEach(see)});
+  return hi>=0?L[hi]:null }
+function mathEstimate(a){ const M=D.math_placement, L=M.ladder, hits=[];
+  const rank=c=>L.indexOf(c);
+  const crs=M.courses.find(c=>c.id===a.course);
+  if(crs&&a.recent==="yes"&&a.grade&&a.grade!=="below"){ const g=GRADES.indexOf(a.grade);
+    const rule=crs.grades.find(x=>g<=GRADES.indexOf(x.min)); if(rule)hits.push({...rule,why:`${crs.label}, grade ${a.grade} in the second term`}) }
+  if(a.gpa==="3"){ const r=M.gpa.find(x=>x.min<=3.0); if(r)hits.push({...r,why:"high school GPA of 3.0 or higher"}) }
+  if(a.ged){ const r=(M.ged||[]).find(x=>+a.ged>=x.min); if(r)hits.push({...r,why:"GED math score of "+(a.ged==="165"?"165 or higher":"145 to 164")}) }
+  if(!hits.length)return null;
+  return hits.sort((x,y)=>rank(y.start)-rank(x.start))[0] }
+function mathChain(start,target){ const L=D.math_placement.ladder, i=L.indexOf(start), j=L.indexOf(target);
+  return i<0||j<0||j<i?[]:L.slice(i,j) }
+function openMathStart(){ const M=D.math_placement; if(!M)return; const d=dlg(), a={course:"",grade:"",recent:"yes",gpa:"",ged:""};
+  const opt=(arr,v)=>arr.map(([k,l])=>`<option value="${esc(k)}"${k===v?" selected":""}>${esc(l)}</option>`).join("");
+  const radio=(name,arr,v)=>`<div class="seg" role="radiogroup">${arr.map(([k,l])=>`<label><input type="radio" name="${name}" value="${esc(k)}"${k===v?" checked":""}> ${esc(l)}</label>`).join("")}</div>`;
+  d.setAttribute("aria-labelledby","msT");
+  d.innerHTML=`<form method="dialog"><div class="dlg-h"><h2 id="msT">Where do I start in math?</h2><p>Answer what you can. This is an estimate from EvCC's high school placement grid. Nothing you enter is saved.</p></div>
+   <div class="dlg-b qa">
+    <div class="pick"><label for="msC">Highest math class you finished in high school (or homeschool)</label><select id="msC"><option value="">None of these, or not sure</option>${opt(M.courses.map(c=>[c.id,c.label]),a.course)}</select><span class="rowt" id="msEx"></span></div>
+    <div class="pick"><span class="lbl2">Your grade in the second term (or semester)</span>${radio("msG",[["A","A"],["B","B"],["C","C"],["below","Below C"]],a.grade)}</div>
+    <div class="pick"><span class="lbl2">When did you finish it?</span>${radio("msR",[["yes","In the last "+M.years+" years"],["no","Longer ago"]],a.recent)}</div>
+    <div class="pick"><label for="msGpa">Cumulative high school GPA (if you graduated)</label><select id="msGpa">${opt([["","Haven't graduated, or don't know"],["3","3.0 or higher"],["lo","Below 3.0"]],a.gpa)}</select></div>
+    <div class="pick"><label for="msGed">GED math score (optional)</label><select id="msGed">${opt([["","No GED"],["165","165 or higher"],["145","145 to 164"],["0","Below 145"]],a.ged)}</select></div>
+    <div class="mresult" id="msOut" aria-live="polite"></div>
+   </div>
+   <div class="dlg-f"><button class="btn ghost" value="cancel">Close</button><button class="btn" type="button" id="msUse" hidden>Use in my plan</button></div></form>`;
+  const out=$("#msOut",d), use=$("#msUse",d);
+  const draw=()=>{ const crs=M.courses.find(c=>c.id===a.course); $("#msEx",d).textContent=crs&&crs.examples?"Includes: "+crs.examples:"";
+    const est=mathEstimate(a), target=mathTarget(), tName=t=>t+(D.courses[t]?" "+C(t).title.replace(/\s*\+.*$/,""):"");
+    if(!est){ use.hidden=true;
+      out.innerHTML=`<h3>${a.course||a.gpa||a.ged?"The high school grid doesn't place you yet":"Your likely start will show here"}</h3>
+       ${a.recent==="no"?`<p>The grid only uses grades from the last ${M.years} years.</p>`:""}${a.grade==="below"?"<p>The grid needs a C or higher.</p>":""}
+       <p>Other ways to place:</p><ul>${M.other_routes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+       <p>${esc(M.how)}${M.how_url?` <a href="${esc(M.how_url)}" target="_blank" rel="noopener">EvCC placement options ↗</a>`:""}</p>`; return }
+    const chain=target?mathChain(est.start,target):[], planOk=MATHL.includes(est.start);
+    out.innerHTML=`<h3>Likely start: ${esc(tName(est.start))}</h3>
+     <p class="rowt">Based on your ${esc(est.why)}.${est.note?" "+esc(est.note):""}</p>
+     ${est.confirm?`<p class="mconfirm">Check this one: ${esc(est.confirm)}</p>`:""}
+     ${target?chain.length?`<p>Your ${esc(prog().name)} track needs <b>${esc(target)}</b>. From ${esc(est.start)}, that's <b>${chain.length} math quarter${chain.length>1?"s":""}</b> before it: ${chain.map(esc).join(" → ")} → ${esc(target)}.</p>`:`<p>That's already at or past <b>${esc(target)}</b>, the math your ${esc(prog().name)} track needs.</p>`:""}
+     ${est.also&&est.also.length?`<p class="rowt">The same result also places you in: ${est.also.map(esc).join(", ")} (for non-STEM paths).</p>`:""}
+     <p><b>To make it official:</b> ${esc(M.how)}${M.how_url?` <a href="${esc(M.how_url)}" target="_blank" rel="noopener">EvCC placement options ↗</a>`:""}</p>
+     <p class="rowt">Why use high school grades? In randomized trials, placing students with grades as well as tests put more students into college-level math, and more of them passed it (<a href="https://www.mdrc.org/work/publications/college-course-placement-based-multiple-measures-assessment" target="_blank" rel="noopener">CAPR, 2024</a>). Grid checked ${esc(M.checked)}${M.verified!=="yes"?"; some rows still being confirmed":""}.</p>`;
+    use.hidden=false; use.textContent=planOk?`Use ${est.start} in my plan`:`Start my plan at ${MATHL[0]}`; use.dataset.v=planOk?est.start:MATHL[0];
+    use.dataset.note=planOk?"":`The planner starts at ${MATHL[0]}; take ${est.start} first.` };
+  const pick=(sel,k)=>{const el=$(sel,d); el.onchange=()=>{a[k]=el.value;draw()}};
+  pick("#msC","course"); pick("#msGpa","gpa"); pick("#msGed","ged");
+  $$('input[name="msG"]',d).forEach(el=>el.onchange=()=>{a.grade=el.value;draw()});
+  $$('input[name="msR"]',d).forEach(el=>el.onchange=()=>{a.recent=el.value;draw()});
+  use.onclick=()=>{ S.plan.math=use.dataset.v; store.set("plan",S.plan); d.close("use"); renderTrip(); rerender(); if(S.drawer)renderPanel();
+    toast((S.routeOn?"Plan now starts math at ":"Math start set to ")+use.dataset.v+(use.dataset.note?". "+use.dataset.note:"")+(S.routeOn?"":". Turn on Plan my route to see it.")) };
+  d.onclose=null; d.returnValue=""; draw(); d.showModal() }
+
+/* ---------- what if I switch? ----------
+   Compares the current track with another: which completed classes still count, credits and quarters left,
+   and a financial aid pace estimate (EvCC SAP: 67% completion, 150% of program credits). Attempted credits
+   stay in this page only. */
+function planFor(progId){ const keep={program:S.program,major:S.major,schools:S.schools,track:S.track};
+  try{ const t=D.programs.find(p=>p.id===progId); S.program=progId; if(!t.majors.includes(S.major))S.major=t.majors[0]||S.major; S.schools=[]; S.track=progId;
+    const r=buildPlan(), p=prog(), sl=slotList(p).length;
+    const req=new Set(); p.groups.forEach(g=>g.items.forEach(it=>{ if(it.course)req.add(it.course); (it.one_of||[]).forEach(c=>req.add(c)) }));
+    return{r,p,req,slots:sl} } finally{ Object.assign(S,keep) } }
+function openSwitch(){ const d=dlg(), others=D.programs.filter(p=>p.id!==S.program); if(!others.length)return; const a={to:others[0].id,att:""};
+  d.setAttribute("aria-labelledby","swT");
+  d.innerHTML=`<form method="dialog"><div class="dlg-h"><h2 id="swT">What if I switch?</h2><p>See how your completed classes carry over to another EvCC degree. Nothing you enter here is saved.</p></div>
+   <div class="dlg-b qa">
+    <div class="pick"><label for="swTo">Switch from <b>${esc(prog().name)}</b> to</label><select id="swTo">${others.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.credential)}, ${p.total} cr)</option>`).join("")}</select></div>
+    <div class="pick"><label for="swAtt">Credits you've attempted in college so far, counting W, F and repeats (optional, for the financial aid check)</label><input id="swAtt" type="number" min="0" max="400" step="1" inputmode="numeric" placeholder="For example, 45"></div>
+    <div class="mresult" id="swOut" aria-live="polite"></div></div>
+   <div class="dlg-f"><button class="btn ghost" value="cancel">Close</button></div></form>`;
+  const out=$("#swOut",d);
+  const draw=()=>{ const now=planFor(S.program), nx=planFor(a.to), t=nx.p;
+    const done=[...S.done].filter(c=>D.courses[c]), college=done.filter(c=>!PRECOLLEGE(c));
+    const counts=college.filter(c=>nx.req.has(c)), maybe=college.filter(c=>!nx.req.has(c)&&nx.slots), lost=college.filter(c=>!nx.req.has(c)&&!nx.slots);
+    const cr=arr=>arr.reduce((s,c)=>s+crNum(c),0), countCr=Math.min(t.total,cr(counts));
+    const leftLo=Math.max(0,t.total-countCr-cr(maybe)), leftHi=Math.max(0,t.total-countCr);
+    const qn=now.r.quarters.length, qx=nx.r.quarters.length, diff=qx-qn;
+    const att=+a.att||0, earned=cr(college), maxTF=Math.round(t.total*1.5);
+    const pace=att?Math.round(Math.min(earned,att)/att*100):null, proj=att?att+leftHi:null;
+    out.innerHTML=`<h3>${esc(t.name)}: ${qx} quarter${qx===1?"":"s"} to finish</h3>
+     <p>Your current plan for ${esc(prog().name)} takes <b>${qn}</b> quarter${qn===1?"":"s"}. Switching would ${diff>0?`add about <b>${diff}</b> quarter${diff>1?"s":""}`:diff<0?`save about <b>${-diff}</b> quarter${diff<-1?"s":""}`:"take about the <b>same time</b>"} (EvCC degree only, at your current credit load).</p>
+     <ul class="swlist">
+      <li><b>${counts.length} completed class${counts.length===1?"":"es"} count${counts.length===1?"s":""}</b> toward ${esc(t.name)}${counts.length?": "+counts.map(esc).join(", "):""}.</li>
+      ${maybe.length?`<li><b>${maybe.length} may count</b> as gen ed or elective spots (an advisor or the credential evaluator decides): ${maybe.map(esc).join(", ")}.</li>`:""}
+      ${lost.length?`<li><b>${lost.length} wouldn't count</b>: ${lost.map(esc).join(", ")}.</li>`:""}
+      <li>About <b>${leftLo===leftHi?leftHi:leftLo+" to "+leftHi} credits</b> left of ${t.total}.</li></ul>
+     <h4>Financial aid check</h4>
+     ${att?`<p>Completion rate: <b>${pace}%</b> of attempted credits passed (EvCC needs at least 67%).${pace<67?' <span class="mflag">Below 67%</span>':""}</p>
+      <p>Maximum time frame for ${esc(t.name)}: about <b>${maxTF}</b> attempted credits (150% of ${t.total}). If you switch, you'd reach about <b>${proj}</b>.${proj>maxTF?' <span class="mflag">Over the limit</span> Talk with Financial Aid before you switch.':""}</p>`
+      :`<p class="rowt">Enter the credits you've attempted to estimate your financial aid pace.</p>`}
+     <p class="rowt">Estimate only. EvCC's financial aid rules: a 2.0 cumulative GPA, passing at least 67% of attempted credits, and finishing within 150% of your program's credits (up to 45 pre-college credits are allowed separately). How a program change affects your aid is Financial Aid's call: <a href="https://www.everettcc.edu/node/36933" target="_blank" rel="noopener">EvCC financial aid policies ↗</a>. Research on community colleges finds the credit-completion rule puts more aid recipients at risk than the GPA rule does (<a href="https://ccrc.tc.columbia.edu/publications/performance-requirements-need-based-aid.html" target="_blank" rel="noopener">CCRC</a>), so switch early and pick classes that count in both programs when you can.</p>` };
+  $("#swTo",d).onchange=e=>{a.to=e.target.value;draw()}; $("#swAtt",d).oninput=e=>{a.att=e.target.value;draw()};
+  d.onclose=null; d.returnValue=""; draw(); d.showModal() }
+
+/* ---------- explore: pay and people for each area ---------- */
+function explorePay(k){ const ex=(D.area_explore||{})[k]; if(!ex)return"";
+  const occ=soc=>((D.wages&&D.wages.occupations)||[]).find(o=>o.soc===soc);
+  const line=j=>{const o=occ(j.soc); if(!o)return""; const m=o.seattle_msa&&o.seattle_msa.median?["Seattle area",o.seattle_msa.median]:o.wa&&o.wa.median?["Washington",o.wa.median]:o.us&&o.us.median?["U.S.",o.us.median]:null;
+    return m?`<li>${esc(j.title)} <span class="rowt">· ${money(m[1])} median, ${m[0]}</span></li>`:""};
+  const meet=ex.meet.find(x=>x.url);
+  return`<dt>Pay</dt><dd><ul class="paylist">${ex.jobs.map(line).join("")}</ul>${ex.note?`<span class="rowt">${esc(ex.note)}</span>`:""}</dd>
+   ${meet?`<dt>Meet</dt><dd><a href="${esc(meet.url)}" target="_blank" rel="noopener">${esc(meet.label)} ↗</a> <span class="rowt">${esc(meet.text)}</span></dd>`:""}` }
 
 /* ---------- dialogs: start over, completed classes ---------- */
 function dlg(){ let d=$("#dlg"); if(!d){ d=document.createElement("dialog"); d.id="dlg"; d.className="dlg"; document.body.appendChild(d); d.addEventListener("click",e=>{if(e.target===d)d.close("cancel")}) } return d }
@@ -1680,17 +1848,18 @@ function renderExplore(){
   $("#app").innerHTML=`<h2 class="sr-only">Explore</h2><div class="xgrid">${cards.filter(x=>x.degrees.some(P)).map(x=>`<section class="xcard" style="--xc:var(${x.c})" aria-labelledby="x-${x.k}"><h3 id="x-${x.k}">${x.t}</h3><p>${esc(x.what)}</p>
      <dl><dt>Math</dt><dd>${esc(x.math)}</dd><dt>Leads to</dt><dd>${esc(x.leads)}</dd>
      <dt>At EvCC</dt><dd>${x.degrees.map(P).filter(Boolean).map(p=>`${esc(p.name)} ${esc(p.credential)} <span class="rowt">(${p.total} cr)</span>`).join("<br>")}</dd>
-     <dt>Start with</dt><dd><div class="chiprow">${x.start.filter(c=>D.courses[c]).map(chip).join("")}</div></dd></dl>
+     <dt>Start with</dt><dd><div class="chiprow">${x.start.filter(c=>D.courses[c]).map(chip).join("")}</div></dd>${explorePay(x.k)}</dl>
      <div class="acts">${x.acts.map(([g,ms,l],i)=>`<button class="btn${i?" ghost":""}" data-go="${g}" data-ms="${ms.join(",")}">${esc(l)} →</button>`).join("")}</div></section>`).join("")}</div>
    <section class="tips" aria-labelledby="tips-h"><h3 id="tips-h">Torn between two?</h3><ul>
     <li><b>CS or IT?</b> Start with STEM 103. It's required for IT and counts toward the CS degree, so it's a good way to find out. IT generally needs less math.</li>
     <li><b>Still deciding whether STEM is for you?</b> Take STEM 102. It's a good way to explore STEM fields, and it meets the same engineering degree requirement as ENGR 111.</li>
     <li><b>CS or engineering?</b> If you're drawn to hardware or robots, look at Computer or Electrical Engineering. ENGR 121 also counts toward the CS degree in place of STEM 103.</li>
-    <li><b>Any STEM path:</b> take a math class every quarter. Your math placement sets how long the degree takes.</li>
+    <li><b>Any STEM path:</b> take a math class every quarter. Your math placement sets how long the degree takes.${D.math_placement?` <button class="linkish" type="button" data-mathstart>Where do I start in math?</button>`:""}</li>
     <li><b>Going to work vs. transferring in IT:</b> the ATA and certificates lead straight to jobs; the AAS-T is built for transfer, and both can lead to a BAS later.</li>
    </ul><p class="rowt">From EvCC's STEM and IT advising guides. Talk with a program advisor before you register.</p></section>`;
   $$("[data-go]").forEach(b=>b.onclick=()=>{ const g=b.dataset.go, ms=b.dataset.ms.split(",").filter(m=>D.majors[m]); S.byGoal[g]=Object.assign({},S.byGoal[g]||{}, {majors:ms,major:ms[0],track:null,schools:(S.byGoal[g]&&S.byGoal[g].schools)||[]}); setGoal(g) });
   $$("[data-goto]",$("#app")).forEach(b=>b.onclick=()=>selectCourse(b.dataset.goto));
+  $$("[data-mathstart]",$("#app")).forEach(b=>b.onclick=openMathStart);
 }
 /* ---------- careers ---------- */
 function money(n){return n==null?"n/a":"$"+Math.round(n).toLocaleString("en-US")}
@@ -1923,6 +2092,7 @@ async function boot(){
   $("#footMeta").innerHTML=`Prototype built from the EvCC ${esc(D.meta.catalog_year)} catalog and university transfer pages checked ${esc(D.meta.checked)}. Not an official EvCC publication. Always confirm requirements with an advisor and the university. Your completed courses are saved only in this browser.`;
   $("#dataLink").onclick=()=>{setView("data");window.scrollTo({top:0,behavior:"smooth"})};
   const h=(location.hash||"").slice(1); applyGoal(false); setView(["route","map","compare","tmap","checklist","data","careers","explore"].includes(h)?h:(S.goal==="explore"?"explore":S.routeOn?"route":"map"));
+  if(h==="mathstart"&&D.math_placement)openMathStart();
 }
 boot();
 })();
