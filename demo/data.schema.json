@@ -126,10 +126,90 @@
           "schools": { "type": "array", "items": { "type": "string" } }
         }
       }
+    },
+
+    "area_explore": {
+      "description": "Explore pages: typical jobs (SOC codes found in wages.occupations) and 'meet the program' links for each area.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/area" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["jobs", "meet"],
+        "properties": {
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["soc", "title"],
+              "properties": {
+                "soc": { "type": "string", "pattern": "^\\d{2}-\\d{4}$" },
+                "title": { "type": "string", "minLength": 1 },
+                "majors": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+              }
+            }
+          },
+          "note": { "type": "string" },
+          "meet": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "text"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "text": { "type": "string" },
+                "url": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "math_placement": {
+      "description": "EvCC's high school transcript math placement grid, used by the 'Where do I start in math?' self-check. An estimate only: official placement comes from Enrollment Services.",
+      "type": "object",
+      "required": ["checked", "verified", "sources", "years", "ladder", "courses", "gpa", "other_routes", "how"],
+      "properties": {
+        "checked": { "type": "string" },
+        "verified": { "enum": ["yes", "partial", "no"] },
+        "about": { "type": "string" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/url" } },
+        "years": { "type": "integer", "minimum": 1 },
+        "ladder": { "type": "array", "items": { "$ref": "#/$defs/courseCode" } },
+        "courses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "grades"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "label": { "type": "string" },
+              "examples": { "type": "string" },
+              "grades": { "type": "array", "items": { "$ref": "#/$defs/placementRule" } }
+            }
+          }
+        },
+        "gpa": { "type": "array", "items": { "$ref": "#/$defs/placementRule" } },
+        "ged": { "type": "array", "items": { "$ref": "#/$defs/placementRule" } },
+        "other_routes": { "type": "array", "items": { "type": "string" } },
+        "how": { "type": "string" },
+        "how_url": { "$ref": "#/$defs/url" }
+      }
     }
   },
 
   "$defs": {
+    "placementRule": {
+      "type": "object",
+      "required": ["min", "start"],
+      "properties": {
+        "min": { "type": ["string", "number"] },
+        "start": { "$ref": "#/$defs/courseCode" },
+        "also": { "type": "array", "items": { "$ref": "#/$defs/courseCode" } },
+        "note": { "type": "string" },
+        "confirm": { "type": "string" }
+      }
+    },
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
     "area": { "enum": ["engineering", "cs", "it", "amtec", "science", "health"] },
     "courseCode": { "type": "string", "pattern": "^[A-Z][A-Z& ]*\\s\\d{2,3}[A-Z]?$" },

@@ -104,6 +104,24 @@ for c in data["careers"]:
             if code not in courses:
                 err(f"career {c['id']}: cert '{cert['name']}' names course '{code}', which is not in courses")
 
+socs = {o["soc"] for o in data["wages"]["occupations"]}
+for area, ex in data.get("area_explore", {}).items():
+    for j in ex["jobs"]:
+        if j["soc"] not in socs:
+            err(f"area_explore {area}: job '{j['title']}' names SOC {j['soc']}, which is not in wages.occupations")
+        for m in j.get("majors", []):
+            if m not in majors:
+                err(f"area_explore {area}: job '{j['title']}' names major '{m}', which is not in majors")
+
+mp = data.get("math_placement")
+if mp:
+    for rule in [g for c in mp["courses"] for g in c["grades"]] + mp["gpa"] + mp.get("ged", []):
+        if rule["start"] not in mp["ladder"]:
+            err(f"math_placement: start '{rule['start']}' is not in the ladder")
+    for code in mp["ladder"]:
+        if code not in courses:
+            warn(f"math_placement: ladder course '{code}' is not in courses")
+
 
 def walk(node, code):
     if "course" in node and node["course"] not in courses:
