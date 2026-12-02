@@ -168,6 +168,15 @@ svg.map{display:block}
 .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--ink-3);display:inline-grid;place-items:center;margin-top:2px;font-size:11px;line-height:1}
 .ck.y{background:var(--ok);border-color:var(--ok);color:#fff}
 .ck.part{border-color:var(--ok)}
+button.ck{padding:0;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer;flex:none}
+button.ck.y{background:var(--ok);color:#fff}
+button.ck:hover{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 25%,transparent)}
+.ckpop{position:absolute;z-index:1000;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px 12px;min-width:220px;max-width:min(360px,92vw)}
+.ckpop-t{font-weight:600;font-size:.85rem;margin-bottom:6px}
+.ckpop ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px;max-height:50vh;overflow:auto}
+.ckpop li{display:flex;gap:8px;align-items:flex-start;font-size:.85rem}
+.ckpop .btn{padding:5px 10px;font-size:.8rem}
+@media print{.ckpop,.ck-hint{display:none}}
 .cr-sm{font:500 .75rem var(--f-mono);color:var(--ink-3);white-space:nowrap}
 .bar{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok)}
@@ -994,6 +1003,41 @@ function selectCourse(c){ if(c)rememberFocus(); const was=S.drawer; S.sel=c; if(
 function openDrawer(tab){rememberFocus();S.ptab=tab;S.drawer=true;renderPanel();focusDrawer()}
 function restoreFocus(){ const el=S.lastFocus&&document.querySelector(S.lastFocus); if(el)el.focus({preventScroll:true}); S.lastFocus=null }
 function closeDrawer(){S.drawer=false;S.sel=null;paintTrace();traceRoute();renderPanel();restoreFocus()}
+// ---- check-off boxes: a student can tick anything they've completed, on every checklist ----------
+// act.k: "course" (v = code), "pick" (v = codes "A|B", n = how many to choose; opens a small list),
+// "slot" (v = slot index in the program), "key" (v = a non-course step, kept in S.checks),
+// "quarter" (v = codes, s = slot indexes: everything planned for that quarter). Kept in this browser only.
+function ckBox(done,act,label,partial){
+  if(!act)return`<span class="ck${done?" y":partial?" part":""}">${done?"✓":""}</span>`;
+  const a=v=>esc(Array.isArray(v)?v.join("|"):String(v??""));
+  return`<button type="button" class="ck${done?" y":partial?" part":""}" role="checkbox" aria-checked="${done?"true":partial?"mixed":"false"}" aria-label="${esc((done?"Completed: ":"Mark completed: ")+label)}" title="${done?"Completed. Click to undo":"Mark as completed"}" data-ck="${a(act.k)}" data-ckv="${a(act.v)}"${act.n!=null?` data-ckn="${a(act.n)}"`:""}${act.s?` data-cks="${a(act.s)}"`:""}${act.l?` data-ckl="${a(act.l)}"`:""}>${done?"✓":""}</button>`}
+// the act for a set of course codes: one code = that course, several = choose from a list, none = a manual tick
+function codesAct(codes,n,key){ const k=(codes||[]).filter(c=>D.courses[c]); if(k.length===1&&(codes.length===1||n===1))return{k:"course",v:k[0]}; if(k.length)return{k:"pick",v:k,n:n||0}; return{k:"key",v:key} }
+const keyDone=k=>S.checks.has(k);
+function afterCheck(){ if(S.view==="map")paint(); else rerender(); if(S.drawer)renderPanel() }
+function markDone(c,on){ if(on){S.done.add(c); if(pinsNow()[c])setPin(c,null)} else S.done.delete(c) }
+function ckAct(b){ const k=b.dataset.ck, v=b.dataset.ckv||"";
+  if(k==="course")return toggleDone(v);
+  if(k==="pick")return openCkPop(b);
+  if(k==="slot"){ const i=+v; setSlotDone(i,!slotDoneSet().has(i)); return afterCheck() }
+  if(k==="key"){ S.checks.has(v)?S.checks.delete(v):S.checks.add(v); store.set("checks",[...S.checks]); return afterCheck() }
+  if(k==="quarter"){ const cs=v?v.split("|"):[], ss=(b.dataset.cks||"").split("|").filter(x=>x!=="").map(Number), sd=slotDoneSet();
+    const all=cs.every(c=>S.done.has(c))&&ss.every(i=>sd.has(i)); cs.forEach(c=>markDone(c,!all)); ss.forEach(i=>setSlotDone(i,!all)); store.set("done",[...S.done]);
+    toast(all?"Marked not completed":(b.dataset.ckl||"Those classes")+" marked completed. They move out of the plan."); return afterCheck() } }
+function openCkPop(b){ closeCkPop(); const cs=(b.dataset.ckv||"").split("|").filter(c=>D.courses[c]), n=+(b.dataset.ckn||0);
+  const pop=document.createElement("div"); pop.className="ckpop"; pop.setAttribute("role","dialog"); pop.setAttribute("aria-label","Completed classes");
+  const draw=()=>{ pop.innerHTML=`<div class="ckpop-t">${n===1?"Which one did you take?":n>1?`Which ${n} did you take?`:"Which have you completed?"}</div><ul>${cs.map(c=>`<li><button type="button" class="ck${S.done.has(c)?" y":""}" role="checkbox" aria-checked="${S.done.has(c)}" aria-label="${esc(c+" "+(C(c).title||""))}" data-pc="${esc(c)}">${S.done.has(c)?"✓":""}</button><span><b>${esc(c)}</b> ${esc(C(c).short||C(c).title||"")}</span></li>`).join("")}</ul><button type="button" class="btn ghost" data-pclose>Done</button>`;
+    $$("[data-pc]",pop).forEach(x=>x.onclick=ev=>{ ev.stopPropagation(); const c=x.dataset.pc, on=!S.done.has(c); markDone(c,on); store.set("done",[...S.done]); afterCheck();
+      if(n===1&&on)return closeCkPop(true); draw(); const f=$(`[data-pc="${CSS.escape(c)}"]`,pop); if(f)f.focus() });
+    $("[data-pclose]",pop).onclick=ev=>{ev.stopPropagation();closeCkPop(true)} };
+  draw(); document.body.appendChild(pop); S.ckPop={pop,from:b.dataset.ckv};
+  const r=b.getBoundingClientRect(), vw=document.documentElement.clientWidth;
+  pop.style.top=(window.scrollY+r.bottom+6)+"px"; pop.style.left=(window.scrollX+Math.max(8,Math.min(r.left,vw-pop.offsetWidth-8)))+"px";
+  setTimeout(()=>document.addEventListener("click",ckOutside),0); document.addEventListener("keydown",ckEsc); const f=$("[data-pc]",pop); if(f)f.focus() }
+function closeCkPop(refocus){ const o=S.ckPop; if(o){ o.pop.remove(); S.ckPop=null; if(refocus){ const b=$(`button[data-ck="pick"][data-ckv="${CSS.escape(o.from)}"]`); if(b)b.focus() } }
+  document.removeEventListener("click",ckOutside); document.removeEventListener("keydown",ckEsc) }
+const ckOutside=e=>{ if(S.ckPop&&!S.ckPop.pop.contains(e.target))closeCkPop() };
+const ckEsc=e=>{ if(e.key==="Escape")closeCkPop(true) };
 function toggleDone(c){S.done.has(c)?S.done.delete(c):(S.done.add(c),pinsNow()[c]&&setPin(c,null)); store.set("done",[...S.done]); if(S.view==="map")paint(); else rerender(); renderPanel()}
 
 /* ---------- panel ---------- */
@@ -1057,13 +1101,14 @@ function degreePanel(){
   let earned=0;
   const groups=p.groups.map(g=>{ let ge=0; const rows=g.items.map(it=>{const d=itemDone(it); const cr=it.credits||(it.course?crNum(it.course):it.one_of?crNum(it.one_of[0]):5); if(d)ge+=cr;
       const label=it.course?chip(it.course)+` <span class="rowt">${esc(C(it.course).short||C(it.course).title)}</span>`:it.one_of?it.one_of.map(chip).join(' <span class="rowt">or</span> '):`<b>${esc(it.label)}</b>`;
-      return`<li><span class="ck${d?" y":""}">${d?"✓":""}</span><span>${label}${it.hint?`<div class="rowt">${esc(it.hint)}</div>`:""}</span><span class="cr-sm">${esc(it.credits||(it.course?fmtCr(it.course):""))}</span></li>`}).join(""); earned+=g.capped?Math.min(ge,g.credits):ge;
+      const si=!it.course&&!it.one_of?slotList(p).indexOf(it):-1, act=it.course?{k:"course",v:it.course}:it.one_of?codesAct(it.one_of,1,"slotlike:"+it.one_of.join("|")):si>=0?{k:"slot",v:si}:null;
+      return`<li>${ckBox(d,act,it.course?it.course+" "+C(it.course).title:it.one_of?it.one_of.join(" or "):it.label)}<span>${label}${it.hint?`<div class="rowt">${esc(it.hint)}</div>`:""}</span><span class="cr-sm">${esc(it.credits||(it.course?fmtCr(it.course):""))}</span></li>`}).join(""); earned+=g.capped?Math.min(ge,g.credits):ge;
     return`<div><div class="sect-t">${esc(g.label)} · ${g.credits} cr${g.min_grade?" · min "+g.min_grade:""}</div><ul class="reqlist">${rows}</ul>${g.note&&S.advisor?`<div class="rowt" style="margin-top:6px">${esc(g.note)}</div>`:""}</div>`}).join("");
   let spec=""; if(!p.spec.credits)spec=""; else if(sp.none)spec=`<div><div class="sect-t">Specialization · ${p.spec.credits} cr</div><div class="note">${esc(sp.reason)}</div></div>`;
-  else{ const rows=[]; (sp.courses||[]).forEach(c=>{const d=S.done.has(c);if(d)earned+=crNum(c);rows.push(`<li><span class="ck${d?" y":""}">${d?"✓":""}</span><span>${chip(c)} <span class="rowt">${esc(C(c).short||C(c).title)}</span></span><span class="cr-sm">${esc(fmtCr(c))}</span></li>`)});
-    (sp.one_of||[]).forEach(a=>{const d=a.some(c=>S.done.has(c));if(d)earned+=crNum(a[0]);rows.push(`<li><span class="ck${d?" y":""}">${d?"✓":""}</span><span>${a.map(chip).join(' <span class="rowt">or</span> ')}</span><span class="cr-sm">5</span></li>`)});
-    if(sp.choose){const n=sp.choose.from.filter(c=>S.done.has(c)).length;rows.push(`<li><span class="ck${n>=sp.choose.pick?" y":n?" part":""}">${n>=sp.choose.pick?"✓":""}</span><span><b>Choose ${sp.choose.pick}</b>${sp.choose.from.length?" of "+sp.choose.from.map(chip).join(" "):" more course with your advisor"}</span><span class="cr-sm"></span></li>`)}
-    (sp.later||[]).forEach(c=>{const d=S.done.has(c);rows.push(`<li><span class="ck${d?" y":""}">${d?"✓":""}</span><span>${chip(c)} <span class="rowt">* BS course, take if room</span></span><span class="cr-sm">${esc(fmtCr(c))}</span></li>`)});
+  else{ const rows=[]; (sp.courses||[]).forEach(c=>{const d=S.done.has(c);if(d)earned+=crNum(c);rows.push(`<li>${ckBox(d,{k:"course",v:c},c+" "+C(c).title)}<span>${chip(c)} <span class="rowt">${esc(C(c).short||C(c).title)}</span></span><span class="cr-sm">${esc(fmtCr(c))}</span></li>`)});
+    (sp.one_of||[]).forEach(a=>{const d=a.some(c=>S.done.has(c));if(d)earned+=crNum(a[0]);rows.push(`<li>${ckBox(d,codesAct(a,1,"spec:"+a.join("|")),a.join(" or "))}<span>${a.map(chip).join(' <span class="rowt">or</span> ')}</span><span class="cr-sm">5</span></li>`)});
+    if(sp.choose){const n=sp.choose.from.filter(c=>S.done.has(c)).length, ck="spec:"+S.major+":"+(sp.key||"")+":choose", man=!sp.choose.from.length;rows.push(`<li>${ckBox(man?keyDone(ck):n>=sp.choose.pick,man?{k:"key",v:ck}:codesAct(sp.choose.from,sp.choose.pick,ck),"Choose "+sp.choose.pick,!man&&n>0)}<span><b>Choose ${sp.choose.pick}</b>${sp.choose.from.length?" of "+sp.choose.from.map(chip).join(" "):" more course with your advisor"}</span><span class="cr-sm"></span></li>`)}
+    (sp.later||[]).forEach(c=>{const d=S.done.has(c);rows.push(`<li>${ckBox(d,{k:"course",v:c},c+" "+C(c).title)}<span>${chip(c)} <span class="rowt">* BS course, take if room</span></span><span class="cr-sm">${esc(fmtCr(c))}</span></li>`)});
     spec=`<div><div class="sect-t">Specialization · ${esc(D.majors[S.major])}${sp.key?" · "+esc(sp.key):""} · ${p.spec.credits}+ cr</div><ul class="reqlist">${rows.join("")}</ul>${sp.note?`<div class="note" style="margin-top:8px">${esc(sp.note)}</div>`:""}</div>`}
   const pct=Math.min(100,Math.round(earned/p.total*100));
   return`<div class="ph"><div class="eyebrow">${esc(p.credential)}${S.advisor?" · "+esc(p.code):""}</div><h2>${esc(p.name)}</h2><h3>${p.total} credits minimum</h3>
@@ -1079,8 +1124,8 @@ function transferPanel(){
   if(!sp)return head+`<div class="pb"><p class="empty">We don't have ${esc(D.majors[S.major])} data for ${esc(s.short)}. It may not offer this major. Try another university, or check the Compare view.</p></div>`;
   const a=sp.admission||{};
   const req=["admission","pre-transfer","degree","recommended"].map(cat=>{const rs=sp.requirements.filter(r=>r.category===cat);if(!rs.length)return"";
-    return`<div><div class="sect-t"><span class="catpill c-${cat}">${CAT[cat].s}</span> ${CAT[cat].l}</div><ul class="reqlist">${rs.map(r=>{const d=r.courses.length&&reqDone(r);
-      return`<li><span class="ck${d?" y":""}">${d?"✓":""}</span><span>${r.courses.length?(isChoiceReq(r)?'<span class="rowt">Choose one:</span> ':"")+optsOf(r).map(o=>o.map(c=>D.courses[c]?chip(c):`<b>${esc(c)}</b>`).join(" ")).join(' <span class="rowt">or</span> '):""}${r.note?`<div class="rowt">${esc(r.note)}</div>`:""}</span><span class="cr-sm">${r.min_grade?"≥"+esc(r.min_grade):""}</span></li>`}).join("")}</ul></div>`}).join("");
+    return`<div><div class="sect-t"><span class="catpill c-${cat}">${CAT[cat].s}</span> ${CAT[cat].l}</div><ul class="reqlist">${rs.map(r=>{const uk=`uni:${s.id}:${S.major}:${r.courses.join("+")||r.note||""}`, act=codesAct(r.courses,isChoiceReq(r)&&optsOf(r).every(o=>o.length===1)?1:0,uk), d=act.k==="key"?keyDone(uk):r.courses.length&&reqDone(r);
+      return`<li>${ckBox(d,act,r.courses.length?reqText(r):(r.note||"Requirement"))}<span>${r.courses.length?(isChoiceReq(r)?'<span class="rowt">Choose one:</span> ':"")+optsOf(r).map(o=>o.map(c=>D.courses[c]?chip(c):`<b>${esc(c)}</b>`).join(" ")).join(' <span class="rowt">or</span> '):""}${r.note?`<div class="rowt">${esc(r.note)}</div>`:""}</span><span class="cr-sm">${r.min_grade?"≥"+esc(r.min_grade):""}</span></li>`}).join("")}</ul></div>`}).join("");
   const ch=(sp.choose_groups||[]).map(g=>`<div class="note"><b>Choose ${g.pick}:</b> ${g.courses.map(chip).join(" ")}${g.note?`<div class="rowt">${esc(g.note)}</div>`:""}</div>`).join("");
   return head+`<div class="pb">
    <dl class="kv">${a.model?`<dt>Admission</dt><dd>${esc(a.model)}</dd>`:""}${a.deadlines?`<dt>Deadline</dt><dd>${esc(a.deadlines)}</dd>`:""}${a.start_terms?`<dt>Starts</dt><dd>${esc(a.start_terms)}</dd>`:""}${a.min_gpa?`<dt>GPA</dt><dd>${esc(a.min_gpa)}</dd>`:""}</dl>
@@ -1677,7 +1722,7 @@ function openStartOver(){ const d=dlg(), n=Object.keys(pinsNow()).length;
    <div class="dlg-f"><button class="btn ghost" value="cancel">Cancel</button></div></form>`;
   d.onclose=()=>{ if(d.returnValue==="moves")undoMoves(); else if(d.returnValue==="all")startNewSchedule() };
   d.returnValue=""; d.showModal() }
-function startNewSchedule(){ S.done.clear(); store.set("done",[]); S.doneSlots={}; store.set("doneSlots",{});
+function startNewSchedule(){ S.done.clear(); store.set("done",[]); S.doneSlots={}; store.set("doneSlots",{}); S.checks.clear(); store.set("checks",[]);
   const fresh=JSON.parse(JSON.stringify(PLAN0)); Object.keys(S.plan).forEach(k=>delete S.plan[k]); Object.assign(S.plan,fresh); store.set("plan",S.plan);
   if(S.drawer)closeDrawer(); renderTrip(); rerender(); window.scrollTo({top:0,behavior:"smooth"}); toast("New schedule started") }
 
@@ -1781,20 +1826,20 @@ function checklistModel(){
   // part 1: EvCC degree
   p.groups.forEach(g=>secs.push({part:"evcc",title:g.label,group:deg,sub:`${g.credits} credits${g.min_grade?" · minimum grade "+g.min_grade:""}`,
     items:g.items.map(x=>{
-      if(x.course){core.add(x.course);return it(`${x.course} ${C(x.course).title}`,S.done.has(x.course),{cr:crOf(x.course),codes:[x.course]})}
-      if(x.one_of){x.one_of.forEach(c=>opt.add(c));return it(x.one_of.map(c=>`${c} ${C(c).short||C(c).title}`).join("  OR  "),x.one_of.some(c=>S.done.has(c)),{cr:(x.credits||crNum(x.one_of[0]))+" cr",note:x.hint||"",codes:x.one_of,choice:true})}
-      return it(x.label,false,{cr:(x.credits||5)+" cr",note:x.hint||"",codes:[]})})}));
+      if(x.course){core.add(x.course);return it(`${x.course} ${C(x.course).title}`,S.done.has(x.course),{cr:crOf(x.course),codes:[x.course],act:{k:"course",v:x.course}})}
+      if(x.one_of){x.one_of.forEach(c=>opt.add(c));return it(x.one_of.map(c=>`${c} ${C(c).short||C(c).title}`).join("  OR  "),x.one_of.some(c=>S.done.has(c)),{cr:(x.credits||crNum(x.one_of[0]))+" cr",note:x.hint||"",codes:x.one_of,choice:true,act:codesAct(x.one_of,1,"slotlike:"+x.one_of.join("|"))})}
+      const si=slotList(p).indexOf(x); return it(x.label,si>=0&&slotDoneSet(p).has(si),{cr:(x.credits||5)+" cr",note:x.hint||"",codes:[],act:si>=0?{k:"slot",v:si}:{k:"key",v:"slot:"+p.id+":"+x.label}})})}));
   const seenSpec=new Set();
   if(p.spec.credits)S.schools.forEach(sid=>{const sp=getSpec(p,S.major,sid);
     specIn[sid]=new Set(sp.none?[]:sp.courses||[]); specOpt[sid]=new Set(sp.none?[]:[...(sp.one_of||[]).flat(),...(sp.choose?sp.choose.from:[]),...(sp.later||[])]);
     const key=sp.src==="catalog"?sp.key:sid; if(sp.none||seenSpec.has(key))return; seenSpec.add(key);
-    const items=[];(sp.courses||[]).forEach(c=>items.push(it(`${c} ${C(c).title}`,S.done.has(c),{cr:crOf(c),codes:[c]})));
-    (sp.one_of||[]).forEach(a=>items.push(it(a.map(c=>`${c} ${C(c).short||C(c).title}`).join("  OR  "),a.some(c=>S.done.has(c)),{codes:a,choice:true})));
-    if(sp.choose)items.push(it(sp.choose.from.length?`Choose ${sp.choose.pick}: ${sp.choose.from.join(", ")}`:`Choose ${sp.choose.pick} more course with your advisor`,sp.choose.from.filter(c=>S.done.has(c)).length>=sp.choose.pick,{codes:sp.choose.from,choice:true}));
-    (sp.later||[]).forEach(c=>items.push(it(`${c} ${C(c).title}`,S.done.has(c),{cr:crOf(c),note:"Optional: BS course you can take early",codes:[c],choice:true})));
+    const items=[];(sp.courses||[]).forEach(c=>items.push(it(`${c} ${C(c).title}`,S.done.has(c),{cr:crOf(c),codes:[c],act:{k:"course",v:c}})));
+    (sp.one_of||[]).forEach(a=>items.push(it(a.map(c=>`${c} ${C(c).short||C(c).title}`).join("  OR  "),a.some(c=>S.done.has(c)),{codes:a,choice:true,act:codesAct(a,1,"spec:"+a.join("|"))})));
+    if(sp.choose){const ck="spec:"+S.major+":"+key+":choose", man=!sp.choose.from.length; items.push(it(sp.choose.from.length?`Choose ${sp.choose.pick}: ${sp.choose.from.join(", ")}`:`Choose ${sp.choose.pick} more course with your advisor`,man?keyDone(ck):sp.choose.from.filter(c=>S.done.has(c)).length>=sp.choose.pick,{codes:sp.choose.from,choice:true,act:man?{k:"key",v:ck}:codesAct(sp.choose.from,sp.choose.pick,ck)}))}
+    (sp.later||[]).forEach(c=>items.push(it(`${c} ${C(c).title}`,S.done.has(c),{cr:crOf(c),note:"Optional: BS course you can take early",codes:[c],choice:true,act:{k:"course",v:c}})));
     const nm=sp.src==="catalog"?(sp.key==="UW Bothell"?"UW Bothell":sp.key):D.schools.find(x=>x.id===sid).short;
     secs.push({part:"evcc",title:`Specialization: ${D.majors[S.major]} (${nm})`,group:deg,sub:`${p.spec.credits}+ credits${sp.src==="school"?" · based on the university's own requirements; confirm with an advisor":""}`,items})});
-  secs.push({part:"evcc",title:"Other EvCC graduation requirements",group:deg,items:[it("One Diversity course (D or better)",false),it("30+ credits earned at EvCC",false),it("2.0 cumulative GPA",false),it("Apply for graduation",false)]});
+  secs.push({part:"evcc",title:"Other EvCC graduation requirements",group:deg,items:["One Diversity course (D or better)","30+ credits earned at EvCC","2.0 cumulative GPA","Apply for graduation"].map(t=>{const k="grad:"+p.id+":"+t;return it(t,keyDone(k),{act:{k:"key",v:k}})})});
   // part 2: universities, each on its own
   sl.filter(x=>schoolProg(x)).forEach(sch=>{const sp=schoolProg(sch); if(!sp)return; const a=sp.admission||{};
     const cov=new Set([...core,...(specIn[sch.id]||[])]), alt=new Set([...opt,...(specOpt[sch.id]||[])]);
@@ -1802,22 +1847,25 @@ function checklistModel(){
       if(os.some(o=>o.every(c=>cov.has(c))))return{k:"in"}; const ch=os.find(o=>o.every(c=>cov.has(c)||alt.has(c))); if(ch)return{k:"choice",c:ch.filter(c=>!cov.has(c))};
       if(os.length>1)return{k:"extra"}; const out=os[0].filter(c=>!cov.has(c)&&!alt.has(c)); return{k:"extra",c:out.length<os[0].length?out:null} };
     const items=[];["admission","pre-transfer","degree","recommended"].forEach(cat=>sp.requirements.filter(q=>q.category===cat).forEach(q=>{
-      const known=q.courses.filter(c=>D.courses[c]); const done=known.length&&reqDone(q);
+      const known=q.courses.filter(c=>D.courses[c]);
       const text=q.courses.length?(q.courses.length===1&&D.courses[q.courses[0]]?`${q.courses[0]} ${C(q.courses[0]).title}`:reqText(q)):(q.note||"See notes");
-      items.push(it(text,done,{tag:CAT[cat].l,cat,note:q.courses.length?(q.min_grade?"Min grade "+q.min_grade+".":""):"",codes:known,fit:fitOf(q)}))}));
+      const uk=`uni:${sch.id}:${S.major}:${q.courses.join("+")||q.note||""}`, act=codesAct(q.courses,isChoiceReq(q)&&optsOf(q).every(o=>o.length===1)?1:0,uk), done=act.k==="key"?keyDone(uk):known.length&&reqDone(q);
+      items.push(it(text,done,{tag:CAT[cat].l,cat,note:q.courses.length?(q.min_grade?"Min grade "+q.min_grade+".":""):"",codes:known,fit:fitOf(q),act}))}));
     (sp.choose_groups||[]).forEach(g=>{const known=g.courses.filter(c=>D.courses[c]); const f=known.filter(c=>cov.has(c)).length>=g.pick?{k:"in"}:known.some(c=>cov.has(c)||alt.has(c))?{k:"choice"}:known.length?{k:"extra"}:null;
-      items.push(it(`Choose ${g.pick}: ${g.courses.join(", ")}`,g.courses.filter(c=>S.done.has(c)).length>=g.pick,{tag:CAT[g.category||"degree"].l,cat:g.category||"degree",codes:known,fit:f}))});
-    items.push(it(`Apply: ${a.deadlines||"check the university's deadline"}`,false,{tag:"Deadline"}));
+      const gk=`uni:${sch.id}:${S.major}:choose:${g.courses.join("+")}`, ga=codesAct(g.courses,g.pick,gk);
+      items.push(it(`Choose ${g.pick}: ${g.courses.join(", ")}`,ga.k==="key"?keyDone(gk):g.courses.filter(c=>S.done.has(c)).length>=g.pick,{tag:CAT[g.category||"degree"].l,cat:g.category||"degree",codes:known,fit:f,act:ga}))});
+    const ak=`apply:${sch.id}:${S.major}`; items.push(it(`Apply: ${a.deadlines||"check the university's deadline"}`,keyDone(ak),{tag:"Deadline",act:{k:"key",v:ak}}));
     const fits=items.filter(i=>i.fit), nIn=fits.filter(i=>i.fit.k==="in").length, nEx=fits.filter(i=>i.fit.k==="extra").length;
     const summary=fits.length?`${nIn} of ${fits.length} course requirements are already in your EvCC degree.${nEx?` ${nEx} ${nEx===1?"is":"are"} not, so plan for ${nEx===1?"it":"them"}.`:""}`:"";
     secs.push({part:"uni",sid:sch.id,short:sch.short,abbr:sch.abbr||sch.short,degree:sp.degree,adm:a,title:`${sch.short}: ${sp.degree}`,group:"Universities",sub:[a.model,a.min_gpa?"GPA: "+a.min_gpa:"",a.start_terms?"Starts: "+a.start_terms:""].filter(Boolean).join(" · "),summary,url:uniUrl(sch,sp),items})});
   if(S.goal==="work"){ const car=CAREER(S.major);
-    if(car){ if(car.certs.length)secs.push({part:"career",title:"Industry certifications",group:"Career: "+car.name,sub:"Courses aligned to each exam. Ask your instructor about exam vouchers.",items:car.certs.map(ct=>it(ct.name,ct.courses.every(c=>S.done.has(c)),{note:"Prepared by "+ct.courses.join(", ")+(ct.voucher?" · voucher offered":"")+(ct.note?" · "+ct.note:"")}))});
+    if(car){ if(car.certs.length)secs.push({part:"career",title:"Industry certifications",group:"Career: "+car.name,sub:"Courses aligned to each exam. Ask your instructor about exam vouchers.",items:car.certs.map(ct=>{const k="cert:"+car.id+":"+ct.name, ready=ct.courses.length&&ct.courses.every(c=>S.done.has(c));return it(ct.name,keyDone(k),{note:"Prepared by "+ct.courses.join(", ")+(ct.voucher?" · voucher offered":"")+(ct.note?" · "+ct.note:"")+(ready&&!keyDone(k)?" · You've finished these classes: check this off when you pass the exam":""),act:{k:"key",v:k}})})});
       const ata=p.credential!=="AAS-T"; if(car.area==="it")secs.push({part:"career",title:"Keep going later: BAS and BS options",group:"Career: "+car.name,sub:"With an IT "+(ata?"ATA":"AAS-T")+". Confirm with each school.",items:(D.it_entry||[]).map(r=>it(r.program,false,{note:ata?r.ata:r.aas_t,plain:true}))});
       else if((car.next||[]).length)secs.push({part:"career",title:"Keep going later: BAS and BS options",group:"Career: "+car.name,sub:"With an ATA. Confirm with each school.",items:car.next.map(n=>{const sc=D.schools.find(x=>x.id===n.school);return it(n.program+(sc?", "+sc.short:""),false,{note:n.note||"",plain:true})})}) } }
   // plan and notes
   if(S.routeOn)secs.push({part:"other",title:"Draft quarter plan",group:"Plan",sub:"Built from catalog prerequisites and typical offerings. Check the class schedule before registering.",
-    items:r.quarters.map(q=>it(`${TNAME[q.term]} ${q.year}: ${q.items.map(x=>x.c?withLab(x.c):(({HUM:"Humanities",SS:"Social Science",HUMSS:"Hum/Soc Sci",SCI:"Lab science",SPEC:"Specialization",ELEC:"Elective"}[x.slot.slot]||x.slot.label))).join(", ")}`,false,{cr:q.credits+" cr"}))});
+    items:r.quarters.map(q=>{const cs=q.items.filter(x=>x.c).map(x=>x.c), ss=q.items.filter(x=>x.slot).map(x=>slotList(p).indexOf(x.slot)).filter(i=>i>=0);
+      return it(`${TNAME[q.term]} ${q.year}: ${q.items.map(x=>x.c?withLab(x.c):(({HUM:"Humanities",SS:"Social Science",HUMSS:"Hum/Soc Sci",SCI:"Lab science",SPEC:"Specialization",ELEC:"Elective"}[x.slot.slot]||x.slot.label))).join(", ")}`,false,{cr:q.credits+" cr",act:{k:"quarter",v:cs,s:ss,l:`${TNAME[q.term]} ${q.year} classes`}})})});
   if(S.advisor){const ns=D.advisor_notes.filter(noteApplies); if(ns.length)secs.push({part:"other",title:"Advising notes",group:"Advisor",items:ns.map(n=>it(n.text,false,{note:n.source+", "+n.date,plain:true}))})}
   const goal=S.goal==="work"?`Go to work in ${CAREER(S.major)?CAREER(S.major).name:D.majors[S.major]} with the ${p.name} ${p.credential}.${S.routeOn?` Starting ${TNAME[S.plan.start]} ${S.plan.year}.`:""}`:`${D.majors[S.major]} at ${selSchools().filter(x=>schoolProg(x)).map(x=>x.short).join(", ")}.${S.routeOn?` Starting ${TNAME[S.plan.start]} ${S.plan.year} in ${S.plan.math}.`:""}`;
   const parts=["evcc","uni","career","other"].filter(k=>secs.some(s=>s.part===k)).map((k,i)=>({k,n:i+1,title:PARTDEF[k].t,
@@ -1849,12 +1897,12 @@ function sbsModel(m){
   const ex=[], keys=new Set(), cname=c=>`${c} ${C(c).short||C(c).title}`;
   cols.forEach(col=>{ const sp=col.sp;
     const addChoice=(cs,pick)=>{ if(cs.filter(c=>seen.has(c)).length>=pick)return; const key=pick+":"+cs.slice().sort().join("|"); if(keys.has(key))return; keys.add(key);
-      ex.push({codes:cs,i:{text:`Choose ${pick===1?"one":pick}: ${cs.map(cname).join(pick===1?" or ":", ")}`,done:cs.filter(c=>S.done.has(c)).length>=pick,codes:cs,isChoice:true}}) };
+      ex.push({codes:cs,i:{text:`Choose ${pick===1?"one":pick}: ${cs.map(cname).join(pick===1?" or ":", ")}`,done:cs.filter(c=>S.done.has(c)).length>=pick,codes:cs,isChoice:true,act:{k:"pick",v:cs,n:pick}}}) };
     const addSets=os=>{ if(os.every(o=>o.length===1))return addChoice(os.map(o=>o[0]),1); if(os.some(o=>o.every(c=>seen.has(c))))return; const key="s:"+os.map(o=>o.slice().sort().join("+")).sort().join("|"); if(keys.has(key))return; keys.add(key);
-      const cs=[...new Set(os.flat())]; ex.push({codes:cs,i:{text:"Choose one: "+os.map(o=>o.join(" + ")).join(" or "),done:os.some(o=>o.every(c=>S.done.has(c))),codes:cs,isChoice:true}}) };
+      const cs=[...new Set(os.flat())]; ex.push({codes:cs,i:{text:"Choose one: "+os.map(o=>o.join(" + ")).join(" or "),done:os.some(o=>o.every(c=>S.done.has(c))),codes:cs,isChoice:true,act:{k:"pick",v:cs,n:0}}}) };
     sp.requirements.forEach(q=>{ const cs=q.courses.filter(c=>D.courses[c]); if(!cs.length)return;
       if(isChoiceReq(q)&&cs.length>1)addSets(optsOf(q).map(o=>o.filter(c=>D.courses[c])).filter(o=>o.length));
-      else cs.forEach(c=>{ if(seen.has(c)||keys.has(c))return; keys.add(c); ex.push({codes:[c],i:{text:`${c} ${C(c).title}`,done:S.done.has(c),cr:fmtCr(c)?fmtCr(c)+" cr":"",codes:[c]}}) }) });
+      else cs.forEach(c=>{ if(seen.has(c)||keys.has(c))return; keys.add(c); ex.push({codes:[c],i:{text:`${c} ${C(c).title}`,done:S.done.has(c),cr:fmtCr(c)?fmtCr(c)+" cr":"",codes:[c],act:{k:"course",v:c}}}) }) });
     (sp.choose_groups||[]).forEach(g=>{ const cs=g.courses.filter(c=>D.courses[c]); if(cs.length)addChoice(cs,g.pick) }) });
   const li=c=>LANES.findIndex(l=>l.id===laneOf(c)); ex.sort((a,b)=>li(a.codes[0])-li(b.codes[0])||a.codes[0].localeCompare(b.codes[0],undefined,{numeric:true}));
   if(ex.length)groups.push({title:"Also required by a university, not in your EvCC degree",extra:true,rows:ex.map(r=>({i:r.i,cells:cols.map(col=>reqCell(r.codes,col.ix,r.i.isChoice))}))});
@@ -1870,13 +1918,14 @@ function sbsModel(m){
 const cellText=(c,dash="not listed")=>!c?dash:c.text!=null?(c.text||dash):CAT[c.cat].l+(c.sets?", "+choiceTxt(c)+": "+c.sets.join(" or "):c.pick?", "+choiceTxt(c)+(c.with&&c.with.length||c.alts.length?" ("+[c.with&&c.with.length?"with "+c.with.join(" + "):"",c.alts.length?"or "+c.alts.join(", "):""].filter(Boolean).join("; ")+")":""):"")+(c.hits?": "+c.hits.join(", "):"");
 function renderChecklist(){
   const m=checklistModel(); const app=$("#app");
-  const li=i=>`<li><span class="ck${i.done?" y":""}" ${i.plain?'style="visibility:hidden"':""}>${i.done?"✓":""}</span><span>${esc(i.text)}${i.note?`<span class="n">${esc(i.note)}</span>`:""}${i.fit?`<span class="fit f-${i.fit.k}">${i.fit.k==="in"?"✓ ":""}${FIT[i.fit.k]}${i.fit.k==="extra"&&i.fit.c?": "+esc(i.fit.c.join(", ")):""}</span>`:""}</span><span class="cr-sm">${esc(i.tag||i.cr||"")}</span></li>`;
+  const box=i=>i.plain?'<span class="ck" style="visibility:hidden"></span>':ckBox(i.done,i.act,i.text);
+  const li=i=>`<li>${box(i)}<span>${esc(i.text)}${i.note?`<span class="n">${esc(i.note)}</span>`:""}${i.fit?`<span class="fit f-${i.fit.k}">${i.fit.k==="in"?"✓ ":""}${FIT[i.fit.k]}${i.fit.k==="extra"&&i.fit.c?": "+esc(i.fit.c.join(", ")):""}</span>`:""}</span><span class="cr-sm">${esc(i.tag||i.cr||"")}</span></li>`;
   const sec=s=>`<section class="${s.part==="uni"?"unicard":"ckblock"}">${s.part==="uni"?qrBlock(s,"inline"):""}<h4>${s.url?`<a class="unilink" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}<span aria-hidden="true"> ↗</span></a>`:esc(s.title)}</h4>${s.sub?`<div class="sub">${esc(s.sub)}</div>`:""}${s.summary?`<div class="sumline">${esc(s.summary)}</div>`:""}<ul>${s.items.map(li).join("")}</ul></section>`;
   const parthd=pt=>`<div class="parthd"><span class="pn" aria-hidden="true">${pt.n}</span><div><h3><span class="sr-only">Part ${pt.n}: </span>${esc(pt.title)}</h3><p>${esc(pt.desc)}</p></div></div>`;
   let body;
   if(m.layout==="sbs"){ const X=sbsModel(m), uniPart=m.parts.find(x=>x.k==="uni");
     const cell=c=>!c?`<td class="uni"><span class="sr-only">Not listed</span></td>`:c.text!=null?(c.link?`<td class="uni tx"><a href="${esc(c.text)}" target="_blank" rel="noopener">${esc(shortUrl(c.text))}</a></td>`:`<td class="uni tx">${esc(c.text)}</td>`):`<td class="uni${c.pick?" ch":""}"><span class="catpill c-${c.cat}" title="${esc(cellText(c))}">${CAT[c.cat].s}</span>${c.pick?`<span class="pickn">${choiceTxt(c)}</span>`:""}${c.sets?`<span class="hit">${esc(c.sets.join(" or "))}</span>`:""}${c.with&&c.with.length?`<span class="hit">with ${esc(c.with.join(" + "))}</span>`:""}${c.alts&&c.alts.length?`<span class="hit">or ${esc(c.alts.join(", "))}</span>`:""}${c.hits?`<span class="hit">${esc(c.hits.join(", "))}</span>`:""}</td>`;
-    const rows=X.groups.map(g=>`<tr class="grp${g.extra?" ex":""}${g.apply?" ap":""}"><th colspan="${X.cols.length+2}" scope="colgroup">${esc(g.title)}</th></tr>`+g.rows.map(r=>`<tr><th class="rowh" scope="row"><span class="in"><span class="ck${r.i.done?" y":""}" ${r.i.plain?'style="visibility:hidden"':""}>${r.i.done?"✓":""}</span><span>${esc(r.i.text)}${r.i.note?`<span class="n">${esc(r.i.note)}</span>`:""}</span></span></th><td class="cr-sm">${esc(r.i.cr||"")}</td>${r.cells.map(cell).join("")}</tr>`).join("")).join("");
+    const rows=X.groups.map(g=>`<tr class="grp${g.extra?" ex":""}${g.apply?" ap":""}"><th colspan="${X.cols.length+2}" scope="colgroup">${esc(g.title)}</th></tr>`+g.rows.map(r=>`<tr><th class="rowh" scope="row"><span class="in">${box(r.i)}<span>${esc(r.i.text)}${r.i.note?`<span class="n">${esc(r.i.note)}</span>`:""}</span></span></th><td class="cr-sm">${esc(r.i.cr||"")}</td>${r.cells.map(cell).join("")}</tr>`).join("")).join("");
     body=`<div class="parthd"><span class="pn pn2" aria-hidden="true">⇄</span><div><h3>Your EvCC degree next to each university</h3><p>Rows are what EvCC needs from you. Each column is one university's transfer requirements, set by that school. A blank cell means the university does not list that course for this major.</p></div></div>
      <div class="legend">${Object.entries(CAT).map(([k,v])=>`<span class="k"><span class="catpill c-${k}">${v.s}</span>${v.l}</span>`).join("")}<span class="k"><span class="pickn">pick 1 of 3</span>a choice: any one of the listed courses counts</span></div>
      <div class="sbs-wrap"><table class="sbs"><caption class="sr-only">EvCC degree requirements compared with each university's transfer requirements</caption><thead><tr><th class="rowh" scope="col">EvCC: ${esc(m.degree)}</th><th scope="col"><span class="sr-only">Credits</span></th>${X.cols.map(c=>`<th class="uni" scope="col">${c.url?`<a class="unilink" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.short)}<span aria-hidden="true"> ↗</span></a>`:esc(c.short)}<small>${esc(c.degree)}</small></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
@@ -1887,7 +1936,7 @@ function renderChecklist(){
   app.innerHTML=`${majorBar("Checklist for:")}<div class="ck-tools"><div class="who"><div class="pick"><label for="ckStudent">Student</label><input type="text" id="ckStudent" value="${esc(m.student)}" placeholder="Name (optional)"></div><div class="pick"><label for="ckAdvisor">Advisor</label><input type="text" id="ckAdvisor" value="${esc(m.advisor)}" placeholder="Name (optional)"></div>
     ${m.hasUni?`<div class="pick"><span class="lbl" id="ckLayLbl">Layout</span><div class="seg" role="group" aria-labelledby="ckLayLbl"><button data-cklay="sep" aria-pressed="${m.layout==="sep"}">Separate lists</button><button data-cklay="sbs" aria-pressed="${m.layout==="sbs"}">Side by side</button></div></div>`:""}</div>
     <div class="acts">${S.canDL?`<button class="btn" id="dlPdf">Download PDF</button><button class="btn ghost" id="dlCsv">Download CSV</button>`:""}<button class="btn ghost" id="ckPrint">Print</button><button class="btn ghost" id="cpTxt">Copy as text</button><button class="btn ghost" id="cpTsv" title="Paste straight into Google Sheets or Excel">Copy for Sheets</button></div></div>
-   <article class="ckdoc${m.layout==="sbs"?" wide":""}" id="ckdoc"><header><h2>${S.goal==="work"?"Career checklist":"Transfer checklist"}</h2><div class="goal">${esc(m.goal)}</div><div class="rowt">${m.student?"Student: "+esc(m.student)+" · ":""}${m.advisor?"Advisor: "+esc(m.advisor)+" · ":""}${esc(m.date)}</div></header>
+   <article class="ckdoc${m.layout==="sbs"?" wide":""}" id="ckdoc"><header><h2>${S.goal==="work"?"Career checklist":"Transfer checklist"}</h2><div class="goal">${esc(m.goal)}</div><div class="rowt">${m.student?"Student: "+esc(m.student)+" · ":""}${m.advisor?"Advisor: "+esc(m.advisor)+" · ":""}${esc(m.date)}</div><p class="rowt ck-hint">Tick the boxes for anything you've already completed. Ticks stay in this browser only.</p></header>
    ${body}
    <p class="rowt">Generated by the EvCC Degree Planner prototype. Requirements change; confirm with an EvCC advisor and each university.</p></article>`;
   const keep=()=>{S.who={student:$("#ckStudent").value,advisor:$("#ckAdvisor").value};store.set("who",S.who)};
@@ -2310,7 +2359,8 @@ async function boot(){
   S.tmAll=!!store.get("tmAll",false); S.tmType=store.get("tmType","all"); S.tmSel="";
   S.routeOn=!!store.get("routeOn",false); $("#routeToggle").checked=S.routeOn; applyRouteToggle(false);
   $("#routeToggle").onchange=e=>{S.routeOn=e.target.checked;store.set("routeOn",S.routeOn);applyRouteToggle(true)};
-  S.done=new Set(store.get("done",[])); S.who=store.get("who",{})||{}; S.advisor=false; S.listView=!!store.get("listView",false); S.ckLayout=store.get("ckLayout","sep")==="sbs"?"sbs":"sep"; Object.assign(S.plan,store.get("plan",{})); if(!S.plan.pins||typeof S.plan.pins!=="object")S.plan.pins={}; S.doneSlots=store.get("doneSlots",{})||{}; dndInit();
+  S.done=new Set(store.get("done",[])); S.who=store.get("who",{})||{}; S.advisor=false; S.listView=!!store.get("listView",false); S.ckLayout=store.get("ckLayout","sep")==="sbs"?"sbs":"sep"; Object.assign(S.plan,store.get("plan",{})); if(!S.plan.pins||typeof S.plan.pins!=="object")S.plan.pins={}; S.doneSlots=store.get("doneSlots",{})||{}; S.checks=new Set(store.get("checks",[])||[]); dndInit();
+  document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("button[data-ck]"); if(!b)return; e.preventDefault(); e.stopPropagation(); ckAct(b) });
   autoTrack(); fixSchool();
   document.addEventListener("click",e=>{["#uniPick","#majPick"].forEach(id=>{const up=$(id);if(up&&up.open&&!up.contains(e.target))up.open=false})});
   document.addEventListener("keydown",e=>{ if(e.key!=="Escape")return; ["#uniPick","#majPick"].forEach(id=>{const up=$(id);if(up&&up.open){up.open=false;up.querySelector("summary").focus()}}) });
