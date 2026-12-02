@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://stem-evcc.github.io/DegreePlanner/demo/data.schema.json",
   "title": "EvCC Pathways Data",
-  "description": "Demo copy of the PathwaysData schema with two more areas (science, health). Shared data for the EvCC Degree Planner and Pathways sites: courses, EvCC programs, university and BAS programs, careers and advising notes. Schema version 1. Areas: engineering, cs, it and amtec (advanced manufacturing).",
+  "description": "Demo copy of the PathwaysData schema with three more areas (science, health, aviation). Shared data for the EvCC Degree Planner and Pathways sites: courses, EvCC programs, university and BAS programs, careers and advising notes. Schema version 1. Areas: engineering, cs, it and amtec (advanced manufacturing).",
   "type": "object",
   "required": ["schema_version", "meta", "majors", "careers", "wages", "it_entry", "layout_overrides", "courses", "programs", "schools", "advisor_notes"],
   "properties": {
@@ -211,7 +211,7 @@
       }
     },
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-    "area": { "enum": ["engineering", "cs", "it", "amtec", "science", "health"] },
+    "area": { "enum": ["engineering", "cs", "it", "amtec", "science", "health", "aviation"] },
     "courseCode": { "type": "string", "pattern": "^[A-Z][A-Z& ]*\\s\\d{2,3}[A-Z]?$" },
     "url": { "type": "string", "pattern": "^https?://" },
 
@@ -244,7 +244,9 @@
         "year_used": { "type": "string" },
         "offered": { "type": "array", "items": { "type": "string" } },
         "offered_src": { "type": "string" },
-        "hidden": { "type": "boolean" }
+        "hidden": { "type": "boolean" },
+        "cohort": { "type": "string", "description": "Courses with the same cohort id are taken together in one quarter (a full-time cohort whose courses can't be taken one at a time). The route planner places them as a block, even over the credits-per-quarter setting when the quarter is otherwise empty." },
+        "order": { "type": "number", "description": "Position in a program's fixed sequence (e.g. AMTS quarter 1 to 8). Breaks ties in the route planner and orders courses within a map column." }
       }
     },
 
@@ -285,6 +287,7 @@
               "credits": { "type": "number" },
               "min_grade": { "type": "string" },
               "note": { "type": "string" },
+              "capped": { "type": "boolean", "description": "Checked-off classes in this group count for at most the group's credits. Used for the FAA A&P, which EvCC counts as 60 credits however many credits of Part 147 classes it took." },
               "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/groupItem" } }
             }
           }

@@ -13,8 +13,16 @@ Live demo (once this branch is merged and Pages has updated): `https://stem-evcc
 | Allied health | DTA with Allied Health emphasis | Dental hygiene, sonography, respiratory care, public health, healthcare leadership, nutrition and exercise physiology (10 programs) |
 | Health careers | Medical Assistant (certificate, ATA; AAS-T left out for now), Medical Billing and Coding (ATA, 2 certificates), Phlebotomy, Nursing Assistant, EMT, Medical Interpreter (Spanish), Healthcare Risk Management | Career paths with certifications, BLS wages (WA, Seattle area, US), and BAS next steps at Bellevue, Edmonds, Seattle Central, Tacoma CC, LWTech, Skagit, Columbia Basin, CityU |
 | Advanced Manufacturing | All 25 AMTEC programs, moved here from the live data | Unchanged from the live data |
+| Aviation (added Dec 2026) | Aviation Maintenance: Part 147 curriculum (FAA A&P only, 160 cr), Certificate (75), ATA (90), AAS-T (90). Avionics: Electronics, Aircraft Troubleshooting, Aircraft Avionics Systems, Avionics Technician and Aircraft Electronics Technician certificates; Aircraft Electronics Technician ATA and Airframe/Avionics ATA (125 each) | Career paths for A&P mechanic and avionics technician with FAA, NCATT AET and FCC GROL alignment and BLS wages; CWU BS Aviation Management (Maintenance Management) and Green River BAS Aeronautical Science |
 
-EvCC's 2026-27 catalog has no math degree or math emphasis, so math appears through the degrees above. Aviation Maintenance, Avionics and Fire Science are not included (EvCC doesn't list them under STEM).
+EvCC's 2026-27 catalog has no math degree or math emphasis, so math appears through the degrees above. Fire Science is not included (EvCC doesn't list it under STEM).
+
+### How aviation is modeled
+
+- **The A&P counts as 60 credits.** The certificate, ATAs and AAS-T list the FAA A&P as a 60-credit block (posted as AVA 888). The demo lists the real Part 147 classes in that block (160 credits) and marks the group `capped`, so progress counts at most 60 for it. Hints explain the option for students who already hold an A&P.
+- **Cohorts.** AMTS runs eight quarters in a row (General, Powerplant, Airframe) and Avionics runs two (fall, then winter). Courses carry a `cohort` id and an `order`, and the route planner places each quarter as one block, in program-map order. A cohort block may go over the credits-per-quarter setting when it has the quarter to itself. With summer on, the AMT ATA route matches the program map quarter for quarter.
+- **Ties the catalog doesn't state.** AMT 276 and AVIO 102, 103, 106 and 202 list no prerequisite in the catalog. The demo ties them to their cohort (AMT 276 like the other 200-level AMT classes; AVIO 102, 103 and 106 with AVIO 101; AVIO 202 after AVIO 101) so plans keep the cohort together. Their `prereq_text` stays empty.
+- **Map and labels.** AMT, AMT& and AVIO courses get their own "Aviation" lane. These changes live in `demo/build_demo.py`; the live planner is untouched.
 
 Every university entry carries its sources and a `verified` status (see **Data & sources** in the demo's footer). Most are "partial": several universities' equivalency tools and catalogs load only with scripts and couldn't be read, so some course matches are by subject and flagged "confirm" in their notes.
 
@@ -53,3 +61,15 @@ Every university entry carries its sources and a `verified` status (see **Data &
 22. **UW Astronomy deadline**: catalog says Apr 5 and Oct 5; department says the third Friday of autumn and spring quarters.
 23. **Healthcare Risk Management certificate**: which career direction should it point to? Next steps currently assume healthcare management.
 24. Not included because no readable page gave requirements: WSU Biochemistry, CWU BS Geology (only Environmental Geological Sciences is in).
+
+### Aviation questions (Dec 2026)
+25. **Quarters offered for AMTS.** The 2026-27 class schedule export wasn't available, so AMT courses have no quarters listed. Career Bridge says students enter in fall; EvCC's pages don't say. Which quarters does each AMTS quarter run, and is there still a second (evening) shift?
+26. **Avionics quarters** come from the Advanced Avionics page for the 2025-26 cohort (fall start, winter finish). Is that still the pattern for 2026-27?
+27. **Avionics math.** AVIO 101's catalog prerequisite is MATH 96 eligibility (or an FAA rating, or eligibility for AMT& 200-level classes). EvCC's program maps say MATH& 141 eligibility. Which should advisors use?
+28. **Airframe/Avionics ATA** accepts an "Airframe Program Certificate" for the 60 credits. The demo shows the General and Airframe AMT classes for that block. Is that the right reading?
+29. **AMT Certificate core.** The catalog heading says 15 units; the table lists ENGL 98 / TS 98 / ENGL& 101 as one choice plus CMST& 210 and MATH 86 or higher (15 total). The ATA's 30 units only add up if CMST& 210 is required, so the demo treats it as required in both.
+30. **Part 147 program page** lists no program code or active term, and says it's not eligible for financial aid and awards no EvCC credential. Should the demo keep it as its own step in the career ladder?
+31. **AAS-T transfer partner.** The catalog says the AAS-T is built with a university but doesn't name one; EvCC's page names "Aviation Maintenance Management" as an example. The demo points to CWU's BS Aviation Management (Maintenance Management specialization, A&P = 45 credits) and Green River's BAS Aeronautical Science. Is there a signed agreement to cite?
+32. **Green River BAS** asks for an aviation associate degree with 45+ aviation credits and 20+ general education credits. Confirm that EvCC's AMT and Avionics ATAs qualify (the demo says "confirm").
+33. **AJAC apprenticeship.** The catalog has AMTA courses for an Aviation Maintenance Technician apprenticeship (AJAC) but no program page. Should it appear as a career path?
+34. **Route quirk (not aviation-only).** When a choice lists courses below the student's placement (e.g. MATH 86 / TS 86, or ENGL 98 / TS 98 / ENGL& 101), the route can drop the requirement or pick the TS course. The same happens in the AMTEC and Medical Assistant programs.
