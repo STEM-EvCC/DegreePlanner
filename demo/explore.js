@@ -31,7 +31,12 @@ function renderExplore(){
     math:"MATH 86 level, or ENG T 101 (Technical Problem Solving), for the ATA degrees. Most certificates need no college math.",
     leads:"Jobs right after EvCC with a certificate or an ATA. The ATA degrees also connect to BAS programs at CWU and Clover Park Technical College.",
     degrees:["amt-weld-ata","amt-machining-ata","amt-composites-ata","amt-mechatronics-ata","amt-cad-ata"], start:["MFG T 100","ENG T 111","WELD 101","MECH 119"],
-    acts:[["work",careersIn("amtec"),"See advanced manufacturing career paths"]]}];
+    acts:[["work",careersIn("amtec"),"See advanced manufacturing career paths"]]},
+   {k:"aviation",t:"Aviation Maintenance & Avionics",c:"--l-avi",what:"Keep aircraft flying, from engines and airframes to the electronics inside them, at EvCC's FAA Part 147 school at Paine Field. Full-time, hands-on cohorts.",
+    math:"MATH 86 eligibility to start the AMT classes. AVIO 101 needs MATH 96 eligibility (the program maps say MATH& 141). The Aircraft Electronics Technician certificate and both Avionics ATAs include MATH& 141.",
+    leads:"The FAA A&P mechanic certificate, the NCATT AET and FCC GROL avionics licenses, and jobs with airlines, repair stations and manufacturers. Aviation management degrees at CWU and Green River can follow.",
+    degrees:["amt-cert","amt-ata","amt-aast","avio-tech-cert","avio-aet-cert","avio-airframe-ata","avio-aet-ata"], start:["AMT& 101","AMT& 111","AVIO 101","MATH 86"],
+    acts:[["work",careersIn("aviation"),"See aviation career paths"],["transfer",["aviation-management"],"See aviation management paths"]]}];
   $("#app").innerHTML=`<h2 class="sr-only">Explore</h2><div class="xgrid">${cards.filter(x=>x.degrees.some(P)).map(x=>`<section class="xcard" style="--xc:var(${x.c})" aria-labelledby="x-${x.k}"><h3 id="x-${x.k}">${x.t}</h3><p>${esc(x.what)}</p>
      <dl><dt>Math</dt><dd>${esc(x.math)}</dd><dt>Leads to</dt><dd>${esc(x.leads)}</dd>
      <dt>At EvCC</dt><dd>${x.degrees.map(P).filter(Boolean).map(p=>`${esc(p.name)} ${esc(p.credential)} <span class="rowt">(${p.total} cr)</span>`).join("<br>")}</dd>
@@ -43,6 +48,7 @@ function renderExplore(){
     <li><b>Pre-med, pre-dental or pre-vet?</b> These aren't majors. Most students choose Biology or Chemistry and add what each professional school asks for. Check each school's list early.</li>
     <li><b>Science sequences:</b> start CHEM& 161 as early as your math allows. Organic chemistry (CHEM& 261-263) starts in fall and runs fall, winter, spring. Don't split a sequence between colleges.</li>
     <li><b>Not sure which trade?</b> The AMT degrees all start with MFG T 100 and ENG T 111, and include one course each from composites, machining, mechatronics and welding, so you try them all.</li>
+    <li><b>A&amp;P or avionics?</b> The A&amp;P (eight quarters, summer included) is what lets you sign off work on aircraft. Avionics (two quarters, fall and winter) adds the electronics licenses repair stations ask for. The Avionics ATAs count the A&amp;P as 60 credits, so plan the two together. Every aviation student starts with an AMTS entry advising appointment at Paine Field.</li>
    </ul><p class="rowt">From the EvCC 2026-27 catalog program pages. Talk with a program advisor before you register.</p></section>`;
   $$("[data-go]").forEach(b=>b.onclick=()=>{ const g=b.dataset.go, ms=b.dataset.ms.split(",").filter(m=>D.majors[m]); S.byGoal[g]=Object.assign({},S.byGoal[g]||{}, {majors:ms,major:ms[0],track:null,schools:[]}); setGoal(g) });
   $$("[data-goto]",$("#app")).forEach(b=>b.onclick=()=>selectCourse(b.dataset.goto));

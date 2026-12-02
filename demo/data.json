@@ -503,7 +503,7 @@
         ]
       }
     ],
-    "demo": "Demo data for review: EvCC sciences, health sciences and Advanced Manufacturing. Not used by the live sites."
+    "demo": "Demo data for review: EvCC sciences, health sciences, Advanced Manufacturing and Aviation. Not used by the live sites."
   },
   "majors": {
     "precision-machining": "Precision Machining",
@@ -531,7 +531,10 @@
     "nursing-assistant": "Nursing Assistant",
     "emt": "Emergency Medical Technician",
     "medical-interpreter": "Medical Interpreter (Spanish)",
-    "healthcare-risk": "Healthcare Risk Management"
+    "healthcare-risk": "Healthcare Risk Management",
+    "aviation-maintenance": "Aviation Maintenance (A&P)",
+    "avionics": "Avionics",
+    "aviation-management": "Aviation Management"
   },
   "careers": [
     {
@@ -1076,11 +1079,150 @@
           "note": "Pasco. Delivery format not stated."
         }
       ]
+    },
+    {
+      "id": "aviation-maintenance",
+      "name": "Aviation Maintenance Technician (A&P)",
+      "short": "Aviation Maintenance",
+      "area": "aviation",
+      "blurb": "Inspect, repair and sign off aircraft, from engines and propellers to sheet metal, hydraulics and wiring. The work requires an FAA Mechanic certificate with Airframe and/or Powerplant ratings, earned by finishing a Part 147 program like EvCC's at Paine Field and passing the FAA written, oral and practical exams.",
+      "credentials": [
+        "amt-part147",
+        "amt-cert",
+        "amt-ata",
+        "amt-aast"
+      ],
+      "soc": [
+        "49-3011"
+      ],
+      "certs": [
+        {
+          "name": "FAA General written test (after the General quarters)",
+          "courses": [
+            "AMT& 101",
+            "AMT 102",
+            "AMT& 111",
+            "AMT& 141",
+            "AMT& 161",
+            "AMT 105",
+            "AMT 180",
+            "AMT& 121",
+            "AMT& 131",
+            "AMT& 151",
+            "AMT& 171"
+          ]
+        },
+        {
+          "name": "FAA Powerplant rating: written, oral and practical",
+          "courses": [
+            "AMT& 251",
+            "AMT& 252",
+            "AMT& 271",
+            "AMT& 275",
+            "AMT& 253",
+            "AMT& 254",
+            "AMT& 261",
+            "AMT& 265",
+            "AMT& 267",
+            "AMT 276",
+            "AMT& 257",
+            "AMT& 279",
+            "AMT& 281",
+            "AMT& 285"
+          ]
+        },
+        {
+          "name": "FAA Airframe rating: written, oral and practical",
+          "courses": [
+            "AMT& 205",
+            "AMT& 215",
+            "AMT& 235",
+            "AMT& 237",
+            "AMT& 201",
+            "AMT& 211",
+            "AMT& 231",
+            "AMT& 239",
+            "AMT& 207",
+            "AMT& 221",
+            "AMT& 223",
+            "AMT& 241",
+            "AMT& 245"
+          ]
+        }
+      ],
+      "next": [
+        {
+          "school": "cwu",
+          "program": "BS Aviation Management, Maintenance Management specialization",
+          "url": "https://www.cwu.edu/academics/aviation/bs-aviation-management/maintenance-management-specialization.php",
+          "note": "For A&P holders: CWU counts the A&P as 45 credits. Online or in Ellensburg."
+        },
+        {
+          "school": "green-river",
+          "program": "BAS Aeronautical Science (Aviation Operations Management)",
+          "url": "https://greenriver.edu/students/academics/degrees-programs/bachelor-of-applied-science/bachelors-in-aeronautical-science/entry-requirements",
+          "note": "Needs an aviation associate degree with 45+ aviation credits and 20+ general education credits. Confirm EvCC's degree fits."
+        }
+      ]
+    },
+    {
+      "id": "avionics",
+      "name": "Avionics Technician",
+      "short": "Avionics",
+      "area": "aviation",
+      "blurb": "Install, test and repair aircraft electronics: wiring, instruments, radios, navigation and autopilots. FAA-authorized repair stations need an NCATT Aircraft Electronics Technician (AET) certificate or an FCC General Radiotelephone Operator License (GROL); EvCC's two-quarter Avionics program prepares you for both. Adding the A&P opens airline jobs and the Avionics ATAs.",
+      "credentials": [
+        "avio-electronics-cert",
+        "avio-troubleshoot-cert",
+        "avio-systems-cert",
+        "avio-tech-cert",
+        "avio-aet-cert",
+        "avio-airframe-ata",
+        "avio-aet-ata"
+      ],
+      "soc": [
+        "49-2091"
+      ],
+      "certs": [
+        {
+          "name": "NCATT Aircraft Electronics Technician (AET)",
+          "courses": [
+            "AVIO 101",
+            "AVIO 102",
+            "AVIO 103",
+            "AVIO 106",
+            "AVIO 201",
+            "AVIO 202",
+            "AVIO 203",
+            "AVIO 204"
+          ]
+        },
+        {
+          "name": "FCC General Radiotelephone Operator License (GROL)",
+          "courses": [
+            "AVIO 203"
+          ]
+        }
+      ],
+      "next": [
+        {
+          "school": "cwu",
+          "program": "BS Aviation Management, Maintenance Management specialization",
+          "url": "https://www.cwu.edu/academics/aviation/bs-aviation-management/maintenance-management-specialization.php",
+          "note": "Needs the A&P first; CWU counts it as 45 credits. Online or in Ellensburg."
+        },
+        {
+          "school": "green-river",
+          "program": "BAS Aeronautical Science (Aviation Operations Management)",
+          "url": "https://greenriver.edu/students/academics/degrees-programs/bachelor-of-applied-science/bachelors-in-aeronautical-science/entry-requirements",
+          "note": "Needs an aviation associate degree with 45+ aviation credits and 20+ general education credits. Confirm EvCC's degree fits."
+        }
+      ]
     }
   ],
   "wages": {
     "checked": "Nov 2026",
-    "notes": "Wage percentiles are BLS OEWS May 2025 estimates (the current release as of Oct 2026), read from O*NET OnLine Local Wages pages, which republish BLS OEWS state/MSA data ('Source: Bureau of Labor Statistics 2025 wage data'). The national medians on these pages match the BLS OOH figures for May 2025. bls.gov state/MSA tables (now served from data.bls.gov) could not be reached from this environment. Employment counts were not confirmed and are null. Seattle-Tacoma-Bellevue MSA = King, Pierce, and Snohomish counties. Dec 2026: Advanced Manufacturing occupations added (same source; where O*NET's Washington page couldn't be reached, only U.S. figures are given).",
+    "notes": "Wage percentiles are BLS OEWS May 2025 estimates (the current release as of Oct 2026), read from O*NET OnLine Local Wages pages, which republish BLS OEWS state/MSA data ('Source: Bureau of Labor Statistics 2025 wage data'). The national medians on these pages match the BLS OOH figures for May 2025. bls.gov state/MSA tables (now served from data.bls.gov) could not be reached from this environment. Employment counts were not confirmed and are null. Seattle-Tacoma-Bellevue MSA = King, Pierce, and Snohomish counties. Dec 2026: Advanced Manufacturing occupations added (same source; where O*NET's Washington page couldn't be reached, only U.S. figures are given). Dec 2026: Aviation occupations added (same source, retrieved Dec 1, 2026).",
     "occupations": [
       {
         "soc": "31-9092",
@@ -1980,6 +2122,84 @@
           "url": "https://www.onetonline.org/link/summary/17-3013.00"
         },
         "titles_url": "https://www.onetonline.org/link/summary/17-3013.00"
+      },
+      {
+        "soc": "49-3011",
+        "name": "Aircraft Mechanics and Service Technicians",
+        "wa": {
+          "p25": 75280,
+          "median": 98980,
+          "p75": 107370,
+          "employment": null,
+          "period": "May 2025",
+          "url": "https://www.onetonline.org/link/localwages/49-3011.00?st=WA"
+        },
+        "seattle_msa": {
+          "p25": 80280,
+          "median": 103900,
+          "p75": 107370,
+          "employment": null,
+          "period": "May 2025",
+          "url": "https://www.onetonline.org/link/localwages/49-3011.00?st=WA"
+        },
+        "us": {
+          "p25": 62630,
+          "median": 79870,
+          "p75": 99130,
+          "employment": null,
+          "period": "May 2025",
+          "url": "https://www.onetonline.org/link/localwages/49-3011.00?st=WA"
+        },
+        "titles": [
+          "Aircraft Maintenance Technician",
+          "Airframe and Powerplant Mechanic (A and P Mechanic)",
+          "Aviation Maintenance Technician (AMT)",
+          "Aircraft Mechanic",
+          "Aviation Mechanic",
+          "Aircraft Technician",
+          "Aircraft Service Technician",
+          "Helicopter Mechanic"
+        ],
+        "titles_url": "https://www.onetonline.org/link/summary/49-3011.00"
+      },
+      {
+        "soc": "49-2091",
+        "name": "Avionics Technicians",
+        "wa": {
+          "p25": 80520,
+          "median": 91380,
+          "p75": 111690,
+          "employment": null,
+          "period": "May 2025",
+          "url": "https://www.onetonline.org/link/localwages/49-2091.00?st=WA"
+        },
+        "seattle_msa": {
+          "p25": 80520,
+          "median": 100200,
+          "p75": 111690,
+          "employment": null,
+          "period": "May 2025",
+          "url": "https://www.onetonline.org/link/localwages/49-2091.00?st=WA"
+        },
+        "us": {
+          "p25": 63900,
+          "median": 82280,
+          "p75": 99110,
+          "employment": null,
+          "period": "May 2025",
+          "url": "https://www.onetonline.org/link/localwages/49-2091.00?st=WA"
+        },
+        "titles": [
+          "Avionics Technician",
+          "Avionics Electronics Technician",
+          "Avionics Installer",
+          "Avionics Line Technician",
+          "Avionics Repair Technician",
+          "Aircraft Electrical Systems Specialist",
+          "Aviation Electronics Technician",
+          "Aircraft Technician"
+        ],
+        "titles_url": "https://www.onetonline.org/link/summary/49-2091.00"
       }
     ]
   },
@@ -8033,6 +8253,3369 @@
         "Sp"
       ],
       "offered_src": "2026-27 class schedule"
+    },
+    "AMT& 101": {
+      "title": "Basic Electricity",
+      "credits": "5",
+      "description": "DC circuits in series and parallel, Ohm's law and power, measuring and troubleshooting with a multimeter, semiconductors and digital logic, and aircraft batteries.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-101",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen1",
+      "order": 1
+    },
+    "AMT 102": {
+      "title": "Basic Electricity",
+      "short": "Basic Electricity 2",
+      "credits": "3",
+      "description": "Hands-on DC circuit practice: calculating and measuring voltage, current, resistance and power, using a multimeter and troubleshooting circuits.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech/100/amt-102",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen1",
+      "order": 1
+    },
+    "AMT& 111": {
+      "title": "Math and Physics",
+      "credits": "4",
+      "description": "The math used in aviation maintenance and the physics behind how aircraft and shop equipment work.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-111",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen1",
+      "order": 1
+    },
+    "AMT& 141": {
+      "title": "Aircraft Drawings",
+      "credits": "2",
+      "description": "Reading aircraft blueprints, graphs and charts, and documenting repairs and alterations.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-141",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen1",
+      "order": 1
+    },
+    "AMT& 161": {
+      "title": "Materials and Processes",
+      "credits": "7",
+      "description": "Nondestructive testing (dye penetrant, eddy current, ultrasound and magnetic particle), heat treating, aircraft hardware and materials, weld inspection and precision measurement.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-161",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen1",
+      "order": 1
+    },
+    "AMT 105": {
+      "title": "Human Factors",
+      "credits": "2",
+      "description": "How human factors lead to maintenance errors, and models technicians use to spot and correct them at work.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech/100/amt-105",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen2",
+      "order": 2
+    },
+    "AMT 180": {
+      "title": "Troubleshooting Fundamentals",
+      "credits": "2",
+      "description": "A step-by-step method for troubleshooting complex aircraft systems.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech/100/amt-180",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen2",
+      "order": 2
+    },
+    "AMT& 121": {
+      "title": "Weight and Balance",
+      "credits": "2",
+      "description": "Weight and balance calculations for aircraft safety, including equipment changes, extreme loading checks and ballast.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-121",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen2",
+      "order": 2
+    },
+    "AMT& 131": {
+      "title": "Corrosion/Fluid Lines",
+      "credits": "5",
+      "description": "How corrosion forms and how to remove, treat and prevent it; identifying, making and installing rigid and flexible fluid lines.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-131",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen2",
+      "order": 2
+    },
+    "AMT& 151": {
+      "title": "Operations and Servicing",
+      "credits": "4",
+      "description": "Safe ground handling, moving and storing aircraft, and identifying aviation fuels.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-151",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen2",
+      "order": 2
+    },
+    "AMT& 171": {
+      "title": "Federal Aviation Regulations",
+      "credits": "4",
+      "description": "Maintenance records and inspection reports, FAA and manufacturer data, airworthiness directives, and a mechanic's privileges under 14 CFR Part 65.",
+      "prereq_text": "Eligibility for MATH 86 and eligibility for ENGL& 101 AND instructor permission",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 86 and ENGL& 101, and instructor permission (AMTS entry advising)",
+      "eligibility": [
+        "MATH 86",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-171",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-gen2",
+      "order": 2
+    },
+    "AMT& 251": {
+      "title": "Reciprocating Engines I",
+      "credits": "5",
+      "description": "Piston engine theory and operation, and overhaul, installation, troubleshooting and repair of horizontally opposed engines. First of two courses.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-251",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp1",
+      "order": 3
+    },
+    "AMT& 252": {
+      "title": "Reciprocating Engines II",
+      "credits": "5",
+      "description": "Second of two piston engine courses: overhaul, installation, troubleshooting, repair and removal.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-252",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp1",
+      "order": 3
+    },
+    "AMT& 271": {
+      "title": "Ignition and Start Systems",
+      "credits": "6",
+      "description": "Magnetos and ignition harnesses for piston and turbine engines, and electric and pneumatic turbine starters: inspection, service, troubleshooting and repair.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-271",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp1",
+      "order": 3
+    },
+    "AMT& 275": {
+      "title": "Lubrication Syst: Recip Eng",
+      "short": "Lubrication: Piston Engines",
+      "credits": "4",
+      "description": "Piston engine lubrication systems and what engine lubricants must do.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-275",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp1",
+      "order": 3
+    },
+    "AMT& 253": {
+      "title": "Turbine Engines I",
+      "credits": "5",
+      "description": "Turbine engine types and operation, the thermodynamic cycle and airflow, and removal, installation, inspection, troubleshooting and repair. First of two courses.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-253",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp2",
+      "order": 4
+    },
+    "AMT& 254": {
+      "title": "Turbine Engines II",
+      "credits": "5",
+      "description": "Second of two turbine engine courses: operation, airflow and maintenance.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-254",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp2",
+      "order": 4
+    },
+    "AMT& 261": {
+      "title": "Engine Instruments",
+      "credits": "1",
+      "description": "Instruments that show engine fluid flow, temperature, pressure and rotational speed.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-261",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp2",
+      "order": 4
+    },
+    "AMT& 265": {
+      "title": "Engine Fire Protection",
+      "credits": "1",
+      "description": "Engine fire detection and extinguishing systems: how they work and how to maintain and repair them.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-265",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp2",
+      "order": 4
+    },
+    "AMT& 267": {
+      "title": "Engine Electrical",
+      "credits": "5",
+      "description": "Generators, alternators, AC and DC motors, and wiring, controls and protection for parts exposed to high heat.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-267",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp2",
+      "order": 4
+    },
+    "AMT 276": {
+      "title": "Lubrication Syst: Turbine Eng",
+      "short": "Lubrication: Turbine Engines",
+      "credits": "3",
+      "description": "Turbine engine lubrication systems and what engine lubricants must do.",
+      "prereq_text": "",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech/200/amt-276",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp2",
+      "order": 4
+    },
+    "AMT& 257": {
+      "title": "Engine Inspection",
+      "credits": "3",
+      "description": "Engine inspections: regulations, inspection types, certification documents, airworthiness directives and maintenance records.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-257",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp3",
+      "order": 5
+    },
+    "AMT& 279": {
+      "title": "Engine Fuel Systems",
+      "credits": "7",
+      "description": "Fuels, combustion and fuel systems for piston and turbine engines, including metering, injection and fuel controls.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-279",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp3",
+      "order": 5
+    },
+    "AMT& 281": {
+      "title": "Engine Induction/Cooling",
+      "credits": "4",
+      "description": "Induction systems with ice and rain control, engine cooling and exhaust, thrust reversers and power recovery turbines.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-281",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp3",
+      "order": 5
+    },
+    "AMT& 285": {
+      "title": "Propellers and Fans",
+      "credits": "6",
+      "description": "Fixed-pitch, controllable, constant-speed and feathering propellers, their controls, anti-icing and synchrophasing, plus an introduction to unducted fans.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-285",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-pp3",
+      "order": 5
+    },
+    "AMT& 205": {
+      "title": "Wood, Covers, and Finish",
+      "credits": "9",
+      "description": "Wood aircraft structures; fabric and fiberglass coverings; paints, coatings, trim and markings; inspecting finish defects.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-205",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af1",
+      "order": 6
+    },
+    "AMT& 215": {
+      "title": "Assembly and Rigging",
+      "credits": "7",
+      "description": "Assembling fixed-wing and rotorcraft components, rigging and balancing flight controls, aligning structures and jacking aircraft.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-215",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af1",
+      "order": 6
+    },
+    "AMT& 235": {
+      "title": "Navigation Communication",
+      "credits": "1",
+      "description": "Common avionics such as antennas, autopilots, interphones, static dischargers and ground proximity warning, and how to inspect and repair them.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-235",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af1",
+      "order": 6
+    },
+    "AMT& 237": {
+      "title": "Airframe Fuel Systems",
+      "credits": "3",
+      "description": "Fuel dump, transfer, refueling and pressure fueling systems, and fuel quantity and warning indicators.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-237",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af1",
+      "order": 6
+    },
+    "AMT& 201": {
+      "title": "Composites",
+      "credits": "5",
+      "description": "Inspecting and repairing composite structures, transparent plastic enclosures and interior parts.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-201",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af2",
+      "order": 7
+    },
+    "AMT& 211": {
+      "title": "Sheet Metal",
+      "credits": "10",
+      "description": "Building, inspecting and repairing aircraft sheet metal structures.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-211",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af2",
+      "order": 7
+    },
+    "AMT& 231": {
+      "title": "Ice and Rain/Fire Systems",
+      "credits": "3",
+      "description": "Ice and rain protection, and smoke, toxic gas and fire detection and extinguishing systems.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-231",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af2",
+      "order": 7
+    },
+    "AMT& 239": {
+      "title": "Aircraft Electrical",
+      "credits": "2",
+      "description": "AC and DC electrical systems in aircraft: power generation and starting, motors, wiring, controls and protection.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-239",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af2",
+      "order": 7
+    },
+    "AMT& 207": {
+      "title": "Welding",
+      "credits": "2",
+      "description": "Fabricating and repairing welded aircraft structures.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-207",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af3",
+      "order": 8
+    },
+    "AMT& 221": {
+      "title": "Airframe Inspection",
+      "credits": "4",
+      "description": "Airframe inspections from start to finish, the FAA rules that govern them, and inspection records.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-221",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af3",
+      "order": 8
+    },
+    "AMT& 223": {
+      "title": "Landing Gear/Hydraulics",
+      "credits": "9",
+      "description": "Landing gear, hydraulic and pneumatic power, and their warning and indicating systems: inspection, service, troubleshooting and repair.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-223",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af3",
+      "order": 8
+    },
+    "AMT& 241": {
+      "title": "Instrument Systems",
+      "credits": "2",
+      "description": "Air- and vacuum-driven gyros, pitot-static systems and static leak testing.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-241",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af3",
+      "order": 8
+    },
+    "AMT& 245": {
+      "title": "Cabin Environment",
+      "credits": "3",
+      "description": "How flight affects the body; oxygen, pressurization, heating, cooling and air conditioning; water and waste systems.",
+      "prereq_text": "Completion of all 100-level Aviation Maintenance Technician School courses AND instructor permission",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AMT& 101",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 102",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 111",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 141",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 161",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 105",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT 180",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 121",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 131",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 151",
+                "concurrent": false
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AMT& 171",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "Instructor permission",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-245",
+      "year_used": "2026-2027",
+      "offered": [],
+      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "cohort": "amts-af3",
+      "order": 8
+    },
+    "AVIO 101": {
+      "title": "Electrical Fundamentals",
+      "credits": "8",
+      "description": "Aircraft electrical circuits: safety, test equipment, electrical laws, magnetism, motors and transformers, with lab experiments.",
+      "prereq_text": "Eligibility for MATH 96 and eligibility for ENGL&101 OR holds the FAA Airframe or FAA Powerplant OR eligibility for AMT& 200 level courses",
+      "prereq": {
+        "all": []
+      },
+      "placement": "Eligibility for MATH 96 and ENGL& 101, or an FAA Airframe or Powerplant rating, or eligibility for AMT& 200-level courses. EvCC's program maps ask for MATH& 141 eligibility.",
+      "eligibility": [
+        "MATH 96",
+        "ENGL& 101"
+      ],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/100/avio-101",
+      "year_used": "2026-2027",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "cohort": "avionics-q1",
+      "order": 9
+    },
+    "AVIO 102": {
+      "title": "Electronic Fundamentals",
+      "credits": "8",
+      "description": "Semiconductors, power supplies and regulators, amplifiers, oscillators and latches, with lab troubleshooting.",
+      "prereq_text": "",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AVIO 101",
+                "concurrent": true
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/100/avio-102",
+      "year_used": "2026-2027",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "cohort": "avionics-q1",
+      "order": 9
+    },
+    "AVIO 103": {
+      "title": "Aircraft Wiring Systems",
+      "credits": "2",
+      "description": "Aircraft wiring and fiber optic cabling, and repairing them to visual, electrical and mechanical quality standards.",
+      "prereq_text": "",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AVIO 101",
+                "concurrent": true
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/100/avio-103",
+      "year_used": "2026-2027",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "cohort": "avionics-q1",
+      "order": 9
+    },
+    "AVIO 106": {
+      "title": "Basic Troubleshooting",
+      "credits": "2",
+      "description": "Troubleshooting aircraft wiring with continuity and voltage checks, plus an introduction to TDR and megger testing.",
+      "prereq_text": "",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AVIO 101",
+                "concurrent": true
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/100/avio-106",
+      "year_used": "2026-2027",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "cohort": "avionics-q1",
+      "order": 9
+    },
+    "AVIO 201": {
+      "title": "Aircraft Basic/Electronic Inst",
+      "short": "Aircraft Instruments",
+      "credits": "8",
+      "description": "Flight instruments, pitot-static and annunciators, digital logic, A/D conversion, microprocessors, multiplexing, synchros and databuses: troubleshooting and repair.",
+      "prereq_text": "AVIO 102 with a grade of C or higher",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AVIO 102",
+                "concurrent": false,
+                "min_grade": "C"
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/200/avio-201",
+      "year_used": "2026-2027",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "cohort": "avionics-q2",
+      "order": 10
+    },
+    "AVIO 202": {
+      "title": "Avionics Systems for A&P",
+      "credits": "8",
+      "description": "Avionics for A&P technicians: power distribution, sensors, communication and navigation, ADS-B and radar, powerplant systems, and wiring inspection and installation.",
+      "prereq_text": "",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AVIO 101",
+                "concurrent": false
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/200/avio-202",
+      "year_used": "2026-2027",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "cohort": "avionics-q2",
+      "order": 10
+    },
+    "AVIO 203": {
+      "title": "Avionics Communications",
+      "credits": "2",
+      "description": "Preparation for the FCC General Radiotelephone Operator License (GROL) and the NCATT Aircraft Electronics Technician (AET) certificate.",
+      "prereq_text": "AVIO 102 with a grade of C or higher",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AVIO 102",
+                "concurrent": false,
+                "min_grade": "C"
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/200/avio-203",
+      "year_used": "2026-2027",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "cohort": "avionics-q2",
+      "order": 10
+    },
+    "AVIO 204": {
+      "title": "Adv Avionics Troubleshooting",
+      "short": "Avionics Troubleshooting",
+      "credits": "2",
+      "description": "A four-step method to troubleshoot and repair avionics systems, using aircraft maintenance manuals and keeping proper records.",
+      "prereq_text": "AVIO 103 and AVIO 106, each with a grade of C or higher",
+      "prereq": {
+        "all": [
+          {
+            "any": [
+              {
+                "course": "AVIO 103",
+                "concurrent": false,
+                "min_grade": "C"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "course": "AVIO 106",
+                "concurrent": false,
+                "min_grade": "C"
+              }
+            ]
+          }
+        ]
+      },
+      "placement": "",
+      "eligibility": [],
+      "min_grade": "",
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/200/avio-204",
+      "year_used": "2026-2027",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "cohort": "avionics-q2",
+      "order": 10
     }
   },
   "programs": [
@@ -11705,6 +15288,1448 @@
           ]
         }
       ]
+    },
+    {
+      "id": "amt-part147",
+      "name": "Aviation Maintenance Technology",
+      "credential": "Part 147 (FAA A&P only)",
+      "code": "",
+      "active": "",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "aviation-maintenance"
+      ],
+      "total": 160,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/aviation-maintenance/aviation-maintenance-technology-part-147",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "gen1",
+          "label": "General quarter 1",
+          "credits": 21,
+          "min_grade": "C-",
+          "items": [
+            {
+              "course": "AMT& 101",
+              "hint": "FAA license preparation only: no EvCC certificate or degree, and not eligible for financial aid. Add general education for the certificate, ATA or AAS-T. The AMT classes run as a full-time cohort: eight quarters in a row, summer included. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
+            },
+            {
+              "course": "AMT 102"
+            },
+            {
+              "course": "AMT& 111"
+            },
+            {
+              "course": "AMT& 141"
+            },
+            {
+              "course": "AMT& 161"
+            }
+          ]
+        },
+        {
+          "id": "gen2",
+          "label": "General quarter 2",
+          "credits": 19,
+          "min_grade": "C-",
+          "items": [
+            {
+              "course": "AMT 105"
+            },
+            {
+              "course": "AMT 180"
+            },
+            {
+              "course": "AMT& 121"
+            },
+            {
+              "course": "AMT& 131"
+            },
+            {
+              "course": "AMT& 151"
+            },
+            {
+              "course": "AMT& 171"
+            }
+          ]
+        },
+        {
+          "id": "pp1",
+          "label": "Powerplant quarter 1",
+          "credits": 20,
+          "min_grade": "C-",
+          "items": [
+            {
+              "course": "AMT& 251"
+            },
+            {
+              "course": "AMT& 252"
+            },
+            {
+              "course": "AMT& 271"
+            },
+            {
+              "course": "AMT& 275"
+            }
+          ]
+        },
+        {
+          "id": "pp2",
+          "label": "Powerplant quarter 2",
+          "credits": 20,
+          "min_grade": "C-",
+          "items": [
+            {
+              "course": "AMT& 253"
+            },
+            {
+              "course": "AMT& 254"
+            },
+            {
+              "course": "AMT& 261"
+            },
+            {
+              "course": "AMT& 265"
+            },
+            {
+              "course": "AMT& 267"
+            },
+            {
+              "course": "AMT 276"
+            }
+          ]
+        },
+        {
+          "id": "pp3",
+          "label": "Powerplant quarter 3",
+          "credits": 20,
+          "min_grade": "C-",
+          "items": [
+            {
+              "course": "AMT& 257"
+            },
+            {
+              "course": "AMT& 279"
+            },
+            {
+              "course": "AMT& 281"
+            },
+            {
+              "course": "AMT& 285"
+            }
+          ]
+        },
+        {
+          "id": "af1",
+          "label": "Airframe quarter 1",
+          "credits": 20,
+          "min_grade": "C-",
+          "items": [
+            {
+              "course": "AMT& 205"
+            },
+            {
+              "course": "AMT& 215"
+            },
+            {
+              "course": "AMT& 235"
+            },
+            {
+              "course": "AMT& 237"
+            }
+          ]
+        },
+        {
+          "id": "af2",
+          "label": "Airframe quarter 2",
+          "credits": 20,
+          "min_grade": "C-",
+          "items": [
+            {
+              "course": "AMT& 201"
+            },
+            {
+              "course": "AMT& 211"
+            },
+            {
+              "course": "AMT& 231"
+            },
+            {
+              "course": "AMT& 239"
+            }
+          ]
+        },
+        {
+          "id": "af3",
+          "label": "Airframe quarter 3",
+          "credits": 20,
+          "min_grade": "C-",
+          "items": [
+            {
+              "course": "AMT& 207"
+            },
+            {
+              "course": "AMT& 221"
+            },
+            {
+              "course": "AMT& 223"
+            },
+            {
+              "course": "AMT& 241"
+            },
+            {
+              "course": "AMT& 245"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amt-cert",
+      "name": "Aviation Maintenance Technology",
+      "credential": "Certificate",
+      "code": "APTAMC45",
+      "active": "Winter 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "aviation-maintenance"
+      ],
+      "total": 75,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/aviation-maintenance/aviation-maintenance-certificate",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "ap",
+          "label": "A&P license: Part 147 classes (counted as 60 credits)",
+          "credits": 60,
+          "capped": true,
+          "min_grade": "C-",
+          "note": "EvCC counts the A&P as 60 credits toward this award (posted as AVA 888), however many credits of AMT classes it took.",
+          "items": [
+            {
+              "course": "AMT& 101",
+              "hint": "Already hold an A&P? EvCC awards these 60 credits after you finish 15 credits at EvCC, so you skip these classes. The AMT classes run as a full-time cohort: eight quarters in a row, summer included. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
+            },
+            {
+              "course": "AMT 102"
+            },
+            {
+              "course": "AMT& 111"
+            },
+            {
+              "course": "AMT& 141"
+            },
+            {
+              "course": "AMT& 161"
+            },
+            {
+              "course": "AMT 105"
+            },
+            {
+              "course": "AMT 180"
+            },
+            {
+              "course": "AMT& 121"
+            },
+            {
+              "course": "AMT& 131"
+            },
+            {
+              "course": "AMT& 151"
+            },
+            {
+              "course": "AMT& 171"
+            },
+            {
+              "course": "AMT& 251"
+            },
+            {
+              "course": "AMT& 252"
+            },
+            {
+              "course": "AMT& 271"
+            },
+            {
+              "course": "AMT& 275"
+            },
+            {
+              "course": "AMT& 253"
+            },
+            {
+              "course": "AMT& 254"
+            },
+            {
+              "course": "AMT& 261"
+            },
+            {
+              "course": "AMT& 265"
+            },
+            {
+              "course": "AMT& 267"
+            },
+            {
+              "course": "AMT 276"
+            },
+            {
+              "course": "AMT& 257"
+            },
+            {
+              "course": "AMT& 279"
+            },
+            {
+              "course": "AMT& 281"
+            },
+            {
+              "course": "AMT& 285"
+            },
+            {
+              "course": "AMT& 205"
+            },
+            {
+              "course": "AMT& 215"
+            },
+            {
+              "course": "AMT& 235"
+            },
+            {
+              "course": "AMT& 237"
+            },
+            {
+              "course": "AMT& 201"
+            },
+            {
+              "course": "AMT& 211"
+            },
+            {
+              "course": "AMT& 231"
+            },
+            {
+              "course": "AMT& 239"
+            },
+            {
+              "course": "AMT& 207"
+            },
+            {
+              "course": "AMT& 221"
+            },
+            {
+              "course": "AMT& 223"
+            },
+            {
+              "course": "AMT& 241"
+            },
+            {
+              "course": "AMT& 245"
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "label": "Core requirements",
+          "credits": 15,
+          "items": [
+            {
+              "one_of": [
+                "MATH 86",
+                "TS 86"
+              ],
+              "credits": 5,
+              "hint": "Or a higher course from the Quantitative Skills list"
+            },
+            {
+              "one_of": [
+                "ENGL 98",
+                "TS 98",
+                "ENGL& 101"
+              ],
+              "credits": 5
+            },
+            {
+              "course": "CMST& 210",
+              "hint": "Take these three first: they are the prerequisites for the AMT classes and make a 15-credit quarter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amt-aast",
+      "name": "Aviation Maintenance Technology",
+      "credential": "AAS-T",
+      "code": "APTATAAS",
+      "active": "Winter 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "aviation-maintenance",
+        "aviation-management"
+      ],
+      "total": 90,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/aviation-maintenance/aviation-maintenance-technology-aas-t",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "ap",
+          "label": "A&P license: Part 147 classes (counted as 60 credits)",
+          "credits": 60,
+          "capped": true,
+          "min_grade": "C-",
+          "note": "EvCC counts the A&P as 60 credits toward this award (posted as AVA 888), however many credits of AMT classes it took.",
+          "items": [
+            {
+              "course": "AMT& 101",
+              "hint": "Hold an A&P from another Part 147 school? EvCC awards 45 credits after you finish 30 credits at EvCC, and you add 15 credits of AMT General, Airframe or Powerplant classes. The AMT classes run as a full-time cohort: eight quarters in a row, summer included. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
+            },
+            {
+              "course": "AMT 102"
+            },
+            {
+              "course": "AMT& 111"
+            },
+            {
+              "course": "AMT& 141"
+            },
+            {
+              "course": "AMT& 161"
+            },
+            {
+              "course": "AMT 105"
+            },
+            {
+              "course": "AMT 180"
+            },
+            {
+              "course": "AMT& 121"
+            },
+            {
+              "course": "AMT& 131"
+            },
+            {
+              "course": "AMT& 151"
+            },
+            {
+              "course": "AMT& 171"
+            },
+            {
+              "course": "AMT& 251"
+            },
+            {
+              "course": "AMT& 252"
+            },
+            {
+              "course": "AMT& 271"
+            },
+            {
+              "course": "AMT& 275"
+            },
+            {
+              "course": "AMT& 253"
+            },
+            {
+              "course": "AMT& 254"
+            },
+            {
+              "course": "AMT& 261"
+            },
+            {
+              "course": "AMT& 265"
+            },
+            {
+              "course": "AMT& 267"
+            },
+            {
+              "course": "AMT 276"
+            },
+            {
+              "course": "AMT& 257"
+            },
+            {
+              "course": "AMT& 279"
+            },
+            {
+              "course": "AMT& 281"
+            },
+            {
+              "course": "AMT& 285"
+            },
+            {
+              "course": "AMT& 205"
+            },
+            {
+              "course": "AMT& 215"
+            },
+            {
+              "course": "AMT& 235"
+            },
+            {
+              "course": "AMT& 237"
+            },
+            {
+              "course": "AMT& 201"
+            },
+            {
+              "course": "AMT& 211"
+            },
+            {
+              "course": "AMT& 231"
+            },
+            {
+              "course": "AMT& 239"
+            },
+            {
+              "course": "AMT& 207"
+            },
+            {
+              "course": "AMT& 221"
+            },
+            {
+              "course": "AMT& 223"
+            },
+            {
+              "course": "AMT& 241"
+            },
+            {
+              "course": "AMT& 245"
+            }
+          ]
+        },
+        {
+          "id": "gened",
+          "label": "General education",
+          "credits": 30,
+          "note": "The program needs a 2.5 GPA.",
+          "items": [
+            {
+              "slot": "QUANT",
+              "label": "Quantitative Skills (DTA list)",
+              "credits": 5,
+              "hint": "MATH& 141 recommended"
+            },
+            {
+              "slot": "HUM",
+              "label": "Humanities (DTA list)",
+              "credits": 5
+            },
+            {
+              "slot": "SS",
+              "label": "Social Science (DTA list)",
+              "credits": 5
+            },
+            {
+              "slot": "NS",
+              "label": "Natural Science (DTA list)",
+              "credits": 5
+            },
+            {
+              "slot": "ELECT",
+              "label": "Any 100-level or higher course",
+              "credits": 5,
+              "hint": "One course in the degree must be on EvCC's Diversity list (it can also count here or in a distribution area)."
+            },
+            {
+              "course": "ENGL& 101"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amt-ata",
+      "name": "Aviation Maintenance Technician",
+      "credential": "ATA",
+      "code": "APTATAPT",
+      "active": "Winter 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "aviation-maintenance",
+        "aviation-management"
+      ],
+      "total": 90,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/aviation-maintenance/aviation-maintenance-technician-ata",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "ap",
+          "label": "A&P license: Part 147 classes (counted as 60 credits)",
+          "credits": 60,
+          "capped": true,
+          "min_grade": "C-",
+          "note": "EvCC counts the A&P as 60 credits toward this award (posted as AVA 888), however many credits of AMT classes it took.",
+          "items": [
+            {
+              "course": "AMT& 101",
+              "hint": "Already hold an A&P? EvCC awards these 60 credits after you finish 30 credits at EvCC, so you skip these classes. The AMT classes run as a full-time cohort: eight quarters in a row, summer included. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
+            },
+            {
+              "course": "AMT 102"
+            },
+            {
+              "course": "AMT& 111"
+            },
+            {
+              "course": "AMT& 141"
+            },
+            {
+              "course": "AMT& 161"
+            },
+            {
+              "course": "AMT 105"
+            },
+            {
+              "course": "AMT 180"
+            },
+            {
+              "course": "AMT& 121"
+            },
+            {
+              "course": "AMT& 131"
+            },
+            {
+              "course": "AMT& 151"
+            },
+            {
+              "course": "AMT& 171"
+            },
+            {
+              "course": "AMT& 251"
+            },
+            {
+              "course": "AMT& 252"
+            },
+            {
+              "course": "AMT& 271"
+            },
+            {
+              "course": "AMT& 275"
+            },
+            {
+              "course": "AMT& 253"
+            },
+            {
+              "course": "AMT& 254"
+            },
+            {
+              "course": "AMT& 261"
+            },
+            {
+              "course": "AMT& 265"
+            },
+            {
+              "course": "AMT& 267"
+            },
+            {
+              "course": "AMT 276"
+            },
+            {
+              "course": "AMT& 257"
+            },
+            {
+              "course": "AMT& 279"
+            },
+            {
+              "course": "AMT& 281"
+            },
+            {
+              "course": "AMT& 285"
+            },
+            {
+              "course": "AMT& 205"
+            },
+            {
+              "course": "AMT& 215"
+            },
+            {
+              "course": "AMT& 235"
+            },
+            {
+              "course": "AMT& 237"
+            },
+            {
+              "course": "AMT& 201"
+            },
+            {
+              "course": "AMT& 211"
+            },
+            {
+              "course": "AMT& 231"
+            },
+            {
+              "course": "AMT& 239"
+            },
+            {
+              "course": "AMT& 207"
+            },
+            {
+              "course": "AMT& 221"
+            },
+            {
+              "course": "AMT& 223"
+            },
+            {
+              "course": "AMT& 241"
+            },
+            {
+              "course": "AMT& 245"
+            }
+          ]
+        },
+        {
+          "id": "gened",
+          "label": "General education",
+          "credits": 30,
+          "min_grade": "C",
+          "items": [
+            {
+              "one_of": [
+                "MATH 86",
+                "TS 86"
+              ],
+              "credits": 5,
+              "hint": "Or a higher course from the Quantitative Skills list"
+            },
+            {
+              "slot": "SS",
+              "label": "Social Science (DTA list)",
+              "credits": 5
+            },
+            {
+              "slot": "NS",
+              "label": "Natural Science (DTA list)",
+              "credits": 5
+            },
+            {
+              "slot": "ELECT",
+              "label": "Any 100-level or higher course",
+              "credits": 5,
+              "hint": "One course in the degree must be on EvCC's Diversity list (it can also count here or in a distribution area)."
+            },
+            {
+              "one_of": [
+                "ENGL 98",
+                "TS 98",
+                "ENGL& 101"
+              ],
+              "credits": 5
+            },
+            {
+              "course": "CMST& 210"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avio-electronics-cert",
+      "name": "Electronics",
+      "credential": "Certificate",
+      "code": "AMTAEC01",
+      "active": "Spring 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "avionics"
+      ],
+      "total": 16,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/avionics/electronics-certificate",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "electronics",
+          "label": "Required courses",
+          "credits": 16,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 101",
+              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+            },
+            {
+              "course": "AVIO 102"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avio-troubleshoot-cert",
+      "name": "Aircraft Troubleshooting",
+      "credential": "Certificate",
+      "code": "AMTAWC01",
+      "active": "Fall 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "avionics"
+      ],
+      "total": 6,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/avionics/aircraft-troubleshooting-certificate",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "troubleshoot",
+          "label": "Required courses",
+          "credits": 6,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 103"
+            },
+            {
+              "course": "AVIO 106"
+            },
+            {
+              "course": "AVIO 204"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avio-systems-cert",
+      "name": "Aircraft Avionics Systems",
+      "credential": "Certificate",
+      "code": "AMTAYC01",
+      "active": "Fall 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "avionics"
+      ],
+      "total": 18,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/avionics/aircraft-avionics-systems-certificate",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "systems",
+          "label": "Required courses",
+          "credits": 18,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 201"
+            },
+            {
+              "course": "AVIO 202"
+            },
+            {
+              "course": "AVIO 203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avio-tech-cert",
+      "name": "Avionics Technician",
+      "credential": "Certificate",
+      "code": "AMTATC20",
+      "active": "Fall 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "avionics"
+      ],
+      "total": 40,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/avionics/avionics-technician-certificate",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "electronics",
+          "label": "Electronics Certificate courses",
+          "credits": 16,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 101",
+              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+            },
+            {
+              "course": "AVIO 102"
+            }
+          ]
+        },
+        {
+          "id": "troubleshoot",
+          "label": "Aircraft Troubleshooting Certificate courses",
+          "credits": 6,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 103"
+            },
+            {
+              "course": "AVIO 106"
+            },
+            {
+              "course": "AVIO 204"
+            }
+          ]
+        },
+        {
+          "id": "systems",
+          "label": "Aircraft Avionics Systems Certificate courses",
+          "credits": 18,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 201"
+            },
+            {
+              "course": "AVIO 202"
+            },
+            {
+              "course": "AVIO 203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avio-aet-cert",
+      "name": "Aircraft Electronics Technician",
+      "credential": "Certificate",
+      "code": "AMTAEC45",
+      "active": "Fall 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "avionics"
+      ],
+      "total": 55,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/avionics/aircraft-electronics-technician-certificate",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "electronics",
+          "label": "Electronics Certificate courses",
+          "credits": 16,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 101",
+              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+            },
+            {
+              "course": "AVIO 102"
+            }
+          ]
+        },
+        {
+          "id": "troubleshoot",
+          "label": "Aircraft Troubleshooting Certificate courses",
+          "credits": 6,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 103"
+            },
+            {
+              "course": "AVIO 106"
+            },
+            {
+              "course": "AVIO 204"
+            }
+          ]
+        },
+        {
+          "id": "systems",
+          "label": "Aircraft Avionics Systems Certificate courses",
+          "credits": 18,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 201"
+            },
+            {
+              "course": "AVIO 202"
+            },
+            {
+              "course": "AVIO 203"
+            }
+          ]
+        },
+        {
+          "id": "aet",
+          "label": "Aircraft Electronics Technician Certificate requirements",
+          "credits": 15,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "MATH& 141",
+              "hint": "Or a higher course from the Quantitative Skills list"
+            },
+            {
+              "course": "ENGL& 101"
+            },
+            {
+              "course": "CMST& 210"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avio-airframe-ata",
+      "name": "Airframe/Avionics",
+      "credential": "ATA",
+      "code": "AMTAAAPT",
+      "active": "Fall 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "avionics",
+        "aviation-management"
+      ],
+      "total": 125,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/avionics/airframe-avionics-ata",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "electronics",
+          "label": "Electronics Certificate courses",
+          "credits": 16,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 101",
+              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+            },
+            {
+              "course": "AVIO 102"
+            }
+          ]
+        },
+        {
+          "id": "troubleshoot",
+          "label": "Aircraft Troubleshooting Certificate courses",
+          "credits": 6,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 103"
+            },
+            {
+              "course": "AVIO 106"
+            },
+            {
+              "course": "AVIO 204"
+            }
+          ]
+        },
+        {
+          "id": "systems",
+          "label": "Aircraft Avionics Systems Certificate courses",
+          "credits": 18,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 201"
+            },
+            {
+              "course": "AVIO 202"
+            },
+            {
+              "course": "AVIO 203"
+            }
+          ]
+        },
+        {
+          "id": "aet",
+          "label": "Aircraft Electronics Technician Certificate requirements",
+          "credits": 15,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "MATH& 141",
+              "hint": "Or a higher course from the Quantitative Skills list"
+            },
+            {
+              "course": "ENGL& 101"
+            },
+            {
+              "course": "CMST& 210"
+            }
+          ]
+        },
+        {
+          "id": "ata",
+          "label": "ATA degree requirements",
+          "credits": 10,
+          "min_grade": "C",
+          "items": [
+            {
+              "slot": "SS",
+              "label": "Social Science (DTA list)",
+              "credits": 5
+            },
+            {
+              "slot": "NS",
+              "label": "Natural Science (DTA list)",
+              "credits": 5
+            }
+          ],
+          "note": "One course in the degree must be on EvCC's Diversity list (it can also count as one of these)."
+        },
+        {
+          "id": "license",
+          "label": "Airframe or A&P license: Part 147 classes (counted as 60 credits)",
+          "credits": 60,
+          "capped": true,
+          "min_grade": "C-",
+          "note": "EvCC counts the A&P as 60 credits toward this award (posted as AVA 888), however many credits of AMT classes it took.",
+          "items": [
+            {
+              "course": "AMT& 101",
+              "hint": "The catalog accepts an A&P license, an AMT certificate with A&P ratings, or an Airframe Program Certificate (awarded after 30 credits at EvCC). This list shows the General and Airframe classes; ask the aviation office which fits you."
+            },
+            {
+              "course": "AMT 102"
+            },
+            {
+              "course": "AMT& 111"
+            },
+            {
+              "course": "AMT& 141"
+            },
+            {
+              "course": "AMT& 161"
+            },
+            {
+              "course": "AMT 105"
+            },
+            {
+              "course": "AMT 180"
+            },
+            {
+              "course": "AMT& 121"
+            },
+            {
+              "course": "AMT& 131"
+            },
+            {
+              "course": "AMT& 151"
+            },
+            {
+              "course": "AMT& 171"
+            },
+            {
+              "course": "AMT& 205"
+            },
+            {
+              "course": "AMT& 215"
+            },
+            {
+              "course": "AMT& 235"
+            },
+            {
+              "course": "AMT& 237"
+            },
+            {
+              "course": "AMT& 201"
+            },
+            {
+              "course": "AMT& 211"
+            },
+            {
+              "course": "AMT& 231"
+            },
+            {
+              "course": "AMT& 239"
+            },
+            {
+              "course": "AMT& 207"
+            },
+            {
+              "course": "AMT& 221"
+            },
+            {
+              "course": "AMT& 223"
+            },
+            {
+              "course": "AMT& 241"
+            },
+            {
+              "course": "AMT& 245"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avio-aet-ata",
+      "name": "Aircraft Electronics Technician",
+      "credential": "ATA",
+      "code": "AMTAEAPT",
+      "active": "Spring 2023",
+      "area": "aviation",
+      "kind": "professional-technical",
+      "majors": [
+        "avionics",
+        "aviation-management"
+      ],
+      "total": 125,
+      "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/degrees-and-certificates/avionics/aircraft-electronics-technician-ata",
+      "potential_prereqs": [],
+      "spec": {
+        "credits": 0,
+        "by": {}
+      },
+      "groups": [
+        {
+          "id": "electronics",
+          "label": "Electronics Certificate courses",
+          "credits": 16,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 101",
+              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+            },
+            {
+              "course": "AVIO 102"
+            }
+          ]
+        },
+        {
+          "id": "troubleshoot",
+          "label": "Aircraft Troubleshooting Certificate courses",
+          "credits": 6,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 103"
+            },
+            {
+              "course": "AVIO 106"
+            },
+            {
+              "course": "AVIO 204"
+            }
+          ]
+        },
+        {
+          "id": "systems",
+          "label": "Aircraft Avionics Systems Certificate courses",
+          "credits": 18,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "AVIO 201"
+            },
+            {
+              "course": "AVIO 202"
+            },
+            {
+              "course": "AVIO 203"
+            }
+          ]
+        },
+        {
+          "id": "aet",
+          "label": "Aircraft Electronics Technician Certificate requirements",
+          "credits": 15,
+          "min_grade": "C",
+          "items": [
+            {
+              "course": "MATH& 141",
+              "hint": "Or a higher course from the Quantitative Skills list"
+            },
+            {
+              "course": "ENGL& 101"
+            },
+            {
+              "course": "CMST& 210"
+            }
+          ]
+        },
+        {
+          "id": "ata",
+          "label": "ATA degree requirements",
+          "credits": 10,
+          "min_grade": "C",
+          "items": [
+            {
+              "slot": "SS",
+              "label": "Social Science (DTA list)",
+              "credits": 5
+            },
+            {
+              "slot": "NS",
+              "label": "Natural Science (DTA list)",
+              "credits": 5
+            }
+          ],
+          "note": "One course in the degree must be on EvCC's Diversity list (it can also count as one of these)."
+        },
+        {
+          "id": "license",
+          "label": "A&P license: Part 147 classes (counted as 60 credits)",
+          "credits": 60,
+          "capped": true,
+          "min_grade": "C-",
+          "note": "EvCC counts the A&P as 60 credits toward this award (posted as AVA 888), however many credits of AMT classes it took.",
+          "items": [
+            {
+              "course": "AMT& 101",
+              "hint": "Already hold an A&P or an AMT certificate with A&P ratings? EvCC awards these 60 credits after you finish 30 credits at EvCC."
+            },
+            {
+              "course": "AMT 102"
+            },
+            {
+              "course": "AMT& 111"
+            },
+            {
+              "course": "AMT& 141"
+            },
+            {
+              "course": "AMT& 161"
+            },
+            {
+              "course": "AMT 105"
+            },
+            {
+              "course": "AMT 180"
+            },
+            {
+              "course": "AMT& 121"
+            },
+            {
+              "course": "AMT& 131"
+            },
+            {
+              "course": "AMT& 151"
+            },
+            {
+              "course": "AMT& 171"
+            },
+            {
+              "course": "AMT& 251"
+            },
+            {
+              "course": "AMT& 252"
+            },
+            {
+              "course": "AMT& 271"
+            },
+            {
+              "course": "AMT& 275"
+            },
+            {
+              "course": "AMT& 253"
+            },
+            {
+              "course": "AMT& 254"
+            },
+            {
+              "course": "AMT& 261"
+            },
+            {
+              "course": "AMT& 265"
+            },
+            {
+              "course": "AMT& 267"
+            },
+            {
+              "course": "AMT 276"
+            },
+            {
+              "course": "AMT& 257"
+            },
+            {
+              "course": "AMT& 279"
+            },
+            {
+              "course": "AMT& 281"
+            },
+            {
+              "course": "AMT& 285"
+            },
+            {
+              "course": "AMT& 205"
+            },
+            {
+              "course": "AMT& 215"
+            },
+            {
+              "course": "AMT& 235"
+            },
+            {
+              "course": "AMT& 237"
+            },
+            {
+              "course": "AMT& 201"
+            },
+            {
+              "course": "AMT& 211"
+            },
+            {
+              "course": "AMT& 231"
+            },
+            {
+              "course": "AMT& 239"
+            },
+            {
+              "course": "AMT& 207"
+            },
+            {
+              "course": "AMT& 221"
+            },
+            {
+              "course": "AMT& 223"
+            },
+            {
+              "course": "AMT& 241"
+            },
+            {
+              "course": "AMT& 245"
+            }
+          ]
+        }
+      ]
     }
   ],
   "schools": [
@@ -12254,6 +17279,40 @@
           ],
           "sources": [
             "https://www.cwu.edu/about/offices/transfer-center/transfer-maps/public-health-bachelor-science-bs.php"
+          ],
+          "verified": "partial"
+        },
+        {
+          "major": "aviation-management",
+          "degree": "BS Aviation Management, Maintenance Management specialization",
+          "dept_url": "https://www.cwu.edu/academics/aviation/bs-aviation-management/maintenance-management-specialization.php",
+          "admission": {
+            "model": "Must already hold an FAA A&P certificate. Apply to CWU first, then ask the Aviation Department to add the major (Aviation@cwu.edu, 509-963-2364).",
+            "deadlines": "CWU transfer priority dates apply (see CWU's general notes).",
+            "start_terms": "Online, or in person in Ellensburg",
+            "min_gpa": "Not stated on the program page",
+            "notes": [
+              "You must already hold an FAA airframe and powerplant (A&P) certificate.",
+              "CWU accepts 45 credits for the A&P once every other degree requirement is done."
+            ]
+          },
+          "requirements": [
+            {
+              "courses": [],
+              "logic": "all",
+              "category": "admission",
+              "univ_equiv": "FAA A&P certificate",
+              "note": "Required before you start this specialization. EvCC's Part 147 classes prepare you for the FAA exams."
+            }
+          ],
+          "choose_groups": [],
+          "notes": [
+            "Other specializations in the same BS: Aviation Management, and Executive Pilot (for experienced pilots).",
+            "CWU's catalog page for this program could not be read; the A&P rules come from CWU's program pages. Course requirements: see CWU's catalog."
+          ],
+          "sources": [
+            "https://www.cwu.edu/academics/aviation/bs-aviation-management/maintenance-management-specialization.php",
+            "https://www.cwu.edu/academics/aviation/bs-aviation-management/"
           ],
           "verified": "partial"
         }
@@ -18176,6 +23235,58 @@
           "verified": "partial"
         }
       ]
+    },
+    {
+      "id": "green-river",
+      "name": "Green River College",
+      "campus": "Auburn",
+      "short": "Green River",
+      "abbr": "GRC",
+      "type": "public",
+      "kind": "bas-cc",
+      "location": "Auburn, WA",
+      "website": "https://www.greenriver.edu/",
+      "lat": 47.3176,
+      "lng": -122.2196,
+      "general_notes": [
+        "Aviation classes meet at Green River's Auburn Center (1221 D Street NE, Auburn)."
+      ],
+      "programs": [
+        {
+          "major": "aviation-management",
+          "degree": "BAS Aeronautical Science, Aviation Operations Management track",
+          "dept_url": "https://greenriver.edu/students/academics/degrees-programs/bachelor-of-applied-science/bachelors-in-aeronautical-science/entry-requirements",
+          "admission": {
+            "model": "Apply after finishing an aviation associate degree with 45+ aviation credits and 20+ general education credits.",
+            "deadlines": "Not checked",
+            "start_terms": "Not checked",
+            "min_gpa": "2.0 cumulative, and at least 2.5 in each aviation course",
+            "notes": [
+              "Needs a technical associate degree in an aviation-related field with at least 45 credits of aviation courses and at least 20 credits of general education."
+            ]
+          },
+          "requirements": [
+            {
+              "courses": [],
+              "logic": "all",
+              "category": "admission",
+              "univ_equiv": "Aviation associate degree (45+ aviation credits, 20+ general education credits)",
+              "note": "EvCC's AMT AAS-T and the AMT and Avionics ATAs look like a fit. Confirm with Green River."
+            }
+          ],
+          "choose_groups": [],
+          "notes": [
+            "The BAS has two tracks: Flight Operations, and Aviation Operations Management. The management track is the one for maintenance and avionics graduates.",
+            "Green River's program pages load partly by script; entry rules come from its entry requirements page and Career Bridge."
+          ],
+          "sources": [
+            "https://greenriver.edu/students/academics/degrees-programs/bachelor-of-applied-science/bachelors-in-aeronautical-science/entry-requirements",
+            "https://careerbridge.wa.gov/learn/program/4320",
+            "https://www.greenriver.edu/students/media/documents/degrees-and-programs/aviation-technology/aeronautical_science_bas.pdf"
+          ],
+          "verified": "partial"
+        }
+      ]
     }
   ],
   "advisor_notes": [
@@ -18689,6 +23800,51 @@
       "majors": [
         "biology"
       ]
+    },
+    {
+      "text": "The Aviation Maintenance Technician School (AMTS) runs as a full-time cohort: eight quarters in a row, summer included, about 20 credits a quarter, in the order General, Powerplant, Airframe. AMT 276 and AVIO 102, 103, 106 and 202 list no catalog prerequisite; the planner ties them to their cohort. Before registering, students need ENGL 98 (or ENGL& 101) and MATH 86 eligibility, an AMTS entry advising appointment and orientation (aviation@everettcc.edu, 425-388-9533). The route here is a rough guide: set Credits per quarter to 20 and turn on summer.",
+      "source": "EvCC 2026-27 catalog, aviation program maps and Paine Field aviation pages",
+      "date": "2026-27",
+      "courses": [
+        "AMT& 101",
+        "AMT& 251",
+        "AMT& 205",
+        "AMT 276"
+      ],
+      "majors": [
+        "aviation-maintenance",
+        "aviation-management",
+        "avionics"
+      ]
+    },
+    {
+      "text": "Advanced Avionics is a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time. EvCC's program maps ask for MATH& 141 eligibility to start, though AVIO 101's catalog prerequisite is MATH 96 eligibility (or an FAA rating). FCC and NCATT AET exams cost extra and can be proctored in the second quarter.",
+      "source": "EvCC 2026-27 catalog, aviation program maps and Paine Field aviation pages",
+      "date": "2026-27",
+      "courses": [
+        "AVIO 101",
+        "AVIO 102",
+        "AVIO 103",
+        "AVIO 106",
+        "AVIO 202",
+        "AVIO 203"
+      ],
+      "majors": [
+        "avionics",
+        "aviation-management"
+      ]
+    },
+    {
+      "text": "The Avionics ATAs (125 credits) count an A&P license as 60 credits, so plan the Avionics quarters, general education and the eight AMTS quarters together. The Airframe/Avionics ATA also accepts an Airframe Program Certificate.",
+      "source": "EvCC 2026-27 catalog, aviation program maps and Paine Field aviation pages",
+      "date": "2026-27",
+      "courses": [
+        "AVIO 204"
+      ],
+      "majors": [
+        "avionics",
+        "aviation-management"
+      ]
     }
   ],
   "area_explore": {
@@ -18745,6 +23901,47 @@
         {
           "label": "Career counseling",
           "text": "Not sure which career fits? Email counseling@everettcc.edu for an appointment.",
+          "url": null
+        }
+      ]
+    },
+    "aviation": {
+      "jobs": [
+        {
+          "soc": "49-3011",
+          "title": "Aircraft mechanic (A&P)",
+          "majors": [
+            "aviation-maintenance"
+          ]
+        },
+        {
+          "soc": "49-2091",
+          "title": "Avionics technician",
+          "majors": [
+            "avionics"
+          ]
+        }
+      ],
+      "note": "The A&P takes eight full-time quarters at Paine Field; Avionics takes two. Both lead straight to work, and a BS or BAS in aviation management is possible later.",
+      "meet": [
+        {
+          "label": "Aviation at Paine Field",
+          "text": "EvCC's aviation page: degrees, entry steps and the hangar video tour.",
+          "url": "https://www.everettcc.edu/educational-options/pathways/advanced-manufacturing-and-aerospace/aviation/"
+        },
+        {
+          "label": "AMTS entry advising",
+          "text": "Required before registering. Email aviation@everettcc.edu or call 425-388-9533 to join the Canvas onboarding course and book a time.",
+          "url": null
+        },
+        {
+          "label": "Advanced Avionics",
+          "text": "Two quarters, starting in fall, with FCC and NCATT AET exam preparation.",
+          "url": "https://www.everettcc.edu/node/27293"
+        },
+        {
+          "label": "Pathway success coach",
+          "text": "Current students: Azrael Howell, Advanced Manufacturing and Aerospace, ahowell@everettcc.edu.",
           "url": null
         }
       ]

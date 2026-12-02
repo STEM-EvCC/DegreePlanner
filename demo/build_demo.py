@@ -2,7 +2,7 @@
 """Build demo/index.html from the live index.html.
 
 The demo is the same planner pointed at demo/data.json (sciences, health
-sciences and Advanced Manufacturing), with the few spots that assume
+sciences, Advanced Manufacturing and Aviation), with the few spots that assume
 Engineering/CS/IT made general. Run this again after changing the live
 index.html so the demo picks up the change:
 
@@ -21,6 +21,8 @@ R = []  # (old, new, why)
 
 # Course prefixes drawn in the "Health" lane of the map.
 HEALTH_PREFIXES = ["NURS", "HLTH", "HCM", "MC", "HP", "EMS"]
+# Course prefixes drawn in the "Aviation" lane (Aviation Maintenance and Avionics).
+AVIATION_PREFIXES = ["AMT", "AMT&", "AVIO"]
 
 
 def rep(old, new, why):
@@ -29,13 +31,13 @@ def rep(old, new, why):
 
 # ---- page identity -------------------------------------------------------
 rep('<meta name="description" content="EvCC engineering, computer science and IT courses, prerequisites and transfer requirements.">',
-    '<meta name="description" content="Demo: EvCC science, health sciences and advanced manufacturing courses, prerequisites and transfer requirements.">',
+    '<meta name="description" content="Demo: EvCC science, health sciences, advanced manufacturing and aviation courses, prerequisites and transfer requirements.">',
     "description")
 rep("<title>EvCC Degree Planner</title>", "<title>Degree Planner Demo</title>", "title")
 rep('<h1>Degree Planner <span class="proto">Prototype</span></h1>',
     '<h1>Degree Planner <span class="proto">Demo</span></h1>', "badge")
 rep('<div class="sub">Everett Community College · Engineering, Computer Science &amp; IT courses, prerequisites and transfer requirements</div>',
-    '<div class="sub">Everett Community College · Sciences, Health Sciences &amp; Advanced Manufacturing courses, prerequisites and transfer requirements</div>',
+    '<div class="sub">Everett Community College · Sciences, Health Sciences, Advanced Manufacturing &amp; Aviation courses, prerequisites and transfer requirements</div>',
     "subtitle")
 rep('<section class="trip" id="trip" aria-label="Your goal"></section>',
     '<div class="demobar" role="note"><b>Demo for review.</b> This page is separate from the live Degree Planner (Engineering, Computer Science and IT) and uses its own data. Facts here are still being checked, so don\'t use it for advising yet. <a href="../">Open the live planner</a></div>\n  <section class="trip" id="trip" aria-label="Your goal"></section>',
@@ -50,14 +52,14 @@ rep('localStorage.setItem("evccpath:"+k', 'localStorage.setItem("evccdemo:"+k', 
 
 # ---- lanes: add earth science and health ---------------------------------
 for theme in ("--l-it:#B23A6E; --l-mfg:#3E6A8A;",):
-    rep(theme, theme + " --l-geo:#8A5A2B; --l-hlth:#C0396B;", "light lane colors")
+    rep(theme, theme + " --l-geo:#8A5A2B; --l-hlth:#C0396B; --l-avi:#6F4BB5;", "light lane colors")
 src_dark = "--l-it:#E57FA8; --l-mfg:#86B0CF;"
 # two identical dark blocks: handled after the loop below
 rep('{id:"bio",label:"Biology",v:"--l-bio"},{id:"engr",label:"Engineering",v:"--l-engr"},{id:"cs",label:"Comp Sci",v:"--l-cs"},{id:"it",label:"Info Tech",v:"--l-it"},{id:"mfg",label:"Advanced Manufacturing",v:"--l-mfg"},',
-    '{id:"bio",label:"Biology",v:"--l-bio"},{id:"geo",label:"Earth Science",v:"--l-geo"},{id:"hlth",label:"Health",v:"--l-hlth"},{id:"engr",label:"Engineering",v:"--l-engr"},{id:"cs",label:"Comp Sci",v:"--l-cs"},{id:"it",label:"Info Tech",v:"--l-it"},{id:"mfg",label:"Advanced Manufacturing",v:"--l-mfg"},',
+    '{id:"bio",label:"Biology",v:"--l-bio"},{id:"geo",label:"Earth Science",v:"--l-geo"},{id:"hlth",label:"Health",v:"--l-hlth"},{id:"engr",label:"Engineering",v:"--l-engr"},{id:"cs",label:"Comp Sci",v:"--l-cs"},{id:"it",label:"Info Tech",v:"--l-it"},{id:"mfg",label:"Advanced Manufacturing",v:"--l-mfg"},{id:"avi",label:"Aviation",v:"--l-avi"},',
     "lanes")
 rep('const laneOf=c=>{const p=c.split(" ")[0];',
-    'const HLTH=new Set(__HEALTH_PREFIXES__); const GEO=new Set(["GEOL","GEOL&","OCEA","OCEA&","ATM","ENVS","ENVS&","GEOG"]);\nconst laneOf=c=>{const p=c.split(" ")[0]; if(HLTH.has(p)||HLTH.has(c.replace(/\\s\\d.*$/,"")))return"hlth"; if(GEO.has(p))return"geo"; if(p.startsWith("ASTR"))return"phys"; if(p.startsWith("NUTR"))return"bio";',
+    'const HLTH=new Set(__HEALTH_PREFIXES__); const GEO=new Set(["GEOL","GEOL&","OCEA","OCEA&","ATM","ENVS","ENVS&","GEOG"]); const AVI=new Set(__AVIATION_PREFIXES__);\nconst laneOf=c=>{const p=c.split(" ")[0]; if(AVI.has(p))return"avi"; if(HLTH.has(p)||HLTH.has(c.replace(/\\s\\d.*$/,"")))return"hlth"; if(GEO.has(p))return"geo"; if(p.startsWith("ASTR"))return"phys"; if(p.startsWith("NUTR"))return"bio";',
     "laneOf")
 
 # ---- areas ------------------------------------------------------------------
@@ -73,16 +75,16 @@ rep('if(n.length<=3)return n.slice(0,-1).join(", ")+" & "+n[n.length-1]+" Engine
 
 # ---- goal sentence ----------------------------------------------------------
 rep('const GL={"civil-mech":"Engineering · Civil & Mechanical MRP","comp-ee":"Engineering · Computer & Electrical MRP","bio-chem":"Engineering · Bioengineering & Chemical MRP","general":"Engineering · General AS-T","cs-dta":"Computer Science · CS DTA/MRP","it-aast":"Information Technology · IT AAS-T / ATA"};',
-    'const AREAL={science:"Sciences",health:"Health Sciences",amtec:"Advanced Manufacturing"}; const GL={}; D.programs.forEach(p=>GL[p.id]=(AREAL[p.area]||p.area)+" · "+p.name+" "+p.credential);',
+    'const AREAL={science:"Sciences",health:"Health Sciences",amtec:"Advanced Manufacturing",aviation:"Aviation"}; const GL={}; D.programs.forEach(p=>GL[p.id]=(AREAL[p.area]||p.area)+" · "+p.name+" "+p.credential);',
     "group labels")
 rep('const groups=S.goal==="work"?[["IT career paths",majorsAll().filter(m=>CAREER(m).area==="it")],["Advanced Manufacturing career paths",majorsAll().filter(m=>CAREER(m).area==="amtec")]].filter(g=>g[1].length):',
-    'const groups=S.goal==="work"?[["Health career paths",majorsAll().filter(m=>CAREER(m).area==="health")],["Advanced Manufacturing career paths",majorsAll().filter(m=>CAREER(m).area==="amtec")],["Other career paths",majorsAll().filter(m=>!["health","amtec"].includes(CAREER(m).area))]].filter(g=>g[1].length):',
+    'const groups=S.goal==="work"?[["Health career paths",majorsAll().filter(m=>CAREER(m).area==="health")],["Advanced Manufacturing career paths",majorsAll().filter(m=>CAREER(m).area==="amtec")],["Aviation career paths",majorsAll().filter(m=>CAREER(m).area==="aviation")],["Other career paths",majorsAll().filter(m=>!["health","amtec","aviation"].includes(CAREER(m).area))]].filter(g=>g[1].length):',
     "work groups")
 rep("Most engineering and computer science jobs need a BS, which means transferring. Choose \"transfer and study\" for those.",
     "Science careers, and nursing beyond the RN, usually need a four-year degree, which means transferring. Choose \"transfer and study\" for those.",
     "work note")
 rep("Not sure yet? Compare Engineering, Computer Science and IT below, then pick a goal.",
-    "Not sure yet? Compare the sciences, health programs and Advanced Manufacturing below, then pick a goal.",
+    "Not sure yet? Compare the sciences, health programs, Advanced Manufacturing and Aviation below, then pick a goal.",
     "explore note")
 
 # ---- labels that said BS ------------------------------------------------------
@@ -105,8 +107,38 @@ rep('note:"EvCC\'s catalog doesn\'t list specialization courses for this school,
 
 # ---- careers ------------------------------------------------------------------
 rep('<p class="rowt" style="margin-top:6px">Certificates stack into the ATA. Pick a step to see its courses on the map, route and checklist.</p>',
-    '<p class="rowt" style="margin-top:6px">${car.area==="amtec"||car.area==="it"?"Certificates stack into the ATA. ":""}Pick a step to see its courses on the map, route and checklist.</p>',
+    '<p class="rowt" style="margin-top:6px">${car.area==="amtec"||car.area==="it"||car.area==="aviation"?"Certificates stack into the ATA. ":""}Pick a step to see its courses on the map, route and checklist.</p>',
     "stack note")
+
+# next steps in the demo include BS programs too (CWU aviation management, CityU)
+rep('title:"Keep going later: BAS options",group:', 'title:"Keep going later: BAS and BS options",group:', "next steps title (checklist)")
+rep("Keep going later: BAS options (${car.next.length})", "Keep going later: BAS and BS options (${car.next.length})", "next steps title (careers)")
+
+# ---- cohorts: courses sharing a "cohort" id go into the route as one block (Avionics) ----
+rep('for(const c of cand){ if(q.credits+crNum(c)<=cap+0.6){q.items.push({c});q.credits+=crNum(c);inQ.add(c);left.delete(c);added=true;break} } }};',
+    'for(const c of cand){ const grp=C(c).cohort?[...left].filter(x=>C(x).cohort===C(c).cohort&&!pinC[x]&&offered(x,t)&&(x===c||prereqMet(x,done,new Set([...inQ,c])))):[c]; const gc=grp.reduce((s,x)=>s+crNum(x),0);\n        if(q.credits+gc<=cap+0.6||(C(c).cohort&&!q.items.length)){grp.forEach(x=>{q.items.push({c:x});q.credits+=crNum(x);inQ.add(x);left.delete(x)});added=true;break} } }};',
+    "cohort blocks in the route")
+# a full-time cohort sets its own load: a quarter that is one cohort block isn't flagged as over the limit
+rep('q.over=q.credits>(q.term==="Su"?Math.min(S.plan.cap,10):S.plan.cap)+0.6;',
+    'q.over=q.credits>(q.term==="Su"?Math.min(S.plan.cap,10):S.plan.cap)+0.6&&!(q.items.length&&q.items.every(i=>i.c&&C(i.c).cohort&&C(i.c).cohort===C(q.items[0].c).cohort));',
+    "cohort blocks: credit limit")
+# keep a cohort going: its blocks are placed before gen ed fills the quarter
+rep('const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c);', 'const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c)+(C(c).cohort?1:0);', "cohort priority")
+rep("Summer quarters are capped at 10 credits.", "Summer quarters are capped at 10 credits, except full-time cohorts such as the AMTS quarters.", "summer note")
+# among equally urgent classes, follow the program's sequence ("order") before credits
+rep('.sort((a,b)=>pri(b)-pri(a)||crNum(b)-crNum(a))', '.sort((a,b)=>pri(b)-pri(a)||(C(a).order??99)-(C(b).order??99)||crNum(b)-crNum(a))',
+    "program sequence order")
+
+# ---- groups the catalog counts as a fixed number of credits (the FAA A&P = 60) ----------
+rep('p.groups.forEach(g=>g.items.forEach(it=>{ if(itemDone(it))earned+=it.credits??(it.course?crNum(it.course):it.one_of?crNum(it.one_of[0]):5) }));',
+    'p.groups.forEach(g=>{ let ge=0; g.items.forEach(it=>{ if(itemDone(it))ge+=it.credits??(it.course?crNum(it.course):it.one_of?crNum(it.one_of[0]):5) }); earned+=g.capped?Math.min(ge,g.credits):ge });',
+    "capped groups: progress")
+rep('const groups=p.groups.map(g=>{ const rows=g.items.map(it=>{const d=itemDone(it); const cr=it.credits||(it.course?crNum(it.course):it.one_of?crNum(it.one_of[0]):5); if(d)earned+=cr;',
+    'const groups=p.groups.map(g=>{ let ge=0; const rows=g.items.map(it=>{const d=itemDone(it); const cr=it.credits||(it.course?crNum(it.course):it.one_of?crNum(it.one_of[0]):5); if(d)ge+=cr;',
+    "capped groups: panel rows")
+rep('}).join("");\n    return`<div><div class="sect-t">${esc(g.label)} · ${g.credits} cr',
+    '}).join(""); earned+=g.capped?Math.min(ge,g.credits):ge;\n    return`<div><div class="sect-t">${esc(g.label)} · ${g.credits} cr',
+    "capped groups: panel total")
 
 # ---- data & sources -------------------------------------------------------------
 rep('Everything the site shows comes from one shared file, <code>data.json</code> in <a href="https://github.com/STEM-EvCC/PathwaysData" target="_blank" rel="noopener">STEM-EvCC/PathwaysData</a>. The Pathways site reads the same file, so a fix there updates both.',
@@ -150,10 +182,11 @@ for old, new, why in R:
 n = out.count(src_dark)
 if n != 2:
     raise SystemExit(f"build_demo: dark lane colors matched {n} times, expected 2.")
-out = out.replace(src_dark, src_dark + " --l-geo:#C79A6B; --l-hlth:#EE7FA6;")
+out = out.replace(src_dark, src_dark + " --l-geo:#C79A6B; --l-hlth:#EE7FA6; --l-avi:#A88BE6;")
 
 import json
 out = out.replace("__HEALTH_PREFIXES__", json.dumps(HEALTH_PREFIXES))
+out = out.replace("__AVIATION_PREFIXES__", json.dumps(AVIATION_PREFIXES))
 
 (ROOT / "demo" / "index.html").write_text(out, encoding="utf-8")
 print(f"demo/index.html written ({len(R)} replacements).")
