@@ -133,6 +133,9 @@ def walk(node, code):
 
 for code, c in courses.items():
     walk(c["prereq"], code)
+    pb = c.get("plan_before")
+    if pb and pb["course"] not in courses:
+        err(f"course {code}: plan_before names '{pb['course']}', which is not in courses")
 
 for code, o in data["layout_overrides"].items():
     if code not in courses:

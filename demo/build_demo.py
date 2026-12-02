@@ -160,8 +160,8 @@ rep("Summer quarters are capped at 10 credits.", "Summer quarters are capped at 
 rep('const addCourses=minPri=>{',
     'const seqOk=c=>{ const k=C(c).cohort; if(!k)return true; const f=k.replace(/-[^-]*$/,""), o=C(c).order||0; return ![...left].some(x=>{const kx=C(x).cohort; return kx&&kx!==k&&kx.replace(/-[^-]*$/,"")===f&&(C(x).order||0)<o}) };\n    const addCourses=minPri=>{',
     "cohort sequence: helper")
-rep('const cand=[...left].filter(c=>!pinC[c]&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri)',
-    'const cand=[...left].filter(c=>!pinC[c]&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri&&seqOk(c))',
+rep('const cand=[...left].filter(c=>!pinC[c]&&!(hold[c]>o)&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri)',
+    'const cand=[...left].filter(c=>!pinC[c]&&!(hold[c]>o)&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri&&seqOk(c))',
     "cohort sequence: gate")
 # among equally urgent classes, follow the program's sequence ("order") before credits
 rep('.sort((a,b)=>pri(b)-pri(a)||crNum(b)-crNum(a))', '.sort((a,b)=>pri(b)-pri(a)||(C(a).order??99)-(C(b).order??99)||crNum(b)-crNum(a))',

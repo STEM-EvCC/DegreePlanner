@@ -1211,7 +1211,25 @@ function neededForPlan(){
   placed.forEach(c=>need.delete(c));
   return{need,slots,placed,met};
 }
-function buildPlan(){
+// Some classes are best taken shortly before the class they unlock instead of as early as possible, such as MFG T 103,
+// the machining lab PHYS& 233 needs, a couple of quarters before PHYS& 243. The data marks them with plan_before
+// {course, quarters}; a second pass holds each one until then, but only where the quarter has room: if holding it
+// would move any other class later, make the plan longer or leave something out, it tries a quarter earlier, and
+// otherwise keeps the original spot. It never goes over the student's credit load.
+function buildPlan(){ const r=planPass({}), at=(x,c)=>x.quarters.findIndex(q=>q.items.some(i=>i.c===c)), held=[];
+  r.quarters.forEach((q,qi)=>q.items.forEach(it=>{ const pb=it.c&&!it.pinned&&C(it.c).plan_before; if(!pb||!pb.course)return;
+    const ti=at(r,pb.course); if(ti>=0&&ti-(pb.quarters||2)>qi)held.push({c:it.c,qi,ti,n:pb.quarters||2,to:pb.course}) }));
+  if(!held.length)return r;
+  const when=x=>{const m={}; x.quarters.forEach(q=>q.items.forEach(i=>{if(i.c)m[i.c]=tord(q.key)})); return m}, w1=when(r), heldC=new Set(held.map(h=>h.c));
+  // try the ideal quarter first, then earlier ones when it's too full, and take the latest that leaves the gap
+  for(let k=0;k<8;k++){ const hold={};
+    held.forEach(h=>{ const of=C(h.c).offered; let w=h.ti-h.n-k; while(w>h.qi&&of&&of.length&&!of.includes(r.quarters[w].term))w--; if(w>h.qi)hold[h.c]=tord(r.quarters[w].key) });
+    if(!Object.keys(hold).length)break;
+    const r2=planPass(hold); if(r2.quarters.length>r.quarters.length||r2.unplaced.length>r.unplaced.length)continue;
+    const w2=when(r2); if(Object.keys(w1).some(c=>!heldC.has(c)&&w2[c]>w1[c]))continue;
+    if(held.every(h=>{const a=at(r2,h.c),b=at(r2,h.to); return a<0||b<0||(b-a>=h.n&&tord(r2.quarters[b].key)<=tord(r.quarters[h.ti].key))}))return r2 }
+  return r }
+function planPass(hold){
   const {need,slots,placed,met}=neededForPlan(); const P=S.plan;
   // prerequisites count as met for anything finished, placed out of, or implied by finished classes;
   // a required class stays on the plan until the student marks it done
@@ -1243,7 +1261,7 @@ function buildPlan(){
     const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c)+(C(c).cohort?50-(C(c).order||0):0);
     const seqOk=c=>{ const k=C(c).cohort; if(!k)return true; const f=k.replace(/-[^-]*$/,""), o=C(c).order||0; return ![...left].some(x=>{const kx=C(x).cohort; return kx&&kx!==k&&kx.replace(/-[^-]*$/,"")===f&&(C(x).order||0)<o}) };
     const addCourses=minPri=>{let added=true;while(added){added=false;
-      const cand=[...left].filter(c=>!pinC[c]&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri&&seqOk(c)).sort((a,b)=>pri(b)-pri(a)||(C(a).order??99)-(C(b).order??99)||crNum(b)-crNum(a));
+      const cand=[...left].filter(c=>!pinC[c]&&!(hold[c]>o)&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri&&seqOk(c)).sort((a,b)=>pri(b)-pri(a)||(C(a).order??99)-(C(b).order??99)||crNum(b)-crNum(a));
       for(const c of cand){ const grp=C(c).cohort?[...left].filter(x=>C(x).cohort===C(c).cohort&&!pinC[x]&&offered(x,t)&&(x===c||prereqMet(x,done,new Set([...inQ,c])))):[c]; const gc=grp.reduce((s,x)=>s+crNum(x),0);
         if(q.credits+gc<=cap+0.6||(C(c).cohort&&!q.items.length)){grp.forEach(x=>{q.items.push({c:x});q.credits+=crNum(x);inQ.add(x);left.delete(x)});added=true;break} } }};
     const addSlot=()=>{ if(slotQ.length&&q.credits+slotQ[0].credits<=cap+0.6){const s=slotQ.shift();q.items.push({slot:s});q.credits+=s.credits;return true} return false};
