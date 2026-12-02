@@ -1162,6 +1162,24 @@
           "program": "BAS Aeronautical Science (Aviation Operations Management)",
           "url": "https://greenriver.edu/students/academics/degrees-programs/bachelor-of-applied-science/bachelors-in-aeronautical-science/entry-requirements",
           "note": "Needs an aviation associate degree with 45+ aviation credits and 20+ general education credits. Confirm EvCC's degree fits."
+        },
+        {
+          "school": "kent-state",
+          "program": "BS Aviation Maintenance Management (online)",
+          "url": "https://www.kent.edu/internal/bachelor-science-aviation-maintenance-management",
+          "note": "Out of state, 100% online. Requires the A&P, which counts as 30 semester credits."
+        },
+        {
+          "school": "uvu",
+          "program": "Aerospace Technology Management (online or on campus)",
+          "url": "https://uvu.edu/aviation/campaign/atm-new.php",
+          "note": "Out of state. Requires the A&P: 45 credits for it and 15 more for an associate degree."
+        },
+        {
+          "school": "liberty",
+          "program": "BS Aviation Maintenance Management (online)",
+          "url": "https://www.liberty.edu/online/aeronautics/bachelors/aviation-maintenance-management",
+          "note": "Out of state, private, online. Gives up to 45 credit hours for an FAA A&P (50 from Fall 2026)."
         }
       ]
     },
@@ -1216,6 +1234,24 @@
           "program": "BAS Aeronautical Science (Aviation Operations Management)",
           "url": "https://greenriver.edu/students/academics/degrees-programs/bachelor-of-applied-science/bachelors-in-aeronautical-science/entry-requirements",
           "note": "Needs an aviation associate degree with 45+ aviation credits and 20+ general education credits. Confirm EvCC's degree fits."
+        },
+        {
+          "school": "kent-state",
+          "program": "BS Aviation Maintenance Management (online)",
+          "url": "https://www.kent.edu/internal/bachelor-science-aviation-maintenance-management",
+          "note": "Out of state, 100% online. Requires the A&P, which counts as 30 semester credits."
+        },
+        {
+          "school": "uvu",
+          "program": "Aerospace Technology Management (online or on campus)",
+          "url": "https://uvu.edu/aviation/campaign/atm-new.php",
+          "note": "Out of state. Requires the A&P: 45 credits for it and 15 more for an associate degree."
+        },
+        {
+          "school": "liberty",
+          "program": "BS Aviation Maintenance Management (online)",
+          "url": "https://www.liberty.edu/online/aeronautics/bachelors/aviation-maintenance-management",
+          "note": "Out of state, private, online. Gives up to 45 credit hours for an FAA A&P (50 from Fall 2026)."
         }
       ]
     }
@@ -2210,6 +2246,120 @@
     },
     "MFG T 103": {
       "same_as": "PHYS& 242"
+    },
+    "AMT& 101": {
+      "col": 0
+    },
+    "AMT 102": {
+      "col": 0
+    },
+    "AMT& 111": {
+      "col": 0
+    },
+    "AMT& 141": {
+      "col": 0
+    },
+    "AMT& 161": {
+      "col": 0
+    },
+    "AMT 105": {
+      "col": 1
+    },
+    "AMT 180": {
+      "col": 1
+    },
+    "AMT& 121": {
+      "col": 1
+    },
+    "AMT& 131": {
+      "col": 1
+    },
+    "AMT& 151": {
+      "col": 1
+    },
+    "AMT& 171": {
+      "col": 1
+    },
+    "AMT& 205": {
+      "col": 2
+    },
+    "AMT& 215": {
+      "col": 2
+    },
+    "AMT& 235": {
+      "col": 2
+    },
+    "AMT& 237": {
+      "col": 2
+    },
+    "AMT& 201": {
+      "col": 3
+    },
+    "AMT& 211": {
+      "col": 3
+    },
+    "AMT& 231": {
+      "col": 3
+    },
+    "AMT& 239": {
+      "col": 3
+    },
+    "AMT& 207": {
+      "col": 4
+    },
+    "AMT& 221": {
+      "col": 4
+    },
+    "AMT& 223": {
+      "col": 4
+    },
+    "AMT& 241": {
+      "col": 4
+    },
+    "AMT& 245": {
+      "col": 4
+    },
+    "AMT& 251": {
+      "col": 5
+    },
+    "AMT& 252": {
+      "col": 5
+    },
+    "AMT& 271": {
+      "col": 5
+    },
+    "AMT& 275": {
+      "col": 5
+    },
+    "AMT& 253": {
+      "col": 6
+    },
+    "AMT& 254": {
+      "col": 6
+    },
+    "AMT& 261": {
+      "col": 6
+    },
+    "AMT& 265": {
+      "col": 6
+    },
+    "AMT& 267": {
+      "col": 6
+    },
+    "AMT 276": {
+      "col": 6
+    },
+    "AMT& 257": {
+      "col": 7
+    },
+    "AMT& 279": {
+      "col": 7
+    },
+    "AMT& 281": {
+      "col": 7
+    },
+    "AMT& 285": {
+      "col": 7
     }
   },
   "courses": {
@@ -8270,8 +8420,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-101",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen1",
       "order": 1
     },
@@ -8292,8 +8444,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech/100/amt-102",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen1",
       "order": 1
     },
@@ -8313,8 +8467,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-111",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen1",
       "order": 1
     },
@@ -8334,8 +8490,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-141",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen1",
       "order": 1
     },
@@ -8355,8 +8513,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-161",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen1",
       "order": 1
     },
@@ -8376,8 +8536,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech/100/amt-105",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen2",
       "order": 2
     },
@@ -8397,8 +8559,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech/100/amt-180",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen2",
       "order": 2
     },
@@ -8418,8 +8582,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-121",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen2",
       "order": 2
     },
@@ -8439,8 +8605,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-131",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen2",
       "order": 2
     },
@@ -8460,8 +8628,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-151",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen2",
       "order": 2
     },
@@ -8481,8 +8651,10 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/100/amt-171",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-gen2",
       "order": 2
     },
@@ -8588,10 +8760,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-251",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp1",
-      "order": 3
+      "order": 6
     },
     "AMT& 252": {
       "title": "Reciprocating Engines II",
@@ -8695,10 +8869,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-252",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp1",
-      "order": 3
+      "order": 6
     },
     "AMT& 271": {
       "title": "Ignition and Start Systems",
@@ -8802,10 +8978,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-271",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp1",
-      "order": 3
+      "order": 6
     },
     "AMT& 275": {
       "title": "Lubrication Syst: Recip Eng",
@@ -8910,10 +9088,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-275",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp1",
-      "order": 3
+      "order": 6
     },
     "AMT& 253": {
       "title": "Turbine Engines I",
@@ -9017,10 +9197,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-253",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp2",
-      "order": 4
+      "order": 7
     },
     "AMT& 254": {
       "title": "Turbine Engines II",
@@ -9124,10 +9306,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-254",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp2",
-      "order": 4
+      "order": 7
     },
     "AMT& 261": {
       "title": "Engine Instruments",
@@ -9231,10 +9415,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-261",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp2",
-      "order": 4
+      "order": 7
     },
     "AMT& 265": {
       "title": "Engine Fire Protection",
@@ -9338,10 +9524,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-265",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp2",
-      "order": 4
+      "order": 7
     },
     "AMT& 267": {
       "title": "Engine Electrical",
@@ -9445,10 +9633,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-267",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp2",
-      "order": 4
+      "order": 7
     },
     "AMT 276": {
       "title": "Lubrication Syst: Turbine Eng",
@@ -9553,10 +9743,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech/200/amt-276",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-pp2",
-      "order": 4
+      "order": 7
     },
     "AMT& 257": {
       "title": "Engine Inspection",
@@ -9660,10 +9852,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-257",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Su"
+      ],
+      "offered_src": "2026-27 class schedule: no fall, winter or spring sections; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "amts-pp3",
-      "order": 5
+      "order": 8
     },
     "AMT& 279": {
       "title": "Engine Fuel Systems",
@@ -9767,10 +9961,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-279",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Su"
+      ],
+      "offered_src": "2026-27 class schedule: no fall, winter or spring sections; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "amts-pp3",
-      "order": 5
+      "order": 8
     },
     "AMT& 281": {
       "title": "Engine Induction/Cooling",
@@ -9874,10 +10070,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-281",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Su"
+      ],
+      "offered_src": "2026-27 class schedule: no fall, winter or spring sections; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "amts-pp3",
-      "order": 5
+      "order": 8
     },
     "AMT& 285": {
       "title": "Propellers and Fans",
@@ -9981,10 +10179,12 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-285",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "Su"
+      ],
+      "offered_src": "2026-27 class schedule: no fall, winter or spring sections; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "amts-pp3",
-      "order": 5
+      "order": 8
     },
     "AMT& 205": {
       "title": "Wood, Covers, and Finish",
@@ -10088,10 +10288,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-205",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af1",
-      "order": 6
+      "order": 3
     },
     "AMT& 215": {
       "title": "Assembly and Rigging",
@@ -10195,10 +10398,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-215",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af1",
-      "order": 6
+      "order": 3
     },
     "AMT& 235": {
       "title": "Navigation Communication",
@@ -10302,10 +10508,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-235",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af1",
-      "order": 6
+      "order": 3
     },
     "AMT& 237": {
       "title": "Airframe Fuel Systems",
@@ -10409,10 +10618,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-237",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af1",
-      "order": 6
+      "order": 3
     },
     "AMT& 201": {
       "title": "Composites",
@@ -10516,10 +10728,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-201",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W",
+        "Su"
+      ],
+      "offered_src": "2026-27 class schedule; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "amts-af2",
-      "order": 7
+      "order": 4
     },
     "AMT& 211": {
       "title": "Sheet Metal",
@@ -10623,10 +10838,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-211",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W",
+        "Su"
+      ],
+      "offered_src": "2026-27 class schedule; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "amts-af2",
-      "order": 7
+      "order": 4
     },
     "AMT& 231": {
       "title": "Ice and Rain/Fire Systems",
@@ -10730,10 +10948,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-231",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W",
+        "Su"
+      ],
+      "offered_src": "2026-27 class schedule; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "amts-af2",
-      "order": 7
+      "order": 4
     },
     "AMT& 239": {
       "title": "Aircraft Electrical",
@@ -10837,10 +11058,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-239",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "W",
+        "Su"
+      ],
+      "offered_src": "2026-27 class schedule; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "amts-af2",
-      "order": 7
+      "order": 4
     },
     "AMT& 207": {
       "title": "Welding",
@@ -10944,10 +11168,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-207",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af3",
-      "order": 8
+      "order": 5
     },
     "AMT& 221": {
       "title": "Airframe Inspection",
@@ -11051,10 +11278,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-221",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af3",
-      "order": 8
+      "order": 5
     },
     "AMT& 223": {
       "title": "Landing Gear/Hydraulics",
@@ -11158,10 +11388,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-223",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af3",
-      "order": 8
+      "order": 5
     },
     "AMT& 241": {
       "title": "Instrument Systems",
@@ -11265,10 +11498,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-241",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af3",
-      "order": 8
+      "order": 5
     },
     "AMT& 245": {
       "title": "Cabin Environment",
@@ -11372,10 +11608,13 @@
       "min_grade": "",
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/amt-aviation-maintenance-tech-ccn/200/amt-245",
       "year_used": "2026-2027",
-      "offered": [],
-      "offered_src": "AMTS cohort: eight quarters in a row, summer included. Ask the aviation office for start dates",
+      "offered": [
+        "F",
+        "Sp"
+      ],
+      "offered_src": "2026-27 class schedule",
       "cohort": "amts-af3",
-      "order": 8
+      "order": 5
     },
     "AVIO 101": {
       "title": "Electrical Fundamentals",
@@ -11394,9 +11633,10 @@
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/100/avio-101",
       "year_used": "2026-2027",
       "offered": [
-        "F"
+        "F",
+        "Sp"
       ],
-      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "offered_src": "2026-27 class schedule",
       "cohort": "avionics-q1",
       "order": 9
     },
@@ -11423,9 +11663,10 @@
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/100/avio-102",
       "year_used": "2026-2027",
       "offered": [
-        "F"
+        "F",
+        "Sp"
       ],
-      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "offered_src": "2026-27 class schedule",
       "cohort": "avionics-q1",
       "order": 9
     },
@@ -11452,9 +11693,10 @@
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/100/avio-103",
       "year_used": "2026-2027",
       "offered": [
-        "F"
+        "F",
+        "Sp"
       ],
-      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "offered_src": "2026-27 class schedule",
       "cohort": "avionics-q1",
       "order": 9
     },
@@ -11481,9 +11723,10 @@
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/100/avio-106",
       "year_used": "2026-2027",
       "offered": [
-        "F"
+        "F",
+        "Sp"
       ],
-      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "offered_src": "2026-27 class schedule",
       "cohort": "avionics-q1",
       "order": 9
     },
@@ -11512,9 +11755,10 @@
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/200/avio-201",
       "year_used": "2026-2027",
       "offered": [
-        "W"
+        "W",
+        "Su"
       ],
-      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "offered_src": "2026-27 class schedule; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "avionics-q2",
       "order": 10
     },
@@ -11541,9 +11785,10 @@
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/200/avio-202",
       "year_used": "2026-2027",
       "offered": [
-        "W"
+        "W",
+        "Su"
       ],
-      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "offered_src": "2026-27 class schedule; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "avionics-q2",
       "order": 10
     },
@@ -11571,9 +11816,10 @@
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/200/avio-203",
       "year_used": "2026-2027",
       "offered": [
-        "W"
+        "W",
+        "Su"
       ],
-      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "offered_src": "2026-27 class schedule; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "avionics-q2",
       "order": 10
     },
@@ -11611,9 +11857,10 @@
       "url": "https://everettcc.smartcatalogiq.com/en/2026-2027/catalog/courses/avio-avionics/200/avio-204",
       "year_used": "2026-2027",
       "offered": [
-        "W"
+        "W",
+        "Su"
       ],
-      "offered_src": "Advanced Avionics page: the cohort starts in fall and finishes in winter. Confirm in the class schedule",
+      "offered_src": "2026-27 class schedule; summer from the cohort sequence (inferred, no summer schedule yet)",
       "cohort": "avionics-q2",
       "order": 10
     }
@@ -15316,7 +15563,7 @@
           "items": [
             {
               "course": "AMT& 101",
-              "hint": "FAA license preparation only: no EvCC certificate or degree, and not eligible for financial aid. Add general education for the certificate, ATA or AAS-T. The AMT classes run as a full-time cohort: eight quarters in a row, summer included. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
+              "hint": "FAA license preparation only: no EvCC certificate or degree, and not eligible for financial aid. Add general education for the certificate, ATA or AAS-T. The AMT classes run as full-time cohorts, eight quarters in a row with summer: General, then Airframe and Powerplant. Day classes meet 8 a.m. to 3 p.m.; some Airframe quarters also run a swing shift, 3 to 10 p.m. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
             },
             {
               "course": "AMT 102"
@@ -15518,7 +15765,7 @@
           "items": [
             {
               "course": "AMT& 101",
-              "hint": "Already hold an A&P? EvCC awards these 60 credits after you finish 15 credits at EvCC, so you skip these classes. The AMT classes run as a full-time cohort: eight quarters in a row, summer included. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
+              "hint": "Already hold an A&P? EvCC awards these 60 credits after you finish 15 credits at EvCC, so you skip these classes. The AMT classes run as full-time cohorts, eight quarters in a row with summer: General, then Airframe and Powerplant. Day classes meet 8 a.m. to 3 p.m.; some Airframe quarters also run a swing shift, 3 to 10 p.m. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
             },
             {
               "course": "AMT 102"
@@ -15692,7 +15939,7 @@
           "items": [
             {
               "course": "AMT& 101",
-              "hint": "Hold an A&P from another Part 147 school? EvCC awards 45 credits after you finish 30 credits at EvCC, and you add 15 credits of AMT General, Airframe or Powerplant classes. The AMT classes run as a full-time cohort: eight quarters in a row, summer included. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
+              "hint": "Hold an A&P from another Part 147 school? EvCC awards 45 credits after you finish 30 credits at EvCC, and you add 15 credits of AMT General, Airframe or Powerplant classes. The AMT classes run as full-time cohorts, eight quarters in a row with summer: General, then Airframe and Powerplant. Day classes meet 8 a.m. to 3 p.m.; some Airframe quarters also run a swing shift, 3 to 10 p.m. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
             },
             {
               "course": "AMT 102"
@@ -15877,7 +16124,7 @@
           "items": [
             {
               "course": "AMT& 101",
-              "hint": "Already hold an A&P? EvCC awards these 60 credits after you finish 30 credits at EvCC, so you skip these classes. The AMT classes run as a full-time cohort: eight quarters in a row, summer included. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
+              "hint": "Already hold an A&P? EvCC awards these 60 credits after you finish 30 credits at EvCC, so you skip these classes. The AMT classes run as full-time cohorts, eight quarters in a row with summer: General, then Airframe and Powerplant. Day classes meet 8 a.m. to 3 p.m.; some Airframe quarters also run a swing shift, 3 to 10 p.m. Start with AMTS entry advising (aviation@everettcc.edu, 425-388-9533)."
             },
             {
               "course": "AMT 102"
@@ -16064,7 +16311,7 @@
           "items": [
             {
               "course": "AVIO 101",
-              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+              "hint": "Avionics runs as a two-quarter, full-time cohort; its courses can't be taken one at a time. In 2026-27 it starts in fall (days, 8 a.m. to 2 p.m.) and in spring (evenings, 3 to 9 p.m.)."
             },
             {
               "course": "AVIO 102"
@@ -16176,7 +16423,7 @@
           "items": [
             {
               "course": "AVIO 101",
-              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+              "hint": "Avionics runs as a two-quarter, full-time cohort; its courses can't be taken one at a time. In 2026-27 it starts in fall (days, 8 a.m. to 2 p.m.) and in spring (evenings, 3 to 9 p.m.)."
             },
             {
               "course": "AVIO 102"
@@ -16246,7 +16493,7 @@
           "items": [
             {
               "course": "AVIO 101",
-              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+              "hint": "Avionics runs as a two-quarter, full-time cohort; its courses can't be taken one at a time. In 2026-27 it starts in fall (days, 8 a.m. to 2 p.m.) and in spring (evenings, 3 to 9 p.m.)."
             },
             {
               "course": "AVIO 102"
@@ -16335,7 +16582,7 @@
           "items": [
             {
               "course": "AVIO 101",
-              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+              "hint": "Avionics runs as a two-quarter, full-time cohort; its courses can't be taken one at a time. In 2026-27 it starts in fall (days, 8 a.m. to 2 p.m.) and in spring (evenings, 3 to 9 p.m.)."
             },
             {
               "course": "AVIO 102"
@@ -16526,7 +16773,7 @@
           "items": [
             {
               "course": "AVIO 101",
-              "hint": "Avionics runs as a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time."
+              "hint": "Avionics runs as a two-quarter, full-time cohort; its courses can't be taken one at a time. In 2026-27 it starts in fall (days, 8 a.m. to 2 p.m.) and in spring (evenings, 3 to 9 p.m.)."
             },
             {
               "course": "AVIO 102"
@@ -23237,6 +23484,48 @@
       ]
     },
     {
+      "id": "kent-state",
+      "name": "Kent State University",
+      "campus": "Online",
+      "short": "Kent State",
+      "abbr": "KSU",
+      "type": "public",
+      "location": "Online (Kent, Ohio)",
+      "website": "https://www.kent.edu/",
+      "general_notes": [
+        "Out-of-state online option for A&P holders. Checked Dec 2026."
+      ],
+      "programs": []
+    },
+    {
+      "id": "uvu",
+      "name": "Utah Valley University",
+      "campus": "Online",
+      "short": "UVU",
+      "abbr": "UVU",
+      "type": "public",
+      "location": "Online or Orem, Utah",
+      "website": "https://www.uvu.edu/",
+      "general_notes": [
+        "Out-of-state option for A&P holders. Checked Dec 2026."
+      ],
+      "programs": []
+    },
+    {
+      "id": "liberty",
+      "name": "Liberty University",
+      "campus": "Online",
+      "short": "Liberty",
+      "abbr": "LU",
+      "type": "private",
+      "location": "Online (Lynchburg, Virginia)",
+      "website": "https://www.liberty.edu/",
+      "general_notes": [
+        "Out-of-state private online option for A&P holders. Checked Dec 2026."
+      ],
+      "programs": []
+    },
+    {
       "id": "green-river",
       "name": "Green River College",
       "campus": "Auburn",
@@ -23802,7 +24091,7 @@
       ]
     },
     {
-      "text": "The Aviation Maintenance Technician School (AMTS) runs as a full-time cohort: eight quarters in a row, summer included, about 20 credits a quarter, in the order General, Powerplant, Airframe. AMT 276 and AVIO 102, 103, 106 and 202 list no catalog prerequisite; the planner ties them to their cohort. Before registering, students need ENGL 98 (or ENGL& 101) and MATH 86 eligibility, an AMTS entry advising appointment and orientation (aviation@everettcc.edu, 425-388-9533). The route here is a rough guide: set Credits per quarter to 20 and turn on summer.",
+      "text": "The Aviation Maintenance Technician School (AMTS) runs as a full-time cohort: eight quarters in a row, summer included, about 20 credits a quarter, in the order General, Airframe, Powerplant (the 2026-27 class schedule runs day cohorts that way; the program maps list Powerplant before Airframe). Day classes meet 8 a.m. to 3 p.m.; Airframe also runs a swing shift (3 to 10 p.m.). AMT 276 and AVIO 102, 103, 106 and 202 list no catalog prerequisite; the planner ties them to their cohort. Before registering, students need ENGL 98 (or ENGL& 101) and MATH 86 eligibility, an AMTS entry advising appointment and orientation (aviation@everettcc.edu, 425-388-9533). The route here is a rough guide: set Credits per quarter to 20 and turn on summer.",
       "source": "EvCC 2026-27 catalog, aviation program maps and Paine Field aviation pages",
       "date": "2026-27",
       "courses": [
@@ -23818,7 +24107,7 @@
       ]
     },
     {
-      "text": "Advanced Avionics is a two-quarter, full-time cohort (fall, then winter); its courses can't be taken one at a time. EvCC's program maps ask for MATH& 141 eligibility to start, though AVIO 101's catalog prerequisite is MATH 96 eligibility (or an FAA rating). FCC and NCATT AET exams cost extra and can be proctored in the second quarter.",
+      "text": "Advanced Avionics is a two-quarter, full-time cohort; its courses can't be taken one at a time. In 2026-27 it starts in fall (days) and spring (evenings). AVIO 101's catalog prerequisite (2025-26 and 2026-27) is MATH 96 eligibility, or an FAA rating, or eligibility for AMT& 200-level classes; one program map asks for MATH& 141 eligibility and another says to see a program advisor about math or an exemption. FCC and NCATT AET exams cost extra and can be proctored in the second quarter.",
       "source": "EvCC 2026-27 catalog, aviation program maps and Paine Field aviation pages",
       "date": "2026-27",
       "courses": [

@@ -21,8 +21,8 @@ R = []  # (old, new, why)
 
 # Course prefixes drawn in the "Health" lane of the map.
 HEALTH_PREFIXES = ["NURS", "HLTH", "HCM", "MC", "HP", "EMS"]
-# Course prefixes drawn in the "Aviation" lane (Aviation Maintenance and Avionics).
-AVIATION_PREFIXES = ["AMT", "AMT&", "AVIO"]
+# Course prefixes drawn in the "Aviation Maintenance" lane (AVIO gets its own "Avionics" lane).
+AVIATION_PREFIXES = ["AMT", "AMT&"]
 
 
 def rep(old, new, why):
@@ -52,14 +52,14 @@ rep('localStorage.setItem("evccpath:"+k', 'localStorage.setItem("evccdemo:"+k', 
 
 # ---- lanes: add earth science and health ---------------------------------
 for theme in ("--l-it:#B23A6E; --l-mfg:#3E6A8A;",):
-    rep(theme, theme + " --l-geo:#8A5A2B; --l-hlth:#C0396B; --l-avi:#6F4BB5;", "light lane colors")
+    rep(theme, theme + " --l-geo:#8A5A2B; --l-hlth:#C0396B; --l-amt:#6F4BB5; --l-avio:#1F7A73;", "light lane colors")
 src_dark = "--l-it:#E57FA8; --l-mfg:#86B0CF;"
 # two identical dark blocks: handled after the loop below
 rep('{id:"bio",label:"Biology",v:"--l-bio"},{id:"engr",label:"Engineering",v:"--l-engr"},{id:"cs",label:"Comp Sci",v:"--l-cs"},{id:"it",label:"Info Tech",v:"--l-it"},{id:"mfg",label:"Advanced Manufacturing",v:"--l-mfg"},',
-    '{id:"bio",label:"Biology",v:"--l-bio"},{id:"geo",label:"Earth Science",v:"--l-geo"},{id:"hlth",label:"Health",v:"--l-hlth"},{id:"engr",label:"Engineering",v:"--l-engr"},{id:"cs",label:"Comp Sci",v:"--l-cs"},{id:"it",label:"Info Tech",v:"--l-it"},{id:"mfg",label:"Advanced Manufacturing",v:"--l-mfg"},{id:"avi",label:"Aviation",v:"--l-avi"},',
+    '{id:"bio",label:"Biology",v:"--l-bio"},{id:"geo",label:"Earth Science",v:"--l-geo"},{id:"hlth",label:"Health",v:"--l-hlth"},{id:"engr",label:"Engineering",v:"--l-engr"},{id:"cs",label:"Comp Sci",v:"--l-cs"},{id:"it",label:"Info Tech",v:"--l-it"},{id:"mfg",label:"Advanced Manufacturing",v:"--l-mfg"},{id:"amt",label:"Aviation Maintenance",v:"--l-amt"},{id:"avio",label:"Avionics",v:"--l-avio"},',
     "lanes")
 rep('const laneOf=c=>{const p=c.split(" ")[0];',
-    'const HLTH=new Set(__HEALTH_PREFIXES__); const GEO=new Set(["GEOL","GEOL&","OCEA","OCEA&","ATM","ENVS","ENVS&","GEOG"]); const AVI=new Set(__AVIATION_PREFIXES__);\nconst laneOf=c=>{const p=c.split(" ")[0]; if(AVI.has(p))return"avi"; if(HLTH.has(p)||HLTH.has(c.replace(/\\s\\d.*$/,"")))return"hlth"; if(GEO.has(p))return"geo"; if(p.startsWith("ASTR"))return"phys"; if(p.startsWith("NUTR"))return"bio";',
+    'const HLTH=new Set(__HEALTH_PREFIXES__); const GEO=new Set(["GEOL","GEOL&","OCEA","OCEA&","ATM","ENVS","ENVS&","GEOG"]); const AMTP=new Set(__AVIATION_PREFIXES__);\nconst laneOf=c=>{const p=c.split(" ")[0]; if(p==="AVIO")return"avio"; if(AMTP.has(p))return"amt"; if(HLTH.has(p)||HLTH.has(c.replace(/\\s\\d.*$/,"")))return"hlth"; if(GEO.has(p))return"geo"; if(p.startsWith("ASTR"))return"phys"; if(p.startsWith("NUTR"))return"bio";',
     "laneOf")
 
 # ---- areas ------------------------------------------------------------------
@@ -110,6 +110,36 @@ rep('<p class="rowt" style="margin-top:6px">Certificates stack into the ATA. Pic
     '<p class="rowt" style="margin-top:6px">${car.area==="amtec"||car.area==="it"||car.area==="aviation"?"Certificates stack into the ATA. ":""}Pick a step to see its courses on the map, route and checklist.</p>',
     "stack note")
 
+# ---- map: fixed columns and "take all of these first" boxes ---------------------------------
+# layout_overrides.col pins a course to a map column (one column per AMTS quarter).
+rep('const lvl={}, OV=D.layout_overrides||{}; const visit=(c,stack=new Set())=>{ if(lvl[c]!=null)return lvl[c]; if(stack.has(c))return 0;',
+    'const lvl={}, OV=D.layout_overrides||{}; const visit=(c,stack=new Set())=>{ if(lvl[c]!=null)return lvl[c]; if(OV[c]&&OV[c].col!=null)return lvl[c]=OV[c].col; if(stack.has(c))return 0;',
+    "layout: fixed columns")
+# When many courses share the same long list of prerequisites (every 200-level AMT class needs all 11
+# General classes), draw one dashed box around the shared prerequisites, one around the courses that
+# need them, and one arrow between, instead of hundreds of arrows. The individual arrows stay in the
+# SVG and appear when one of their courses is selected.
+rep('Object.keys(pos).forEach(c=>preEdges(c).forEach(o=>{const a=pos[o.course],b=pos[c];if(!a||!b)return;',
+    'const BUN=new Set(), GATES=[]; { const sig={}; Object.keys(pos).forEach(c=>{ const ps=[...new Set(preEdges(c).map(o=>o.course))].filter(x=>pos[x]); if(ps.length>=6){ const k=ps.sort().join("|"); (sig[k]=sig[k]||[]).push(c) } });\n'
+    '    Object.entries(sig).forEach(([k,ts])=>{ if(ts.length<3)return; const ss=k.split("|"); ss.forEach(x=>ts.forEach(t=>BUN.add(x+">"+t))); GATES.push({ss,ts}) }) }\n'
+    '  Object.keys(pos).forEach(c=>preEdges(c).forEach(o=>{const a=pos[o.course],b=pos[c];if(!a||!b)return;',
+    "gates: find shared prerequisite lists")
+rep('${redundant(o.course,c)?" red":""}', '${redundant(o.course,c)?" red":""}${BUN.has(o.course+">"+c)?" bun":""}', "gates: bundled edges")
+rep('s+=`</g><g id="nodes">`;',
+    'const gbox=cs=>{const xs=cs.map(c=>pos[c].x),ys=cs.map(c=>pos[c].y);return{x0:Math.min(...xs)-7,x1:Math.max(...xs)+NW+7,y0:Math.min(...ys)-7,y1:Math.max(...ys)+NH+7}};\n'
+    '  GATES.forEach(g=>{ const a=gbox(g.ss),b=gbox(g.ts),ln=laneOf(g.ss[0]),ya=(a.y0+a.y1)/2,yb=(b.y0+b.y1)/2;\n'
+    '    s+=`<g class="gate" style="--ec:${laneColor(ln)}"><title>Every course in the right-hand box needs all ${g.ss.length} courses in the left-hand box first.</title><rect x="${a.x0}" y="${a.y0}" width="${a.x1-a.x0}" height="${a.y1-a.y0}" rx="12"/><rect x="${b.x0}" y="${b.y0}" width="${b.x1-b.x0}" height="${b.y1-b.y0}" rx="12"/><path d="M${a.x1} ${ya} C${(a.x1+b.x0)/2} ${ya} ${(a.x1+b.x0)/2} ${yb} ${b.x0-2} ${yb}" marker-end="url(#arr-${ln})"/></g>` });\n'
+    '  s+=`</g><g id="nodes">`;',
+    "gates: draw boxes")
+rep('.edge.red.direct{display:inline}',
+    '.edge.red.direct{display:inline}\n.edge.bun{display:none}.edge.bun.direct{display:inline}\n.gate rect{fill:none;stroke:var(--ec);stroke-width:1.6;stroke-dasharray:7 5;opacity:.75}.gate path{fill:none;stroke:var(--ec);stroke-width:2.6;opacity:.85}',
+    "gates: style")
+rep('Each arrow is a prerequisite; dashed arrows may be taken in the same quarter.',
+    'Each arrow is a prerequisite; dashed arrows may be taken in the same quarter. A dashed box with an arrow to a second box means every course in the second box needs all the courses in the first. Aviation Maintenance shows one column per AMTS quarter.',
+    "gates: caption")
+# "Maintenance" (11 letters) needs the smaller lane-label size too
+rep('l.label.split(" ").some(w=>w.length>11)', 'l.label.split(" ").some(w=>w.length>10)', "lane label size")
+
 # next steps in the demo include BS programs too (CWU aviation management, CityU)
 rep('title:"Keep going later: BAS options",group:', 'title:"Keep going later: BAS and BS options",group:', "next steps title (checklist)")
 rep("Keep going later: BAS options (${car.next.length})", "Keep going later: BAS and BS options (${car.next.length})", "next steps title (careers)")
@@ -122,9 +152,17 @@ rep('for(const c of cand){ if(q.credits+crNum(c)<=cap+0.6){q.items.push({c});q.c
 rep('q.over=q.credits>(q.term==="Su"?Math.min(S.plan.cap,10):S.plan.cap)+0.6;',
     'q.over=q.credits>(q.term==="Su"?Math.min(S.plan.cap,10):S.plan.cap)+0.6&&!(q.items.length&&q.items.every(i=>i.c&&C(i.c).cohort&&C(i.c).cohort===C(q.items[0].c).cohort));',
     "cohort blocks: credit limit")
-# keep a cohort going: its blocks are placed before gen ed fills the quarter
-rep('const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c);', 'const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c)+(C(c).cohort?1:0);', "cohort priority")
+# keep a cohort going: its blocks come before gen ed, and in program order ("order") ahead of how rarely a block is offered
+rep('const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c);', 'const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c)+(C(c).cohort?50-(C(c).order||0):0);', "cohort priority")
 rep("Summer quarters are capped at 10 credits.", "Summer quarters are capped at 10 credits, except full-time cohorts such as the AMTS quarters.", "summer note")
+# a cohort moves through its quarters in order: a block waits until earlier blocks of the same
+# sequence (cohort ids "amts-…", "avionics-…") are done or placed
+rep('const addCourses=minPri=>{',
+    'const seqOk=c=>{ const k=C(c).cohort; if(!k)return true; const f=k.replace(/-[^-]*$/,""), o=C(c).order||0; return ![...left].some(x=>{const kx=C(x).cohort; return kx&&kx!==k&&kx.replace(/-[^-]*$/,"")===f&&(C(x).order||0)<o}) };\n    const addCourses=minPri=>{',
+    "cohort sequence: helper")
+rep('const cand=[...left].filter(c=>!pinC[c]&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri)',
+    'const cand=[...left].filter(c=>!pinC[c]&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri&&seqOk(c))',
+    "cohort sequence: gate")
 # among equally urgent classes, follow the program's sequence ("order") before credits
 rep('.sort((a,b)=>pri(b)-pri(a)||crNum(b)-crNum(a))', '.sort((a,b)=>pri(b)-pri(a)||(C(a).order??99)-(C(b).order??99)||crNum(b)-crNum(a))',
     "program sequence order")
@@ -182,7 +220,7 @@ for old, new, why in R:
 n = out.count(src_dark)
 if n != 2:
     raise SystemExit(f"build_demo: dark lane colors matched {n} times, expected 2.")
-out = out.replace(src_dark, src_dark + " --l-geo:#C79A6B; --l-hlth:#EE7FA6; --l-avi:#A88BE6;")
+out = out.replace(src_dark, src_dark + " --l-geo:#C79A6B; --l-hlth:#EE7FA6; --l-amt:#A88BE6; --l-avio:#5CC2B8;")
 
 import json
 out = out.replace("__HEALTH_PREFIXES__", json.dumps(HEALTH_PREFIXES))
