@@ -238,7 +238,7 @@ a.unilink:hover{color:var(--accent)}
 /* what if I switch: three colors throughout. Grey = only the degree you're in, blue = in both, orange = only the new one */
 dialog.dlg.wide{width:min(1120px,calc(100vw - 24px));max-height:94vh}
 dialog.dlg.wide form{max-height:94vh}
-.swv{--sw-a:var(--ink-3);--sw-both:var(--accent);--sw-b:var(--anc);--sw-b-ink:color-mix(in srgb,var(--anc) 62%,var(--ink));gap:18px}
+.swv{--sw-a:var(--ink-3);--sw-a-line:color-mix(in srgb,var(--ink-3) 65%,var(--ink));--sw-both:var(--accent);--sw-b:var(--anc);--sw-b-ink:color-mix(in srgb,var(--anc) 62%,var(--ink));gap:18px}
 .sw-pick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
 .sw-from{display:grid;gap:2px;padding:8px 12px;border:1px solid var(--rule);border-left:4px solid var(--sw-a);border-radius:var(--r);background:var(--surface-2)}
 .sw-from b{font-size:.98rem}
@@ -264,13 +264,21 @@ dialog.dlg.wide form{max-height:94vh}
 .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .swp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rule);border-left:4px solid var(--lc);border-radius:5px;padding:2px 7px;font:700 .88rem/1.25 var(--f-display);letter-spacing:.02em;background:var(--surface);white-space:nowrap}
 .swp.done{background:color-mix(in srgb,var(--ok) 13%,var(--surface))}
+.swp.aonly,.swp.bonly{border-width:2px 2px 2px 4px;padding:1px 6px}
+.swp.aonly{border-color:var(--sw-a-line);border-left-color:var(--lc)} .swp.bonly{border-color:var(--sw-b);border-left-color:var(--lc)}
+.swp.aonly:not(.done){background:color-mix(in srgb,var(--sw-a) 14%,var(--surface))} .swp.bonly:not(.done){background:color-mix(in srgb,var(--sw-b) 15%,var(--surface))}
 .swv .ck{color:var(--ok);font-family:var(--f-body);font-size:.8em}
 .sw-legend{margin-bottom:10px}
 .swk{display:inline-block;width:18px;height:12px;border-radius:3px;border:1px solid var(--rule);background:var(--surface);vertical-align:-1px}
 .swk.both{background:color-mix(in srgb,var(--sw-both) 22%,var(--surface));border-color:var(--sw-both)}
 .swk.slot{border-style:dashed}
+.swk.aonly{border:2px solid var(--sw-a-line);background:color-mix(in srgb,var(--sw-a) 14%,var(--surface))}
+.swk.bonly{border:2px solid var(--sw-b);background:color-mix(in srgb,var(--sw-b) 15%,var(--surface))}
 .swl{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:3px;background:var(--sw-a)} .swl.b{background:var(--sw-b)}
-.fork{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);column-gap:14px;row-gap:0;align-items:stretch}
+.fork{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);column-gap:34px;row-gap:0;align-items:stretch}
+/* the line between the two plans, placed by drawSplit() from the headers to the bottom */
+.swdiv{position:absolute;width:0;border-left:3px solid color-mix(in srgb,var(--ink-3) 55%,transparent);pointer-events:none;top:0;height:0}
+.swdiv span{position:absolute;left:-1.5px;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface);border:2px solid color-mix(in srgb,var(--ink-3) 60%,transparent);font:700 .68rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .fork .trunk{grid-column:2/4;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--surface-2);display:grid;gap:8px}
 .trunk-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .fork .split{grid-column:2/4;width:100%;height:54px;display:block}
@@ -293,15 +301,21 @@ dialog.dlg.wide form{max-height:94vh}
 .swc .crd{font:500 .7rem var(--f-mono);color:var(--ink-3)}
 .swc .tt{grid-column:1/-1;font-size:.72rem;line-height:1.2;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .swc .tg{grid-column:1/-1;font:700 .6rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.swc.both{background:color-mix(in srgb,var(--sw-both) 13%,var(--surface));border-color:color-mix(in srgb,var(--sw-both) 50%,var(--rule));border-left-color:var(--lc)}
+.swc.both{background:color-mix(in srgb,var(--sw-both) 7%,var(--surface));border-color:color-mix(in srgb,var(--sw-both) 30%,var(--rule));border-left-color:var(--lc)}
 .swc.both .tg{color:var(--sw-both)}
-.swc.bonly .tg{color:var(--sw-b-ink)}
+/* only on one path: outlined in that path's color (grey = stay, orange = switch), tinted, with a solid label */
+.swc.aonly,.swc.bonly{border-width:2px 2px 2px 5px;border-style:solid;padding:4px 7px 5px}
+.swc.aonly{border-color:var(--sw-a-line);border-left-color:var(--lc);background:color-mix(in srgb,var(--sw-a) 14%,var(--surface))}
+.swc.bonly{border-color:var(--sw-b);border-left-color:var(--lc);background:color-mix(in srgb,var(--sw-b) 15%,var(--surface))}
+.swc.aonly .tg,.swc.bonly .tg{justify-self:start;margin-top:3px;padding:2px 6px;border-radius:3px;letter-spacing:.05em}
+.swc.aonly .tg{background:var(--sw-a-line);color:var(--surface)}
+.swc.bonly .tg{background:var(--sw-b);color:#17110A}
 .swc.slot{border-style:dashed;border-left-style:solid;background:transparent}
 .swc.slot b{white-space:normal}
 .swc.done{background:var(--surface)}
 .swc.f-ok .tg{color:var(--ok)} .swc.f-may .tg{color:var(--sw-b-ink)} .swc.f-no .tg{color:var(--bad)} .swc.f-pre .tg{color:var(--ink-3)}
 .swc.f-no b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 70%,transparent);text-decoration-thickness:2px}
-.swc.hl,.swp.hl{box-shadow:0 0 0 2px var(--ink)}
+.swc.hl,.swp.hl{box-shadow:0 0 0 3px var(--ink)}
 .fin{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--c)}
 .fin span{display:grid;gap:2px;color:var(--ink)} .fin b{font:700 1.05rem/1.1 var(--f-display)}
 .swaid{border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;display:grid;gap:10px;font-size:.9rem}
@@ -310,7 +324,10 @@ dialog.dlg.wide form{max-height:94vh}
 @media (max-width:700px){
   .ovcols{grid-template-columns:1fr}
   .sw-arrow{display:none}
-  .fork{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px}
+  .fork{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
+  .swdiv span{width:24px;height:24px;font-size:.6rem}
+  .swc .tg{font-size:.56rem;letter-spacing:.01em}
+  .swc.aonly .tg,.swc.bonly .tg{letter-spacing:.01em;padding:2px 4px;white-space:nowrap}
   .fork .trunk,.fork .split{grid-column:1/-1}
   .fork .ql{grid-column:1/-1;text-align:left;padding:10px 10px 4px 12px}
   .fork .ql.ra{background:linear-gradient(var(--sw-a),var(--sw-a)) left top/4px 100% no-repeat}
@@ -1584,7 +1601,7 @@ function openSwitch(){ const d=dlg(), others=D.programs.filter(p=>p.id!==S.progr
     const keys=[...new Set([...qA,...qB].map(q=>q.key))].sort((x,y)=>tord(x)-tord(y)), rows=[...keys,"END"];
     const chip=(it,side)=>{ if(it.slot)return`<div class="swc slot" style="--lc:var(--l-gen)"><b>${esc(slotName(it.slot))}</b><span class="crd">${it.slot.credits||5}</span><span class="tt">${esc(it.slot.label)}</span></div>`;
       const c=it.c, sh=inA.has(c)&&inB.has(c), cls=sh?"both":side==="a"?"aonly":"bonly";
-      return`<div class="swc ${cls}" data-c="${esc(c)}" style="--lc:${laneColor(laneOf(c))}" title="${esc(c+" "+C(c).title)}"><b>${esc(c)}</b><span class="crd">${esc(fmtCr(c))}</span><span class="tt">${esc(C(c).short||C(c).title)}</span>${sh?`<span class="tg">In both</span>`:side==="b"?`<span class="tg">New</span>`:`<span class="tg">Only here</span>`}</div>` };
+      return`<div class="swc ${cls}" data-c="${esc(c)}" style="--lc:${laneColor(laneOf(c))}" title="${esc(c+" "+C(c).title)}"><b>${esc(c)}</b><span class="crd">${esc(fmtCr(c))}</span><span class="tt">${esc(C(c).short||C(c).title)}</span>${sh?`<span class="tg">In both</span>`:side==="b"?`<span class="tg">New if you switch</span>`:`<span class="tg">Only if you stay</span>`}</div>` };
     const cell=(side,X,k)=>{ const q=X.r.quarters.find(x=>x.key===k), last=X.r.quarters[X.r.quarters.length-1], lo=last?tord(last.key):-Infinity;
       const nm=`<span class="sr-only">${esc(pname(X.p))}, ${k==="END"?"":esc(tlabel(k))}: </span>`;
       if(q)return`<div class="cell ${side}">${nm}<div class="cards">${q.items.map(it=>chip(it,side)).join("")||`<span class="rowt">No classes</span>`}</div></div>`;
@@ -1592,27 +1609,28 @@ function openSwitch(){ const d=dlg(), others=D.programs.filter(p=>p.id!==S.progr
       if(firstAfter)return`<div class="cell ${side} end">${nm}<div class="fin">${FLAG}<span><b>${last?"Finish "+esc(fin(X.r)):"Nothing left to plan"}</b><span class="rowt">${esc(pname(X.p))} ${esc(X.p.credential)}</span></span></div></div>`;
       return tord(k)<lo?`<div class="cell ${side}">${nm}<span class="rowt">No classes this quarter</span></div>`:`<div class="cell ${side} gone"></div>` };
     const qn=k=>{const i=keys.indexOf(k); return i+1};
-    const pills=arr=>arr.length?`<div class="pills">${arr.map(c=>`<span class="swp${S.done.has(c)?" done":""}" data-c="${esc(c)}" style="--lc:${laneColor(laneOf(c))}" title="${esc(c+" "+C(c).title+(S.done.has(c)?" (completed)":"")+(B.fill[c]?", "+slotName(B.fill[c])+" spot in "+pname(t):""))}">${esc(c)}${S.done.has(c)?`<span class="ck" aria-label="completed">✓</span>`:""}</span>`).join("")}</div>`:`<p class="rowt">None</p>`;
+    const pills=(arr,k="")=>arr.length?`<div class="pills">${arr.map(c=>`<span class="swp${k?" "+k:""}${S.done.has(c)?" done":""}" data-c="${esc(c)}" style="--lc:${laneColor(laneOf(c))}" title="${esc(c+" "+C(c).title+(S.done.has(c)?" (completed)":"")+(B.fill[c]?", "+slotName(B.fill[c])+" spot in "+pname(t):""))}">${esc(c)}${S.done.has(c)?`<span class="ck" aria-label="completed">✓</span>`:""}</span>`).join("")}</div>`:`<p class="rowt">None</p>`;
     const inc=X=>X.schools.length?`Includes ${esc(X.schools.join(", "))} requirements for ${esc(D.majors[X.major]||X.major)}`:"EvCC degree only";
     const slotCr=X=>X.slots.reduce((s,x)=>s+(x.credits||5),0);
     out.innerHTML=`<p class="sw-sum">Switching to <b>${esc(pname(t))}</b> would ${diff>0?`add about <b>${plural(diff,"quarter")}</b>: ${plural(qB.length,"quarter")}, finishing ${esc(fin(B.r))} instead of ${esc(fin(A.r))}.`:diff<0?`save about <b>${plural(-diff,"quarter")}</b>: ${plural(qB.length,"quarter")}, finishing ${esc(fin(B.r))} instead of ${esc(fin(A.r))}.`:qB.length?`take about the <b>same time</b>: ${plural(qB.length,"quarter")} either way, finishing ${esc(fin(B.r))}.`:"leave nothing left to plan."}
-      ${college.length?` <b>${counts.length} of your ${plural(college.length,"completed class","completed classes")}</b> count toward it, and about <b>${leftLo===leftHi?leftHi:leftLo+" to "+leftHi} credits</b> would be left of ${t.total}.`:` Add the classes you've finished to see what carries over.`}</p>
+      ${college.length?` ${college.length===1?(counts.length?"<b>Your completed class counts</b> toward it":"<b>Your completed class doesn't count</b> toward it"):`<b>${counts.length} of your ${college.length} completed classes</b> ${counts.length===1?"counts":"count"} toward it`}, and about <b>${leftLo===leftHi?leftHi:leftLo+" to "+leftHi} credits</b> would be left of ${t.total}.`:` Add the classes you've finished to see what carries over.`}</p>
      <section class="sw-sec" aria-labelledby="swOvT"><h3 id="swOvT">What overlaps</h3>
       <div class="ovbar" role="img" aria-label="${esc(`${pname(cur)} only: ${crTxt(crA)}. In both: ${crTxt(crBoth)}. ${pname(t)} only: ${crTxt(crB)}.`)}">
        ${[["a",crA],["both",crBoth],["b",crB]].filter(x=>x[1]>0).map(([k,v])=>`<span class="${k}" style="flex:${Math.max(v/crAll,.04)}">${v/crAll>=.09?crTxt(v):""}</span>`).join("")}</div>
       <div class="ovcols">
-       <div class="ovcol a"><h4>Only in ${esc(pname(cur))}</h4><span class="n">${plural(onlyA.length,"class","classes")} · ${crTxt(crA)}</span><p class="rowt">You'd leave these behind${onlyA.some(c=>S.done.has(c))?"; completed ones are marked ✓":""}.</p>${pills(onlyA)}</div>
+       <div class="ovcol a"><h4>Only in ${esc(pname(cur))}</h4><span class="n">${plural(onlyA.length,"class","classes")} · ${crTxt(crA)}</span><p class="rowt">You'd leave these behind${onlyA.some(c=>S.done.has(c))?"; completed ones are marked ✓":""}.</p>${pills(onlyA,"aonly")}</div>
        <div class="ovcol both"><h4>In both</h4><span class="n">${plural(both.length,"class","classes")} · ${crTxt(crBoth)}</span><p class="rowt">These keep counting if you switch.</p>${pills(both)}</div>
-       <div class="ovcol b"><h4>Only in ${esc(pname(t))}</h4><span class="n">${plural(onlyB.length,"class","classes")} · ${crTxt(crB)}</span><p class="rowt">New classes you'd add.</p>${pills(onlyB)}</div>
+       <div class="ovcol b"><h4>Only in ${esc(pname(t))}</h4><span class="n">${plural(onlyB.length,"class","classes")} · ${crTxt(crB)}</span><p class="rowt">New classes you'd add.</p>${pills(onlyB,"bonly")}</div>
       </div>
       <p class="rowt">Gen ed and elective spots aren't in these counts: ${esc(pname(cur))} has ${slotCr(A)} credits of them and ${esc(pname(t))} has ${slotCr(B)}. A gen ed class usually fills a matching spot in either degree.${B.carried.length?` Your finished ${B.carried.map(x=>esc(slotName(x.from))).join(", ")} spot${B.carried.length>1?"s":""} would carry over.`:""}</p></section>
      <section class="sw-sec" aria-labelledby="swFkT"><h3 id="swFkT">Where the paths split</h3>
-      <div class="legend sw-legend"><span class="k"><span class="swk both"></span>In both paths</span><span class="k"><span class="swk"></span>Only on that path</span><span class="k"><span class="swk slot"></span>Gen ed or elective spot</span><span class="k"><span class="swl a"></span>If you stay</span><span class="k"><span class="swl b"></span>If you switch</span><span class="rowt">Point at a class to find it everywhere it appears.</span></div>
+      <div class="legend sw-legend"><span class="k"><span class="swk aonly"></span>Only if you stay</span><span class="k"><span class="swk bonly"></span>New if you switch</span><span class="k"><span class="swk both"></span>In both paths</span><span class="k"><span class="swk slot"></span>Gen ed or elective spot</span><span class="k"><span class="swl a"></span>If you stay</span><span class="k"><span class="swl b"></span>If you switch</span><span class="rowt">Point at a class to find it everywhere it appears.</span></div>
       <div class="fork">
        <div class="trunk"><div class="trunk-h"><b>Completed so far</b><span class="rowt">${done.length?`${plural(done.length,"class","classes")} · ${crTxt(sumCr(college))} of college credit · what each one does in ${esc(pname(t))}:`:"Nothing marked yet. Use <b>+ Add classes I've completed</b> on My route."}</span></div>
         ${done.length||B.carried.length?`<div class="cards">${done.map(c=>{const f=PRECOLLEGE(c)?["pre","Pre-college"]:fate(c); return`<div class="swc done f-${f[0]}" data-c="${esc(c)}" style="--lc:${laneColor(laneOf(c))}" title="${esc(c+" "+C(c).title)}"><b>${esc(c)}</b><span class="crd">${esc(fmtCr(c))}</span><span class="tg">${esc(f[1])}</span></div>`}).join("")}
          ${B.carried.map(x=>`<div class="swc done slot f-ok" style="--lc:var(--l-gen)"><b>${esc(slotName(x.from))}</b><span class="crd">${x.from.credits||5}</span><span class="tg">${esc(slotName(x.to))} spot</span></div>`).join("")}</div>`:""}</div>
        <svg class="split" aria-hidden="true"></svg>
+       <div class="swdiv" aria-hidden="true"><span>or</span></div>
        <div class="ql hd"></div>
        <div class="sh a"><span class="lbl">If you stay</span><b>${esc(pname(cur))}</b><span class="rowt">${esc(cur.credential)} · ${qA.length?`${plural(qA.length,"quarter")} · finish ${esc(fin(A.r))}`:"nothing left to plan"}</span><span class="rowt">${inc(A)}</span></div>
        <div class="sh b"><span class="lbl">If you switch</span><b>${esc(pname(t))}</b><span class="rowt">${esc(t.credential)} · ${qB.length?`${plural(qB.length,"quarter")} · finish ${esc(fin(B.r))}`:"nothing left to plan"}</span><span class="rowt">${inc(B)}</span></div>
@@ -1631,7 +1649,9 @@ function openSwitch(){ const d=dlg(), others=D.programs.filter(p=>p.id!==S.progr
   const drawSplit=()=>{ const f=$(".fork",out), svg=f&&$(".split",f), a=f&&$(".sh.a",f), b=f&&$(".sh.b",f); if(!svg||!a||!b)return;
     const R=svg.getBoundingClientRect(); if(!R.width)return; const W=R.width, H=R.height, x0=W/2, xa=a.getBoundingClientRect().left-R.left+2, xb=b.getBoundingClientRect().right-R.left-2;
     const br=x=>`M${x0} 0 V${H*.2} C${x0} ${H*.75} ${x} ${H*.35} ${x} ${H}`;
-    svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=`<path class="pa" d="${br(xa)}"/><path class="pb" d="${br(xb)}"/><circle cx="${x0}" cy="3" r="5"/>` };
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=`<path class="pa" d="${br(xa)}"/><path class="pb" d="${br(xb)}"/><circle cx="${x0}" cy="3" r="5"/>`;
+    const dv=$(".swdiv",f); if(dv){ const F=f.getBoundingClientRect(), Ar=a.getBoundingClientRect(), Br=b.getBoundingClientRect(), top=Ar.top-F.top;
+      dv.style.left=((Ar.right+Br.left)/2-F.left-1.5)+"px"; dv.style.top=top+"px"; dv.style.height=Math.max(0,F.bottom-Ar.top)+"px"; $("span",dv).style.top=Math.min(Ar.height,Br.height)/2+"px" } };
   const ro=window.ResizeObserver?new ResizeObserver(drawSplit):null;
   out.onpointerover=e=>{ const el=e.target.closest("[data-c]"), c=el?el.dataset.c:null; if(c===out._hl)return; out._hl=c; $$("[data-c]",out).forEach(x=>x.classList.toggle("hl",!!c&&x.dataset.c===c)) };
   out.onpointerleave=()=>{ out._hl=null; $$(".hl",out).forEach(x=>x.classList.remove("hl")) };
