@@ -16,7 +16,7 @@
 :root{
   --bg:#F3F5F7; --surface:#FFFFFF; --surface-2:#E9EDF1; --ink:#15212C; --ink-2:#4A5865; --ink-3:#5E6A76;
   --rule:#D5DCE3; --accent:#0F5E86; --accent-ink:#FFFFFF; --focus:#E07A1F;
-  --l-math:#2C5FC4; --l-phys:#D1512A; --l-chem:#23905A; --l-bio:#7C9A1E; --l-engr:#7446BF; --l-cs:#0A8E9A; --l-engl:#A97A1F; --l-gen:#66717C; --l-it:#B23A6E; --l-mfg:#3E6A8A; --l-geo:#8A5A2B; --l-hlth:#C0396B; --l-avi:#6F4BB5;
+  --l-math:#2C5FC4; --l-phys:#D1512A; --l-chem:#23905A; --l-bio:#7C9A1E; --l-engr:#7446BF; --l-cs:#0A8E9A; --l-engl:#A97A1F; --l-gen:#66717C; --l-it:#B23A6E; --l-mfg:#3E6A8A; --l-geo:#8A5A2B; --l-hlth:#C0396B; --l-amt:#6F4BB5; --l-avio:#1F7A73;
   --anc:#E07A1F; --desc:#0F5E86;
   --ok:#23905A; --warn:#B7791F; --bad:#C2413A;
   --lane-tint:.06;
@@ -28,12 +28,12 @@
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0F161D; --surface:#17212B; --surface-2:#1F2B36; --ink:#E6ECF1; --ink-2:#A9B6C2; --ink-3:#97A4B0;
   --rule:#2C3A47; --accent:#5DB3DD; --accent-ink:#0B1218; --focus:#F09A4A;
-  --l-math:#6E9BF0; --l-phys:#F07A55; --l-chem:#4FC287; --l-bio:#A9C64A; --l-engr:#A584E8; --l-cs:#3CC2CD; --l-engl:#D6A54A; --l-gen:#9AA6B1; --l-it:#E57FA8; --l-mfg:#86B0CF; --l-geo:#C79A6B; --l-hlth:#EE7FA6; --l-avi:#A88BE6;
+  --l-math:#6E9BF0; --l-phys:#F07A55; --l-chem:#4FC287; --l-bio:#A9C64A; --l-engr:#A584E8; --l-cs:#3CC2CD; --l-engl:#D6A54A; --l-gen:#9AA6B1; --l-it:#E57FA8; --l-mfg:#86B0CF; --l-geo:#C79A6B; --l-hlth:#EE7FA6; --l-amt:#A88BE6; --l-avio:#5CC2B8;
   --anc:#F09A4A; --desc:#5DB3DD; --ok:#4FC287; --warn:#E0A84A; --bad:#EF7B73; --lane-tint:.09; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0F161D; --surface:#17212B; --surface-2:#1F2B36; --ink:#E6ECF1; --ink-2:#A9B6C2; --ink-3:#97A4B0;
   --rule:#2C3A47; --accent:#5DB3DD; --accent-ink:#0B1218; --focus:#F09A4A;
-  --l-math:#6E9BF0; --l-phys:#F07A55; --l-chem:#4FC287; --l-bio:#A9C64A; --l-engr:#A584E8; --l-cs:#3CC2CD; --l-engl:#D6A54A; --l-gen:#9AA6B1; --l-it:#E57FA8; --l-mfg:#86B0CF; --l-geo:#C79A6B; --l-hlth:#EE7FA6; --l-avi:#A88BE6;
+  --l-math:#6E9BF0; --l-phys:#F07A55; --l-chem:#4FC287; --l-bio:#A9C64A; --l-engr:#A584E8; --l-cs:#3CC2CD; --l-engl:#D6A54A; --l-gen:#9AA6B1; --l-it:#E57FA8; --l-mfg:#86B0CF; --l-geo:#C79A6B; --l-hlth:#EE7FA6; --l-amt:#A88BE6; --l-avio:#5CC2B8;
   --anc:#F09A4A; --desc:#5DB3DD; --ok:#4FC287; --warn:#E0A84A; --bad:#EF7B73; --lane-tint:.09; color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -108,6 +108,8 @@ svg.map{display:block}
 .edge.anc{stroke:var(--anc);opacity:1;stroke-width:2.8}
 .edge.desc{stroke:var(--desc);opacity:1;stroke-width:2.8}
 .edge.red.direct{display:inline}
+.edge.bun{display:none}.edge.bun.direct{display:inline}
+.gate rect{fill:none;stroke:var(--ec);stroke-width:1.6;stroke-dasharray:7 5;opacity:.75}.gate path{fill:none;stroke:var(--ec);stroke-width:2.6;opacity:.85}
 .node{cursor:pointer;transition:opacity .15s}
 .node rect.body{fill:var(--surface);stroke-width:2.5}
 .node .code{font:700 15px var(--f-display);letter-spacing:.02em;fill:var(--ink)}
@@ -704,10 +706,10 @@ S.plan=JSON.parse(JSON.stringify(PLAN0));
 
 const LANES=[
  {id:"math",label:"Math",v:"--l-math"},{id:"phys",label:"Physics",v:"--l-phys"},{id:"chem",label:"Chemistry",v:"--l-chem"},
- {id:"bio",label:"Biology",v:"--l-bio"},{id:"geo",label:"Earth Science",v:"--l-geo"},{id:"hlth",label:"Health",v:"--l-hlth"},{id:"engr",label:"Engineering",v:"--l-engr"},{id:"cs",label:"Comp Sci",v:"--l-cs"},{id:"it",label:"Info Tech",v:"--l-it"},{id:"mfg",label:"Advanced Manufacturing",v:"--l-mfg"},{id:"avi",label:"Aviation",v:"--l-avi"},
+ {id:"bio",label:"Biology",v:"--l-bio"},{id:"geo",label:"Earth Science",v:"--l-geo"},{id:"hlth",label:"Health",v:"--l-hlth"},{id:"engr",label:"Engineering",v:"--l-engr"},{id:"cs",label:"Comp Sci",v:"--l-cs"},{id:"it",label:"Info Tech",v:"--l-it"},{id:"mfg",label:"Advanced Manufacturing",v:"--l-mfg"},{id:"amt",label:"Aviation Maintenance",v:"--l-amt"},{id:"avio",label:"Avionics",v:"--l-avio"},
  {id:"engl",label:"English",v:"--l-engl"},{id:"gen",label:"Gen Ed",v:"--l-gen"}];
-const HLTH=new Set(["NURS", "HLTH", "HCM", "MC", "HP", "EMS"]); const GEO=new Set(["GEOL","GEOL&","OCEA","OCEA&","ATM","ENVS","ENVS&","GEOG"]); const AVI=new Set(["AMT", "AMT&", "AVIO"]);
-const laneOf=c=>{const p=c.split(" ")[0]; if(AVI.has(p))return"avi"; if(HLTH.has(p)||HLTH.has(c.replace(/\s\d.*$/,"")))return"hlth"; if(GEO.has(p))return"geo"; if(p.startsWith("ASTR"))return"phys"; if(p.startsWith("NUTR"))return"bio";if(c==="STEM 102")return"engr"; if(c==="STEM 103"||p==="IT"||p==="CL")return"it"; if(p==="TS")return"math"; if(c==="MFG T 103")return"phys"; if(["WELD","MFG","CT","MECH"].includes(p)||c.startsWith("ENG T "))return"mfg";
+const HLTH=new Set(["NURS", "HLTH", "HCM", "MC", "HP", "EMS"]); const GEO=new Set(["GEOL","GEOL&","OCEA","OCEA&","ATM","ENVS","ENVS&","GEOG"]); const AMTP=new Set(["AMT", "AMT&"]);
+const laneOf=c=>{const p=c.split(" ")[0]; if(p==="AVIO")return"avio"; if(AMTP.has(p))return"amt"; if(HLTH.has(p)||HLTH.has(c.replace(/\s\d.*$/,"")))return"hlth"; if(GEO.has(p))return"geo"; if(p.startsWith("ASTR"))return"phys"; if(p.startsWith("NUTR"))return"bio";if(c==="STEM 102")return"engr"; if(c==="STEM 103"||p==="IT"||p==="CL")return"it"; if(p==="TS")return"math"; if(c==="MFG T 103")return"phys"; if(["WELD","MFG","CT","MECH"].includes(p)||c.startsWith("ENG T "))return"mfg";
  return p.startsWith("MATH")?"math":p.startsWith("PHYS")?"phys":p.startsWith("CHEM")?"chem":p.startsWith("BIOL")?"bio":
  p.startsWith("ENGR")?"engr":p.startsWith("CS")?"cs":p.startsWith("ENGL")?"engl":"gen"};
 const laneColor=id=>`var(${LANES.find(l=>l.id===id).v})`;
@@ -831,7 +833,7 @@ function areaCourses(areas){ const set=new Set(); const add=c=>{if(D.courses[c]&
 function computeLayout(){
   const areas=areasSel(); S.areaKey=[...areas].sort().join("+"); const vis=areaCourses(areas); for(const k in _desc)delete _desc[k];
   const codes=Object.keys(D.courses).filter(c=>vis.has(c));
-  const lvl={}, OV=D.layout_overrides||{}; const visit=(c,stack=new Set())=>{ if(lvl[c]!=null)return lvl[c]; if(stack.has(c))return 0;
+  const lvl={}, OV=D.layout_overrides||{}; const visit=(c,stack=new Set())=>{ if(lvl[c]!=null)return lvl[c]; if(OV[c]&&OV[c].col!=null)return lvl[c]=OV[c].col; if(stack.has(c))return 0;
     if(OV[c]&&OV[c].same_as&&!stack.has(OV[c].same_as)){stack.add(c);const v=visit(OV[c].same_as,stack);stack.delete(c);return lvl[c]=v}
     stack.add(c);
     const p=C(c).prereq; let L0=0; (p?.all||[]).forEach(g=>{ const opts=(g.any||[]).filter(o=>D.courses[o.course]); if(!opts.length)return;
@@ -867,7 +869,7 @@ function renderMap(){
       </div>
     </div>
     <div class="mapscroll" id="mapscroll"${S.listView?" hidden":""}></div><div id="maplist"${S.listView?"":" hidden"}></div>
-    <div class="mapcap">Every course in EvCC's degrees for your chosen fields is here. Courses your chosen majors don't need are greyed out. Each arrow is a prerequisite; dashed arrows may be taken in the same quarter. Click a course to trace what it needs (orange) and what it opens up (blue).</div>
+    <div class="mapcap">Every course in EvCC's degrees for your chosen fields is here. Courses your chosen majors don't need are greyed out. Each arrow is a prerequisite; dashed arrows may be taken in the same quarter. A dashed box with an arrow to a second box means every course in the second box needs all the courses in the first. Aviation Maintenance shows one column per AMTS quarter. Click a course to trace what it needs (orange) and what it opens up (blue).</div>
    </div>
   </div>`;
   drawSVG(); renderLegend(); if(S.listView)renderList();
@@ -902,7 +904,7 @@ function drawSVG(){
   let s=`<svg class="map" id="mapsvg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Course prerequisite map. Tab moves between courses; Enter opens details. A text version is under the List button.">`;
   lanes.forEach((l,i)=>{ s+=`<rect class="lane-band" x="0" y="${l.y}" width="${W}" height="${l.h}" fill="${laneColor(l.id)}" style="opacity:${i%2?'calc(var(--lane-tint) * .55)':'var(--lane-tint)'}"/>
     <rect x="0" y="${l.y}" width="6" height="${l.h}" fill="${laneColor(l.id)}"/>
-    <text class="lane-label" x="16" y="${l.y+l.h/2+4}"${l.label.split(" ").some(w=>w.length>11)?' style="font-size:12px;letter-spacing:.03em"':""}>${l.label.length>12&&l.label.includes(" ")?l.label.split(" ").map((w,k,a)=>`<tspan x="16" dy="${k?15:-(a.length-1)*7.5}">${w}</tspan>`).join(""):l.label}</text>`});
+    <text class="lane-label" x="16" y="${l.y+l.h/2+4}"${l.label.split(" ").some(w=>w.length>10)?' style="font-size:12px;letter-spacing:.03em"':""}>${l.label.length>12&&l.label.includes(" ")?l.label.split(" ").map((w,k,a)=>`<tspan x="16" dy="${k?15:-(a.length-1)*7.5}">${w}</tspan>`).join(""):l.label}</text>`});
   // mandatory ancestors (single-option groups) to drop arrows the chain already implies
   const reqPar=c=>(C(c).prereq?.all||[]).map(g=>(g.any||[]).filter(o=>D.courses[o.course]&&!D.courses[o.course].hidden&&!o.alt)).filter(o=>o.length===1).map(o=>o[0].course);
   const RA={}; const ra=c=>{ if(RA[c])return RA[c]; RA[c]=new Set(); reqPar(c).forEach(x=>{RA[c].add(x);ra(x).forEach(y=>RA[c].add(y))}); return RA[c] };
@@ -910,11 +912,16 @@ function drawSVG(){
   s+=`<defs>${LANES.map(l=>`<marker id="arr-${l.id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="${laneColor(l.id)}"/></marker>`).join("")}
     <marker id="arr-anc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--anc)"/></marker>
     <marker id="arr-desc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--desc)"/></marker></defs><g id="edges">`;
+  const BUN=new Set(), GATES=[]; { const sig={}; Object.keys(pos).forEach(c=>{ const ps=[...new Set(preEdges(c).map(o=>o.course))].filter(x=>pos[x]); if(ps.length>=6){ const k=ps.sort().join("|"); (sig[k]=sig[k]||[]).push(c) } });
+    Object.entries(sig).forEach(([k,ts])=>{ if(ts.length<3)return; const ss=k.split("|"); ss.forEach(x=>ts.forEach(t=>BUN.add(x+">"+t))); GATES.push({ss,ts}) }) }
   Object.keys(pos).forEach(c=>preEdges(c).forEach(o=>{const a=pos[o.course],b=pos[c];if(!a||!b)return;
     let d; if(a.col===b.col){const x=a.x+NW/2,y1=a.y+(a.y<b.y?NH:0),y2=b.y+(a.y<b.y?0:NH);d=`M${x+18} ${y1} C${x+30} ${(y1+y2)/2} ${x+30} ${(y1+y2)/2} ${x+18} ${y2}`}
     else{const x1=a.x+NW,y1=a.y+NH/2,x2=b.x,y2=b.y+NH/2,mx=(x1+x2)/2;d=`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2-3} ${y2}`}
     const ln=laneOf(o.course);
-    s+=`<path class="edge${o.concurrent?" conc":""}${redundant(o.course,c)?" red":""}" data-a="${esc(o.course)}" data-b="${esc(c)}" data-lane="${ln}" style="--ec:${laneColor(ln)}" d="${d}" marker-end="url(#arr-${ln})"/>`}));
+    s+=`<path class="edge${o.concurrent?" conc":""}${redundant(o.course,c)?" red":""}${BUN.has(o.course+">"+c)?" bun":""}" data-a="${esc(o.course)}" data-b="${esc(c)}" data-lane="${ln}" style="--ec:${laneColor(ln)}" d="${d}" marker-end="url(#arr-${ln})"/>`}));
+  const gbox=cs=>{const xs=cs.map(c=>pos[c].x),ys=cs.map(c=>pos[c].y);return{x0:Math.min(...xs)-7,x1:Math.max(...xs)+NW+7,y0:Math.min(...ys)-7,y1:Math.max(...ys)+NH+7}};
+  GATES.forEach(g=>{ const a=gbox(g.ss),b=gbox(g.ts),ln=laneOf(g.ss[0]),ya=(a.y0+a.y1)/2,yb=(b.y0+b.y1)/2;
+    s+=`<g class="gate" style="--ec:${laneColor(ln)}"><title>Every course in the right-hand box needs all ${g.ss.length} courses in the left-hand box first.</title><rect x="${a.x0}" y="${a.y0}" width="${a.x1-a.x0}" height="${a.y1-a.y0}" rx="12"/><rect x="${b.x0}" y="${b.y0}" width="${b.x1-b.x0}" height="${b.y1-b.y0}" rx="12"/><path d="M${a.x1} ${ya} C${(a.x1+b.x0)/2} ${ya} ${(a.x1+b.x0)/2} ${yb} ${b.x0-2} ${yb}" marker-end="url(#arr-${ln})"/></g>` });
   s+=`</g><g id="nodes">`;
   Object.entries(pos).forEach(([c,p])=>{ const lc=laneColor(laneOf(c)); const t=wrapTitle(C(c).short||C(c).title);
     s+=`<g class="node" data-code="${esc(c)}" transform="translate(${p.x},${p.y})" tabindex="0" role="button" aria-label="${esc(c+" "+C(c).title)}">
@@ -1171,9 +1178,10 @@ function buildPlan(){
     const scarce=c=>{const w=wait(c);return w>=3?(w-1)*1.2:w===2?0.75:0};
     // keep a series together (PHYS& 242 last quarter, PHYS& 243 now) so a student stays with the same group
     const subj=c=>c.replace(/\s*\d.*$/,""); const series=c=>preEdges(c).some(o=>prevQ.has(o.course)&&subj(o.course)===subj(c))?1.5:0;
-    const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c)+(C(c).cohort?1:0);
+    const pri=c=>FIRST.has(c)?100:depth(c)+scarce(c)+series(c)+(C(c).cohort?50-(C(c).order||0):0);
+    const seqOk=c=>{ const k=C(c).cohort; if(!k)return true; const f=k.replace(/-[^-]*$/,""), o=C(c).order||0; return ![...left].some(x=>{const kx=C(x).cohort; return kx&&kx!==k&&kx.replace(/-[^-]*$/,"")===f&&(C(x).order||0)<o}) };
     const addCourses=minPri=>{let added=true;while(added){added=false;
-      const cand=[...left].filter(c=>!pinC[c]&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri).sort((a,b)=>pri(b)-pri(a)||(C(a).order??99)-(C(b).order??99)||crNum(b)-crNum(a));
+      const cand=[...left].filter(c=>!pinC[c]&&offered(c,t)&&prereqMet(c,done,inQ)&&!inQ.has(c)&&pri(c)>=minPri&&seqOk(c)).sort((a,b)=>pri(b)-pri(a)||(C(a).order??99)-(C(b).order??99)||crNum(b)-crNum(a));
       for(const c of cand){ const grp=C(c).cohort?[...left].filter(x=>C(x).cohort===C(c).cohort&&!pinC[x]&&offered(x,t)&&(x===c||prereqMet(x,done,new Set([...inQ,c])))):[c]; const gc=grp.reduce((s,x)=>s+crNum(x),0);
         if(q.credits+gc<=cap+0.6||(C(c).cohort&&!q.items.length)){grp.forEach(x=>{q.items.push({c:x});q.credits+=crNum(x);inQ.add(x);left.delete(x)});added=true;break} } }};
     const addSlot=()=>{ if(slotQ.length&&q.credits+slotQ[0].credits<=cap+0.6){const s=slotQ.shift();q.items.push({slot:s});q.credits+=s.credits;return true} return false};
@@ -2043,7 +2051,7 @@ function renderExplore(){
     leads:"Jobs right after EvCC with a certificate or an ATA. The ATA degrees also connect to BAS programs at CWU and Clover Park Technical College.",
     degrees:["amt-weld-ata","amt-machining-ata","amt-composites-ata","amt-mechatronics-ata","amt-cad-ata"], start:["MFG T 100","ENG T 111","WELD 101","MECH 119"],
     acts:[["work",careersIn("amtec"),"See advanced manufacturing career paths"]]},
-   {k:"aviation",t:"Aviation Maintenance & Avionics",c:"--l-avi",what:"Keep aircraft flying, from engines and airframes to the electronics inside them, at EvCC's FAA Part 147 school at Paine Field. Full-time, hands-on cohorts.",
+   {k:"aviation",t:"Aviation Maintenance & Avionics",c:"--l-amt",what:"Keep aircraft flying, from engines and airframes to the electronics inside them, at EvCC's FAA Part 147 school at Paine Field. Full-time, hands-on cohorts.",
     math:"MATH 86 eligibility to start the AMT classes. AVIO 101 needs MATH 96 eligibility (the program maps say MATH& 141). The Aircraft Electronics Technician certificate and both Avionics ATAs include MATH& 141.",
     leads:"The FAA A&P mechanic certificate, the NCATT AET and FCC GROL avionics licenses, and jobs with airlines, repair stations and manufacturers. Aviation management degrees at CWU and Green River can follow.",
     degrees:["amt-cert","amt-ata","amt-aast","avio-tech-cert","avio-aet-cert","avio-airframe-ata","avio-aet-ata"], start:["AMT& 101","AMT& 111","AVIO 101","MATH 86"],
@@ -2059,7 +2067,7 @@ function renderExplore(){
     <li><b>Pre-med, pre-dental or pre-vet?</b> These aren't majors. Most students choose Biology or Chemistry and add what each professional school asks for. Check each school's list early.</li>
     <li><b>Science sequences:</b> start CHEM& 161 as early as your math allows. Organic chemistry (CHEM& 261-263) starts in fall and runs fall, winter, spring. Don't split a sequence between colleges.</li>
     <li><b>Not sure which trade?</b> The AMT degrees all start with MFG T 100 and ENG T 111, and include one course each from composites, machining, mechatronics and welding, so you try them all.</li>
-    <li><b>A&amp;P or avionics?</b> The A&amp;P (eight quarters, summer included) is what lets you sign off work on aircraft. Avionics (two quarters, fall and winter) adds the electronics licenses repair stations ask for. The Avionics ATAs count the A&amp;P as 60 credits, so plan the two together. Every aviation student starts with an AMTS entry advising appointment at Paine Field.</li>
+    <li><b>A&amp;P or avionics?</b> The A&amp;P (eight quarters, summer included, days or partly swing shift) is what lets you sign off work on aircraft. Avionics (two quarters, starting in fall for days or spring for evenings) adds the electronics licenses repair stations ask for. The Avionics ATAs count the A&amp;P as 60 credits, so plan the two together. Every aviation student starts with an AMTS entry advising appointment at Paine Field.</li>
    </ul><p class="rowt">From the EvCC 2026-27 catalog program pages. Talk with a program advisor before you register.</p></section>`;
   $$("[data-go]").forEach(b=>b.onclick=()=>{ const g=b.dataset.go, ms=b.dataset.ms.split(",").filter(m=>D.majors[m]); S.byGoal[g]=Object.assign({},S.byGoal[g]||{}, {majors:ms,major:ms[0],track:null,schools:[]}); setGoal(g) });
   $$("[data-goto]",$("#app")).forEach(b=>b.onclick=()=>selectCourse(b.dataset.goto));

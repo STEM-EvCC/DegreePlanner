@@ -98,7 +98,10 @@
       "propertyNames": { "$ref": "#/$defs/courseCode" },
       "additionalProperties": {
         "type": "object",
-        "properties": { "same_as": { "$ref": "#/$defs/courseCode" } }
+        "properties": {
+          "same_as": { "$ref": "#/$defs/courseCode" },
+          "col": { "type": "integer", "minimum": 0, "description": "Demo only: draw the course in this map column (e.g. one column per AMTS quarter)." }
+        }
       }
     },
 
