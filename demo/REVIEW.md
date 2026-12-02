@@ -1,6 +1,6 @@
 # STEM and health demo: review notes
 
-The demo at `demo/` is a separate copy of the Degree Planner for EvCC's sciences, health sciences and Advanced Manufacturing programs. It reads `demo/data.json` only. The live planner, PathwaysData and the Pathways site don't see any of it.
+The demo at `demo/` is a separate copy of the Degree Planner for EvCC's sciences, health sciences, Advanced Manufacturing and Aviation programs. It reads `demo/data.json` only. The live planner, PathwaysData and the Pathways site don't see any of it.
 
 Live demo (once this branch is merged and Pages has updated): `https://stem-evcc.github.io/DegreePlanner/demo/`
 
@@ -28,9 +28,9 @@ Every university entry carries its sources and a `verified` status (see **Data &
 
 ## Editing
 
-- Facts: edit `demo/data.json`, then run `python3 demo/validate.py` (same checks as PathwaysData, plus the `science` and `health` areas).
+- Facts: edit `demo/data.json`, then run `python3 demo/validate.py` (same checks as PathwaysData, plus the `science`, `health` and `aviation` areas, and the demo-only `capped`, `cohort` and `order` fields).
 - Page: the demo page is generated from the live `index.html` so it keeps every fix made there. After changing `index.html` or `demo/explore.js`, run `python3 demo/build_demo.py`.
-- When a program is approved, move its entries into PathwaysData's `data.json` (add `science`/`health` to the schema's area list first).
+- When a program is approved, move its entries into PathwaysData's `data.json` (add `science`/`health`/`aviation` to the schema's area list first, and port the `capped` and `cohort` handling from `demo/build_demo.py` to `index.html` before moving aviation).
 
 ## Questions for you
 
