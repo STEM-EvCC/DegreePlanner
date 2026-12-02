@@ -233,7 +233,97 @@ a.unilink:hover{color:var(--accent)}
 .mresult h3{margin:0 0 6px;font:700 1.15rem/1.2 var(--f-display)} .mresult h4{margin:12px 0 4px;font-size:.92rem}
 .mresult p{margin:6px 0} .mresult ul{margin:6px 0;padding-left:20px}
 .mconfirm{border-left:3px solid var(--warn);padding:4px 10px;font-size:.84rem}
-.swlist li{margin:4px 0}
+/* what if I switch: three colors throughout. Grey = only the degree you're in, blue = in both, orange = only the new one */
+dialog.dlg.wide{width:min(1120px,calc(100vw - 24px));max-height:94vh}
+dialog.dlg.wide form{max-height:94vh}
+.swv{--sw-a:var(--ink-3);--sw-both:var(--accent);--sw-b:var(--anc);--sw-b-ink:color-mix(in srgb,var(--anc) 62%,var(--ink));gap:18px}
+.sw-pick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.sw-from{display:grid;gap:2px;padding:8px 12px;border:1px solid var(--rule);border-left:4px solid var(--sw-a);border-radius:var(--r);background:var(--surface-2)}
+.sw-from b{font-size:.98rem}
+.swv .lbl{font:600 .66rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.sw-arrow{font-size:1.4rem;color:var(--ink-3);padding-bottom:10px}
+.swv .sw-to{flex:1 1 300px;margin:0}
+.swv .sw-to select{border-left:4px solid var(--sw-b)}
+#swOut{display:grid;gap:22px}
+.sw-sum{margin:0;font-size:1rem;line-height:1.45;padding:12px 14px;border-radius:var(--r);background:color-mix(in srgb,var(--sw-both) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--sw-both) 30%,var(--rule))}
+.sw-sec h3{margin:0 0 8px;font:700 1.25rem/1.15 var(--f-display);letter-spacing:.01em}
+.sw-sec>.rowt{margin:8px 0 0;display:block}
+.ovbar{display:flex;height:30px;border-radius:7px;overflow:hidden;border:1px solid var(--rule);background:var(--surface-2)}
+.ovbar>span{display:flex;align-items:center;justify-content:center;font:700 .8rem/1 var(--f-mono);white-space:nowrap;overflow:hidden;min-width:0}
+.ovbar>.a{background:color-mix(in srgb,var(--sw-a) 30%,var(--surface));color:var(--ink)}
+.ovbar>.both{background:var(--sw-both);color:var(--accent-ink)}
+.ovbar>.b{background:color-mix(in srgb,var(--sw-b) 34%,var(--surface));color:var(--ink)}
+.ovcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.ovcol{border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:var(--r);padding:10px 12px;background:var(--surface);min-width:0}
+.ovcol.a{--c:var(--sw-a)} .ovcol.both{--c:var(--sw-both);background:color-mix(in srgb,var(--sw-both) 6%,var(--surface))} .ovcol.b{--c:var(--sw-b)}
+.ovcol h4{margin:0 0 2px;font-size:.92rem;line-height:1.25}
+.ovcol .n{font:600 .76rem var(--f-mono);color:var(--ink-2)}
+.ovcol p{margin:4px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.swp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rule);border-left:4px solid var(--lc);border-radius:5px;padding:2px 7px;font:700 .88rem/1.25 var(--f-display);letter-spacing:.02em;background:var(--surface);white-space:nowrap}
+.swp.done{background:color-mix(in srgb,var(--ok) 13%,var(--surface))}
+.swv .ck{color:var(--ok);font-family:var(--f-body);font-size:.8em}
+.sw-legend{margin-bottom:10px}
+.swk{display:inline-block;width:18px;height:12px;border-radius:3px;border:1px solid var(--rule);background:var(--surface);vertical-align:-1px}
+.swk.both{background:color-mix(in srgb,var(--sw-both) 22%,var(--surface));border-color:var(--sw-both)}
+.swk.slot{border-style:dashed}
+.swl{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:3px;background:var(--sw-a)} .swl.b{background:var(--sw-b)}
+.fork{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);column-gap:14px;row-gap:0;align-items:stretch}
+.fork .trunk{grid-column:2/4;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--surface-2);display:grid;gap:8px}
+.trunk-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.fork .split{grid-column:2/4;width:100%;height:54px;display:block}
+.fork .split path{fill:none;stroke-width:4}
+.fork .split .pa{stroke:var(--sw-a)} .fork .split .pb{stroke:var(--sw-b)} .fork .split circle{fill:var(--surface);stroke:var(--ink-3);stroke-width:2.5}
+.fork .sh{display:grid;gap:3px;padding:9px 12px;border-left:4px solid var(--c);border-radius:0 8px 0 0;background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.fork .sh b{font:700 1.15rem/1.1 var(--f-display);letter-spacing:.01em}
+.fork .a{--c:var(--sw-a)} .fork .b{--c:var(--sw-b)}
+.fork .ql{padding:12px 0 0;text-align:right;font-size:.82rem;line-height:1.2;color:var(--ink-2)}
+.fork .ql b{color:var(--ink)} .fork .ql span{display:block;font:500 .7rem var(--f-mono);color:var(--ink-3);margin-top:2px}
+.fork .cell{border-left:4px solid var(--c);padding:8px 0 8px 12px;min-width:0;border-top:1px dashed var(--rule)}
+.fork .sh.b,.fork .cell.b{border-left:0;border-right:4px solid var(--c)}
+.fork .sh.b{border-radius:8px 0 0 0}
+.fork .cell.b{padding:8px 12px 8px 0}
+.fork .cell.gone{border-left-color:transparent;border-right-color:transparent;border-top-color:transparent}
+.fork .cell.end{border-top-color:transparent}
+.fork .cards,.trunk .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}
+.swc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;border:1px solid var(--rule);border-left:4px solid var(--lc);border-radius:6px;padding:5px 8px 6px;background:var(--surface);min-width:0;transition:box-shadow .12s}
+.swc b{font:700 1rem/1.1 var(--f-display);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swc .crd{font:500 .7rem var(--f-mono);color:var(--ink-3)}
+.swc .tt{grid-column:1/-1;font-size:.72rem;line-height:1.2;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swc .tg{grid-column:1/-1;font:700 .6rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.swc.both{background:color-mix(in srgb,var(--sw-both) 13%,var(--surface));border-color:color-mix(in srgb,var(--sw-both) 50%,var(--rule));border-left-color:var(--lc)}
+.swc.both .tg{color:var(--sw-both)}
+.swc.bonly .tg{color:var(--sw-b-ink)}
+.swc.slot{border-style:dashed;border-left-style:solid;background:transparent}
+.swc.slot b{white-space:normal}
+.swc.done{background:var(--surface)}
+.swc.f-ok .tg{color:var(--ok)} .swc.f-may .tg{color:var(--sw-b-ink)} .swc.f-no .tg{color:var(--bad)} .swc.f-pre .tg{color:var(--ink-3)}
+.swc.f-no b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 70%,transparent);text-decoration-thickness:2px}
+.swc.hl,.swp.hl{box-shadow:0 0 0 2px var(--ink)}
+.fin{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--c)}
+.fin span{display:grid;gap:2px;color:var(--ink)} .fin b{font:700 1.05rem/1.1 var(--f-display)}
+.swaid{border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;display:grid;gap:10px;font-size:.9rem}
+.swaid summary{cursor:pointer}
+.swaid p{margin:4px 0}
+@media (max-width:700px){
+  .ovcols{grid-template-columns:1fr}
+  .sw-arrow{display:none}
+  .fork{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px}
+  .fork .trunk,.fork .split{grid-column:1/-1}
+  .fork .ql{grid-column:1/-1;text-align:left;padding:10px 10px 4px 12px}
+  .fork .ql.ra{background:linear-gradient(var(--sw-a),var(--sw-a)) left top/4px 100% no-repeat}
+  .fork .ql.rb{background:linear-gradient(var(--sw-b),var(--sw-b)) right top/4px 100% no-repeat}
+  .fork .ql.ra.rb{background:linear-gradient(var(--sw-a),var(--sw-a)) left top/4px 100% no-repeat,linear-gradient(var(--sw-b),var(--sw-b)) right top/4px 100% no-repeat}
+  .fork .trunk .cards{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .fork .ql span{display:inline;margin-left:6px}
+  .fork .ql.hd,.fork .ql:empty{display:none}
+  .fork .cell{padding-left:8px;border-top:0}
+  .fork .cell.b{padding:6px 8px 6px 0}
+  .fork .cell .cards{grid-template-columns:minmax(0,1fr)}
+  .fork .sh{padding:8px}
+  .fork .sh b{font-size:1rem}
+}
+@media print{ .swv .swaid{display:none} }
 .paylist{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:2px}
 .warnbox{border-left:3px solid var(--warn);background:var(--surface);padding:10px 12px;font-size:.85rem;border-radius:0 var(--r) var(--r) 0}
 .plan-sum{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:var(--ink-2);align-items:baseline}
@@ -1412,45 +1502,132 @@ function openMathStart(){ const M=D.math_placement; if(!M)return; const d=dlg(),
   d.onclose=null; d.returnValue=""; draw(); d.showModal() }
 
 /* ---------- what if I switch? ----------
-   Compares the current track with another: which completed classes still count, credits and quarters left,
-   and a financial aid pace estimate (EvCC SAP: 67% completion, 150% of program credits). Attempted credits
-   stay in this page only. */
-function planFor(progId){ const keep={program:S.program,major:S.major,schools:S.schools,track:S.track};
-  try{ const t=D.programs.find(p=>p.id===progId); S.program=progId; if(!t.majors.includes(S.major))S.major=t.majors[0]||S.major; S.schools=[]; S.track=progId;
-    const r=buildPlan(), p=prog(), sl=slotList(p).length;
-    const req=new Set(); p.groups.forEach(g=>g.items.forEach(it=>{ if(it.course)req.add(it.course); (it.one_of||[]).forEach(c=>req.add(c)) }));
-    return{r,p,req,slots:sl} } finally{ Object.assign(S,keep) } }
-function openSwitch(){ const d=dlg(), others=D.programs.filter(p=>p.id!==S.program); if(!others.length)return; const a={to:others[0].id,att:""};
-  d.setAttribute("aria-labelledby","swT");
-  d.innerHTML=`<form method="dialog"><div class="dlg-h"><h2 id="swT">What if I switch?</h2><p>See how your completed classes carry over to another EvCC degree. Nothing you enter here is saved.</p></div>
-   <div class="dlg-b qa">
-    <div class="pick"><label for="swTo">Switch from <b>${esc(prog().name)}</b> to</label><select id="swTo">${others.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.credential)}, ${p.total} cr)</option>`).join("")}</select></div>
-    <div class="pick"><label for="swAtt">Credits you've attempted in college so far, counting W, F and repeats (optional, for the financial aid check)</label><input id="swAtt" type="number" min="0" max="400" step="1" inputmode="numeric" placeholder="For example, 45"></div>
-    <div class="mresult" id="swOut" aria-live="polite"></div></div>
+   Puts the student's path now next to the path in another EvCC degree: what overlaps (classes in both, only in
+   one), where the two paths split quarter by quarter, which completed classes carry over, and a financial aid
+   pace estimate (EvCC SAP: 67% completion, 150% of program credits). Both paths use the student's completed
+   classes, placement, start quarter and credit load, plus the requirements of universities on their list that
+   offer each major. Attempted credits stay in this page only. */
+const AREA_NAME={engineering:"Engineering",cs:"Computer Science",it:"Information Technology",amtec:"Advanced Manufacturing",science:"Sciences",health:"Health Sciences"};
+const SCI_LANES=new Set(["phys","chem","bio","geo"]);
+const HUMSS=k=>/^HUM-?SS$/.test(k||""), GENELEC=k=>/^ELECT?$/.test(k||"");
+function switchSide(progId){
+  const keep={program:S.program,major:S.major,schools:S.schools,track:S.track,focus:S.focus,school:S.school,doneSlots:S.doneSlots};
+  try{
+    const t=D.programs.find(p=>p.id===progId), now=progId===keep.program, fill={}, carried=[];
+    if(!now){ S.major=t.majors.includes(keep.major)?keep.major:(S.majors.find(m=>t.majors.includes(m))||t.majors[0]||keep.major);
+      S.schools=keep.schools.filter(id=>schoolProg(D.schools.find(s=>s.id===id),S.major)); S.track=progId }
+    S.program=progId; syncFocus();
+    const need=neededForPlan().need, sl=slotList(t);
+    if(!now){ // finished gen ed spots carry over by type; completed classes the new degree doesn't list fill its open science and elective spots
+      const had=new Set(keep.doneSlots[t.id]||[]), free=new Set(sl.map((_,i)=>i).filter(i=>!had.has(i)));
+      const take=test=>{const i=[...free].find(j=>test(sl[j].slot)); if(i!=null)free.delete(i); return i};
+      const cur=D.programs.find(p=>p.id===keep.program), csl=slotList(cur);
+      (keep.doneSlots[cur.id]||[]).filter(i=>i<csl.length).forEach(i=>{ const k=csl[i].slot;
+        const j=take(x=>x===k)??(HUMSS(k)?take(x=>x==="HUM"||x==="SS"):(k==="HUM"||k==="SS")?take(HUMSS):undefined)??take(GENELEC);
+        if(j!=null)carried.push({from:csl[i],to:sl[j]}) });
+      const req=new Set(); t.groups.forEach(g=>g.items.forEach(it=>{ if(it.course)req.add(it.course); (it.one_of||[]).forEach(c=>req.add(c)) }));
+      [...S.done].filter(c=>D.courses[c]&&!PRECOLLEGE(c)&&!req.has(c)).forEach(c=>{ const j=(SCI_LANES.has(laneOf(c))?take(x=>x==="SCI"):undefined)??take(GENELEC); if(j!=null)fill[c]=sl[j] });
+      const used=sl.map((_,i)=>i).filter(i=>!free.has(i)&&!had.has(i));
+      S.doneSlots=Object.assign({},keep.doneSlots,{[t.id]:[...had,...used].sort((a,b)=>a-b)}) }
+    const r=buildPlan();
+    return{p:t,now,major:S.major,schools:selSchools().map(s=>s.short),need,r,fill,carried,slots:sl}
+  } finally{ Object.assign(S,keep) } }
+const laneRank=c=>LANES.findIndex(l=>l.id===laneOf(c));
+const byLane=(a,b)=>laneRank(a)-laneRank(b)||a.localeCompare(b,undefined,{numeric:true});
+const sumCr=arr=>arr.reduce((s,c)=>s+crNum(c),0);
+const crTxt=n=>(Math.round(n*10)/10)+" cr";
+const plural=(n,w,ws=w+"s")=>n+" "+(n===1?w:ws);
+const pname=p=>p.name+(D.programs.some(q=>q!==p&&q.name===p.name)?" "+p.credential:"");
+function openSwitch(){ const d=dlg(), others=D.programs.filter(p=>p.id!==S.program); if(!others.length)return;
+  const pref=others.find(p=>p.majors.some(m=>S.majors.includes(m)&&m!==S.major))||others.find(p=>(p.area||"")!==(prog().area||""))||others[0];
+  const a={to:pref.id,att:""};
+  d.classList.add("wide"); d.setAttribute("aria-labelledby","swT");
+  const groups=[...new Set(others.map(p=>p.area||"other"))];
+  d.innerHTML=`<form method="dialog"><div class="dlg-h"><h2 id="swT">What if I switch?</h2><p>See where your path and another EvCC degree overlap, where they split, and what your completed classes count for. Nothing you enter here is saved.</p></div>
+   <div class="dlg-b qa swv">
+    <div class="sw-pick"><div class="sw-from"><span class="lbl">Now</span><b>${esc(prog().name)}</b><span class="rowt">${esc(prog().credential)} · ${prog().total} cr</span></div><span class="sw-arrow" aria-hidden="true">→</span>
+     <div class="pick sw-to"><label for="swTo">Switch to</label><select id="swTo">${groups.map(g=>{const ps=others.filter(p=>(p.area||"other")===g).map(p=>`<option value="${esc(p.id)}"${p.id===a.to?" selected":""}>${esc(p.name)} (${esc(p.credential)}, ${p.total} cr)</option>`).join(""); return groups.length>1?`<optgroup label="${esc(AREA_NAME[g]||g)}">${ps}</optgroup>`:ps}).join("")}</select></div></div>
+    <div id="swOut" aria-live="polite"></div>
+    <details class="swaid" id="swAid"><summary><b>Financial aid check</b> <span class="rowt">optional</span></summary>
+     <div class="pick"><label for="swAtt">Credits you've attempted in college so far, counting W, F and repeats</label><input id="swAtt" type="number" min="0" max="400" step="1" inputmode="numeric" placeholder="For example, 45"></div>
+     <div id="swAidOut" aria-live="polite"></div>
+     <p class="rowt">Estimate only. EvCC's financial aid rules: a 2.0 cumulative GPA, passing at least 67% of attempted credits, and finishing within 150% of your program's credits (up to 45 pre-college credits are allowed separately). How a program change affects your aid is Financial Aid's call: <a href="https://www.everettcc.edu/node/36933" target="_blank" rel="noopener">EvCC financial aid policies ↗</a>. Research on community colleges finds the credit-completion rule puts more aid recipients at risk than the GPA rule does (<a href="https://ccrc.tc.columbia.edu/publications/performance-requirements-need-based-aid.html" target="_blank" rel="noopener">CCRC</a>), so switch early and pick classes that count in both programs when you can.</p></details>
+   </div>
    <div class="dlg-f"><button class="btn ghost" value="cancel">Close</button></div></form>`;
-  const out=$("#swOut",d);
-  const draw=()=>{ const now=planFor(S.program), nx=planFor(a.to), t=nx.p;
-    const done=[...S.done].filter(c=>D.courses[c]), college=done.filter(c=>!PRECOLLEGE(c));
-    const counts=college.filter(c=>nx.req.has(c)), maybe=college.filter(c=>!nx.req.has(c)&&nx.slots), lost=college.filter(c=>!nx.req.has(c)&&!nx.slots);
-    const cr=arr=>arr.reduce((s,c)=>s+crNum(c),0), countCr=Math.min(t.total,cr(counts));
-    const leftLo=Math.max(0,t.total-countCr-cr(maybe)), leftHi=Math.max(0,t.total-countCr);
-    const qn=now.r.quarters.length, qx=nx.r.quarters.length, diff=qx-qn;
-    const att=+a.att||0, earned=cr(college), maxTF=Math.round(t.total*1.5);
+  const out=$("#swOut",d), aidOut=$("#swAidOut",d); let M=null;
+  const draw=()=>{ const A=switchSide(S.program), B=switchSide(a.to), cur=A.p, t=B.p;
+    const done=[...S.done].filter(c=>D.courses[c]).sort(byLane), college=done.filter(c=>!PRECOLLEGE(c));
+    // what overlaps: every class each path needs, completed or not
+    const inA=new Set(A.need), inB=new Set([...B.need,...Object.keys(B.fill)]);
+    const both=[...inA].filter(c=>inB.has(c)).sort(byLane), onlyA=[...inA].filter(c=>!inB.has(c)).sort(byLane), onlyB=[...inB].filter(c=>!inA.has(c)).sort(byLane);
+    const crA=sumCr(onlyA), crBoth=sumCr(both), crB=sumCr(onlyB), crAll=crA+crBoth+crB||1;
+    // what each completed class does after the switch
+    // a direct prerequisite of a class still ahead on the new path (an alternative route through other classes doesn't count)
+    const ahead=new Set(B.r.quarters.flatMap(q=>q.items.filter(i=>i.c).map(i=>i.c))), feeds=c=>[...ahead].some(n=>preEdges(n).some(o=>o.course===c));
+    const fate=c=>B.need.has(c)?["ok","Counts"]:B.fill[c]?["ok",slotName(B.fill[c])+" spot"]:PRECOLLEGE(c)?["pre","Pre-college"]:feeds(c)?["pre","Prerequisite met"]:laneOf(c)==="gen"&&B.slots.some(s=>s.slot==="HUM"||s.slot==="SS"||HUMSS(s.slot))?["may","May fill a gen ed spot"]:["no","Doesn't count"];
+    const fates=college.map(c=>[c,fate(c)]), counts=fates.filter(f=>f[1][0]==="ok").map(f=>f[0]), maybe=fates.filter(f=>f[1][0]==="may").map(f=>f[0]);
+    const carriedCr=B.carried.reduce((s,x)=>s+(x.to.credits||5),0), countCr=Math.min(t.total,sumCr(counts)+carriedCr);
+    const leftHi=Math.max(0,t.total-countCr), leftLo=Math.max(0,leftHi-sumCr(maybe));
+    const qA=A.r.quarters, qB=B.r.quarters, diff=qB.length-qA.length;
+    const fin=r=>{const l=r.quarters[r.quarters.length-1]; return l?TNAME[l.term]+" "+l.year:"now"};
+    M={t,college,countCr,leftHi,leftLo};
+    // where the paths split: one row per quarter on either path
+    const keys=[...new Set([...qA,...qB].map(q=>q.key))].sort((x,y)=>tord(x)-tord(y)), rows=[...keys,"END"];
+    const chip=(it,side)=>{ if(it.slot)return`<div class="swc slot" style="--lc:var(--l-gen)"><b>${esc(slotName(it.slot))}</b><span class="crd">${it.slot.credits||5}</span><span class="tt">${esc(it.slot.label)}</span></div>`;
+      const c=it.c, sh=inA.has(c)&&inB.has(c), cls=sh?"both":side==="a"?"aonly":"bonly";
+      return`<div class="swc ${cls}" data-c="${esc(c)}" style="--lc:${laneColor(laneOf(c))}" title="${esc(c+" "+C(c).title)}"><b>${esc(c)}</b><span class="crd">${esc(fmtCr(c))}</span><span class="tt">${esc(C(c).short||C(c).title)}</span>${sh?`<span class="tg">In both</span>`:side==="b"?`<span class="tg">New</span>`:`<span class="tg">Only here</span>`}</div>` };
+    const cell=(side,X,k)=>{ const q=X.r.quarters.find(x=>x.key===k), last=X.r.quarters[X.r.quarters.length-1], lo=last?tord(last.key):-Infinity;
+      const nm=`<span class="sr-only">${esc(pname(X.p))}, ${k==="END"?"":esc(tlabel(k))}: </span>`;
+      if(q)return`<div class="cell ${side}">${nm}<div class="cards">${q.items.map(it=>chip(it,side)).join("")||`<span class="rowt">No classes</span>`}</div></div>`;
+      const firstAfter=k==="END"?!rows.slice(0,-1).some(x=>tord(x)>lo):tord(k)>lo&&!rows.slice(0,rows.indexOf(k)).some(x=>x!=="END"&&tord(x)>lo);
+      if(firstAfter)return`<div class="cell ${side} end">${nm}<div class="fin">${FLAG}<span><b>${last?"Finish "+esc(fin(X.r)):"Nothing left to plan"}</b><span class="rowt">${esc(pname(X.p))} ${esc(X.p.credential)}</span></span></div></div>`;
+      return tord(k)<lo?`<div class="cell ${side}">${nm}<span class="rowt">No classes this quarter</span></div>`:`<div class="cell ${side} gone"></div>` };
+    const qn=k=>{const i=keys.indexOf(k); return i+1};
+    const pills=arr=>arr.length?`<div class="pills">${arr.map(c=>`<span class="swp${S.done.has(c)?" done":""}" data-c="${esc(c)}" style="--lc:${laneColor(laneOf(c))}" title="${esc(c+" "+C(c).title+(S.done.has(c)?" (completed)":"")+(B.fill[c]?", "+slotName(B.fill[c])+" spot in "+pname(t):""))}">${esc(c)}${S.done.has(c)?`<span class="ck" aria-label="completed">✓</span>`:""}</span>`).join("")}</div>`:`<p class="rowt">None</p>`;
+    const inc=X=>X.schools.length?`Includes ${esc(X.schools.join(", "))} requirements for ${esc(D.majors[X.major]||X.major)}`:"EvCC degree only";
+    const slotCr=X=>X.slots.reduce((s,x)=>s+(x.credits||5),0);
+    out.innerHTML=`<p class="sw-sum">Switching to <b>${esc(pname(t))}</b> would ${diff>0?`add about <b>${plural(diff,"quarter")}</b>: ${plural(qB.length,"quarter")}, finishing ${esc(fin(B.r))} instead of ${esc(fin(A.r))}.`:diff<0?`save about <b>${plural(-diff,"quarter")}</b>: ${plural(qB.length,"quarter")}, finishing ${esc(fin(B.r))} instead of ${esc(fin(A.r))}.`:qB.length?`take about the <b>same time</b>: ${plural(qB.length,"quarter")} either way, finishing ${esc(fin(B.r))}.`:"leave nothing left to plan."}
+      ${college.length?` <b>${counts.length} of your ${plural(college.length,"completed class","completed classes")}</b> count toward it, and about <b>${leftLo===leftHi?leftHi:leftLo+" to "+leftHi} credits</b> would be left of ${t.total}.`:` Add the classes you've finished to see what carries over.`}</p>
+     <section class="sw-sec" aria-labelledby="swOvT"><h3 id="swOvT">What overlaps</h3>
+      <div class="ovbar" role="img" aria-label="${esc(`${pname(cur)} only: ${crTxt(crA)}. In both: ${crTxt(crBoth)}. ${pname(t)} only: ${crTxt(crB)}.`)}">
+       ${[["a",crA],["both",crBoth],["b",crB]].filter(x=>x[1]>0).map(([k,v])=>`<span class="${k}" style="flex:${Math.max(v/crAll,.04)}">${v/crAll>=.09?crTxt(v):""}</span>`).join("")}</div>
+      <div class="ovcols">
+       <div class="ovcol a"><h4>Only in ${esc(pname(cur))}</h4><span class="n">${plural(onlyA.length,"class","classes")} · ${crTxt(crA)}</span><p class="rowt">You'd leave these behind${onlyA.some(c=>S.done.has(c))?"; completed ones are marked ✓":""}.</p>${pills(onlyA)}</div>
+       <div class="ovcol both"><h4>In both</h4><span class="n">${plural(both.length,"class","classes")} · ${crTxt(crBoth)}</span><p class="rowt">These keep counting if you switch.</p>${pills(both)}</div>
+       <div class="ovcol b"><h4>Only in ${esc(pname(t))}</h4><span class="n">${plural(onlyB.length,"class","classes")} · ${crTxt(crB)}</span><p class="rowt">New classes you'd add.</p>${pills(onlyB)}</div>
+      </div>
+      <p class="rowt">Gen ed and elective spots aren't in these counts: ${esc(pname(cur))} has ${slotCr(A)} credits of them and ${esc(pname(t))} has ${slotCr(B)}. A gen ed class usually fills a matching spot in either degree.${B.carried.length?` Your finished ${B.carried.map(x=>esc(slotName(x.from))).join(", ")} spot${B.carried.length>1?"s":""} would carry over.`:""}</p></section>
+     <section class="sw-sec" aria-labelledby="swFkT"><h3 id="swFkT">Where the paths split</h3>
+      <div class="legend sw-legend"><span class="k"><span class="swk both"></span>In both paths</span><span class="k"><span class="swk"></span>Only on that path</span><span class="k"><span class="swk slot"></span>Gen ed or elective spot</span><span class="k"><span class="swl a"></span>If you stay</span><span class="k"><span class="swl b"></span>If you switch</span><span class="rowt">Point at a class to find it everywhere it appears.</span></div>
+      <div class="fork">
+       <div class="trunk"><div class="trunk-h"><b>Completed so far</b><span class="rowt">${done.length?`${plural(done.length,"class","classes")} · ${crTxt(sumCr(college))} of college credit · what each one does in ${esc(pname(t))}:`:"Nothing marked yet. Use <b>+ Add classes I've completed</b> on My route."}</span></div>
+        ${done.length||B.carried.length?`<div class="cards">${done.map(c=>{const f=PRECOLLEGE(c)?["pre","Pre-college"]:fate(c); return`<div class="swc done f-${f[0]}" data-c="${esc(c)}" style="--lc:${laneColor(laneOf(c))}" title="${esc(c+" "+C(c).title)}"><b>${esc(c)}</b><span class="crd">${esc(fmtCr(c))}</span><span class="tg">${esc(f[1])}</span></div>`}).join("")}
+         ${B.carried.map(x=>`<div class="swc done slot f-ok" style="--lc:var(--l-gen)"><b>${esc(slotName(x.from))}</b><span class="crd">${x.from.credits||5}</span><span class="tg">${esc(slotName(x.to))} spot</span></div>`).join("")}</div>`:""}</div>
+       <svg class="split" aria-hidden="true"></svg>
+       <div class="ql hd"></div>
+       <div class="sh a"><span class="lbl">If you stay</span><b>${esc(pname(cur))}</b><span class="rowt">${esc(cur.credential)} · ${qA.length?`${plural(qA.length,"quarter")} · finish ${esc(fin(A.r))}`:"nothing left to plan"}</span><span class="rowt">${inc(A)}</span></div>
+       <div class="sh b"><span class="lbl">If you switch</span><b>${esc(pname(t))}</b><span class="rowt">${esc(t.credential)} · ${qB.length?`${plural(qB.length,"quarter")} · finish ${esc(fin(B.r))}`:"nothing left to plan"}</span><span class="rowt">${inc(B)}</span></div>
+       ${rows.map(k=>{ const ca=cell("a",A,k), cb=cell("b",B,k); // on a phone the quarter label spans both paths, so it carries their lines
+         return`<div class="ql${ca.includes(" gone")?"":" ra"}${cb.includes(" gone")?"":" rb"}">${k==="END"?"":`<b>${esc(TNAME[tparse(k).term])}</b> ${tparse(k).year}<span>Quarter ${qn(k)}</span>`}</div>${ca}${cb}`}).join("")}
+      </div>
+      ${A.r.unplaced.length||B.r.unplaced.length?`<div class="warnbox">Couldn't fit: ${[...A.r.unplaced.map(c=>c+" ("+pname(cur)+")"),...B.r.unplaced.map(c=>c+" ("+pname(t)+")")].map(esc).join(", ")}. Check prerequisites and offerings with an advisor.</div>`:""}
+      <p class="rowt">Both paths use your completed classes, math placement, start quarter and credit load, the same way My route does. Whether a completed class counts is an estimate; an advisor or the credential evaluator makes the final call.</p></section>`;
+    drawAid(); drawSplit() };
+  const drawAid=()=>{ if(!M)return; const {t,college,countCr,leftHi}=M, att=+a.att||0, earned=sumCr(college), maxTF=Math.round(t.total*1.5);
     const pace=att?Math.round(Math.min(earned,att)/att*100):null, proj=att?att+leftHi:null;
-    out.innerHTML=`<h3>${esc(t.name)}: ${qx} quarter${qx===1?"":"s"} to finish</h3>
-     <p>Your current plan for ${esc(prog().name)} takes <b>${qn}</b> quarter${qn===1?"":"s"}. Switching would ${diff>0?`add about <b>${diff}</b> quarter${diff>1?"s":""}`:diff<0?`save about <b>${-diff}</b> quarter${diff<-1?"s":""}`:"take about the <b>same time</b>"} (EvCC degree only, at your current credit load).</p>
-     <ul class="swlist">
-      <li><b>${counts.length} completed class${counts.length===1?"":"es"} count${counts.length===1?"s":""}</b> toward ${esc(t.name)}${counts.length?": "+counts.map(esc).join(", "):""}.</li>
-      ${maybe.length?`<li><b>${maybe.length} may count</b> as gen ed or elective spots (an advisor or the credential evaluator decides): ${maybe.map(esc).join(", ")}.</li>`:""}
-      ${lost.length?`<li><b>${lost.length} wouldn't count</b>: ${lost.map(esc).join(", ")}.</li>`:""}
-      <li>About <b>${leftLo===leftHi?leftHi:leftLo+" to "+leftHi} credits</b> left of ${t.total}.</li></ul>
-     <h4>Financial aid check</h4>
-     ${att?`<p>Completion rate: <b>${pace}%</b> of attempted credits passed (EvCC needs at least 67%).${pace<67?' <span class="mflag">Below 67%</span>':""}</p>
-      <p>Maximum time frame for ${esc(t.name)}: about <b>${maxTF}</b> attempted credits (150% of ${t.total}). If you switch, you'd reach about <b>${proj}</b>.${proj>maxTF?' <span class="mflag">Over the limit</span> Talk with Financial Aid before you switch.':""}</p>`
-      :`<p class="rowt">Enter the credits you've attempted to estimate your financial aid pace.</p>`}
-     <p class="rowt">Estimate only. EvCC's financial aid rules: a 2.0 cumulative GPA, passing at least 67% of attempted credits, and finishing within 150% of your program's credits (up to 45 pre-college credits are allowed separately). How a program change affects your aid is Financial Aid's call: <a href="https://www.everettcc.edu/node/36933" target="_blank" rel="noopener">EvCC financial aid policies ↗</a>. Research on community colleges finds the credit-completion rule puts more aid recipients at risk than the GPA rule does (<a href="https://ccrc.tc.columbia.edu/publications/performance-requirements-need-based-aid.html" target="_blank" rel="noopener">CCRC</a>), so switch early and pick classes that count in both programs when you can.</p>` };
-  $("#swTo",d).onchange=e=>{a.to=e.target.value;draw()}; $("#swAtt",d).oninput=e=>{a.att=e.target.value;draw()};
-  d.onclose=null; d.returnValue=""; draw(); d.showModal() }
+    aidOut.innerHTML=att?`<p>Completion rate: <b>${pace}%</b> of attempted credits passed (EvCC needs at least 67%).${pace<67?' <span class="mflag">Below 67%</span>':""}</p>
+      <p>Maximum time frame for ${esc(pname(t))}: about <b>${maxTF}</b> attempted credits (150% of ${t.total}). If you switch, you'd reach about <b>${proj}</b>.${proj>maxTF?' <span class="mflag">Over the limit</span> Talk with Financial Aid before you switch.':""}</p>`
+      :`<p class="rowt">Enter the credits you've attempted to estimate your financial aid pace in ${esc(pname(t))}.</p>` };
+  // the two branches leave the middle of "Completed so far" and land on each path's line (left edge if you stay, right edge if you switch)
+  const drawSplit=()=>{ const f=$(".fork",out), svg=f&&$(".split",f), a=f&&$(".sh.a",f), b=f&&$(".sh.b",f); if(!svg||!a||!b)return;
+    const R=svg.getBoundingClientRect(); if(!R.width)return; const W=R.width, H=R.height, x0=W/2, xa=a.getBoundingClientRect().left-R.left+2, xb=b.getBoundingClientRect().right-R.left-2;
+    const br=x=>`M${x0} 0 V${H*.2} C${x0} ${H*.75} ${x} ${H*.35} ${x} ${H}`;
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=`<path class="pa" d="${br(xa)}"/><path class="pb" d="${br(xb)}"/><circle cx="${x0}" cy="3" r="5"/>` };
+  const ro=window.ResizeObserver?new ResizeObserver(drawSplit):null;
+  out.onpointerover=e=>{ const el=e.target.closest("[data-c]"), c=el?el.dataset.c:null; if(c===out._hl)return; out._hl=c; $$("[data-c]",out).forEach(x=>x.classList.toggle("hl",!!c&&x.dataset.c===c)) };
+  out.onpointerleave=()=>{ out._hl=null; $$(".hl",out).forEach(x=>x.classList.remove("hl")) };
+  $("#swTo",d).onchange=e=>{a.to=e.target.value;draw()}; $("#swAtt",d).oninput=e=>{a.att=e.target.value;drawAid()};
+  d.onclose=()=>{if(ro)ro.disconnect()}; d.returnValue=""; draw(); d.showModal(); if(ro)ro.observe(out); else drawSplit() }
 
 /* ---------- explore: pay and people for each area ---------- */
 function explorePay(k){ const ex=(D.area_explore||{})[k]; if(!ex)return"";
@@ -1462,7 +1639,7 @@ function explorePay(k){ const ex=(D.area_explore||{})[k]; if(!ex)return"";
    ${meet?`<dt>Meet</dt><dd><a href="${esc(meet.url)}" target="_blank" rel="noopener">${esc(meet.label)} ↗</a> <span class="rowt">${esc(meet.text)}</span></dd>`:""}` }
 
 /* ---------- dialogs: start over, completed classes ---------- */
-function dlg(){ let d=$("#dlg"); if(!d){ d=document.createElement("dialog"); d.id="dlg"; d.className="dlg"; document.body.appendChild(d); d.addEventListener("click",e=>{if(e.target===d)d.close("cancel")}) } return d }
+function dlg(){ let d=$("#dlg"); if(!d){ d=document.createElement("dialog"); d.id="dlg"; document.body.appendChild(d); d.addEventListener("click",e=>{if(e.target===d)d.close("cancel")}) } d.className="dlg"; return d }
 function openStartOver(){ const d=dlg(), n=Object.keys(pinsNow()).length;
   d.setAttribute("aria-labelledby","soT");
   d.innerHTML=`<form method="dialog"><div class="dlg-h"><h2 id="soT">Start over?</h2><p>Your majors and universities stay as they are.</p></div>
