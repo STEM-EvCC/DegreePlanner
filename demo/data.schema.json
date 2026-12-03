@@ -248,6 +248,13 @@
         "offered": { "type": "array", "items": { "type": "string" } },
         "offered_src": { "type": "string" },
         "hidden": { "type": "boolean" },
+        "plan_before": {
+          "type": "object",
+          "description": "Planner hint: schedule this class about this many quarters before the named class instead of as early as possible (for example MFG T 103, the machining lab PHYS& 233 needs, before PHYS& 243). The planner only moves it if the plan doesn't get longer.",
+          "required": ["course"],
+          "additionalProperties": false,
+          "properties": { "course": { "$ref": "#/$defs/courseCode" }, "quarters": { "type": "integer", "minimum": 1, "maximum": 6 } }
+        },
         "cohort": { "type": "string", "description": "Courses with the same cohort id are taken together in one quarter (a full-time cohort whose courses can't be taken one at a time). The route planner places them as a block, even over the credits-per-quarter setting when the quarter is otherwise empty." },
         "order": { "type": "number", "description": "Position in a program's fixed sequence (e.g. AMTS quarter 1 to 8). Breaks ties in the route planner and orders courses within a map column." }
       }

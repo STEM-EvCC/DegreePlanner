@@ -3366,7 +3366,11 @@
         "W",
         "Sp"
       ],
-      "offered_src": "2026-27 class schedule"
+      "offered_src": "2026-27 class schedule",
+      "plan_before": {
+        "course": "PHYS& 243",
+        "quarters": 2
+      }
     },
     "ENGR 111": {
       "title": "Intro Engr I: Model/Analysis",
